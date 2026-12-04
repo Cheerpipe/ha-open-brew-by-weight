@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.1
+
+- **Nothing changes in Home Assistant.** This release keeps the integration's
+  test data in step with the controller's firmware, whose presets can now
+  link their dose and target yield so the ratio stays put while you change
+  either one. That link lives in the controller's Settings page; the
+  integration doesn't use it, so update whenever it suits you.
+
 ## 0.9.0
 
 - **Three new Stats cards.** **Shot time**, **Shot consistency** and **Cut
