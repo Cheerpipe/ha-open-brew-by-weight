@@ -303,6 +303,20 @@ export function shotRuleModel(r: any): RuleModel | null {
   });
 }
 
+/**
+ * Rounds as the decimal reads, ported from the Web UI's runtime.js: 36.05 g is
+ * the double 36.0499…, which toFixed(1) pushes down to 36.0 while the firmware
+ * rounds it up. The nudge absorbs only that representation error.
+ */
+export function roundTo(v: number, places = 1) {
+  const p = 10 ** places;
+  return (Math.sign(v) * Math.round(Math.abs(v) * p + 1e-7)) / p;
+}
+
+export function fixed(v: number, places = 1) {
+  return roundTo(v, places).toFixed(places);
+}
+
 /** The value of a time-sorted curve at t, linear between samples and held at its ends. */
 export function curveAt(curve: Point[], t: number) {
   let i = 0;

@@ -8,6 +8,7 @@ import {
   buildShotSparkModel,
   curveAt,
   expandShot,
+  fixed,
   shotRuleModel,
   type Point,
   type ShotModel,
@@ -200,7 +201,7 @@ export class OpenBrewByWeightShotChartCard extends OpenBrewByWeightCard<ShotChar
       tc = this._cursor!,
       w = curveAt(shot.weight, tc),
       cut = rule.mode === "active" ? `${cutLine(tc, rule).toFixed(1)} g` : "—",
-      readout = t("shot.cursor", tc.toFixed(1), w.toFixed(1), cut);
+      readout = t("shot.cursor", tc.toFixed(1), fixed(w), cut);
     this._tAt = g.tAt;
     return html`
       ${this._chart(
@@ -275,10 +276,10 @@ export class OpenBrewByWeightShotChartCard extends OpenBrewByWeightCard<ShotChar
       f = shot.flow.length && tc >= shot.flow[0].t && tc <= shot.flow.at(-1)!.t ? curveAt(shot.flow, tc) : null,
       readout =
         view === "weight"
-          ? `${tc.toFixed(1)} s · ${w.toFixed(1)} g`
+          ? `${tc.toFixed(1)} s · ${fixed(w)} g`
           : view === "flow"
             ? `${tc.toFixed(1)} s · ${f?.toFixed(1) ?? "—"} g/s`
-            : t("shot.flow_cursor", tc.toFixed(1), w.toFixed(1), f?.toFixed(1) ?? "—"),
+            : t("shot.flow_cursor", tc.toFixed(1), fixed(w), f?.toFixed(1) ?? "—"),
       kinds = [...new Set(m.segs.map((s) => s.kind))],
       series = (paths: SeriesPath[], flow: boolean) => {
         const cls = (s: SeriesPath) => (flow ? "flow" : `weight ${s.kind}`);

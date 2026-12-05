@@ -3,7 +3,7 @@ import golden from "./fixtures/preset-golden.json";
 import last from "../../tests/fixtures/integration_last_shot.json";
 import { presetGeometry } from "../src/preset-chart";
 import { polyline, sparkGeometry } from "../src/shot-chart";
-import { buildShotSparkModel, curveAt, expandShot, shotRuleModel, type ShotRow } from "../src/shot-model";
+import { buildShotSparkModel, curveAt, expandShot, fixed, shotRuleModel, type ShotRow } from "../src/shot-model";
 
 type Golden = { input: Record<string, unknown>; model: Record<string, unknown>; rule: Record<string, unknown>; graph: string };
 const shots = golden.shots as Record<string, Golden>;
@@ -89,5 +89,19 @@ describe("weight and flow chart", () => {
     expect(flow.weight).toEqual([]);
     expect(flow.held).toEqual([]);
     expect(flow.flowLabels[0].anchor).toBe("end");
+  });
+});
+
+describe("fixed", () => {
+  it("rounds hundredths ending in 5 up, as the firmware does", () => {
+    expect([36.05, 3605 / 100, 36.05 - 36, -0.05, -0.04, 36.9 / 18, 327.65].map((v) => fixed(v))).toEqual([
+      "36.1", "36.1", "0.1", "-0.1", "0.0", "2.1", "327.7",
+    ]);
+    expect(fixed(36.09 / 18, 2)).toBe("2.01");
+    for (let cg = -32768; cg < 32768; cg++) {
+      const m = Math.abs(cg),
+        d = Math.floor(m / 10) + (m % 10 >= 5 ? 1 : 0);
+      expect(fixed(cg / 100)).toBe((cg < 0 && d ? "-" : "") + (d / 10).toFixed(1));
+    }
   });
 });

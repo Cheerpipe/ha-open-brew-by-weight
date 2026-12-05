@@ -685,7 +685,7 @@ var me = (e, t) => {
 						index: a,
 						name: r[2],
 						strings: n,
-						ctor: r[1] === "." ? ye : r[1] === "?" ? be : r[1] === "@" ? xe : ve
+						ctor: r[1] === "." ? be : r[1] === "?" ? xe : r[1] === "@" ? Se : ye
 					}), i.removeAttribute(e);
 				} else e.startsWith(I) && (c.push({
 					type: 6,
@@ -723,12 +723,12 @@ var me = (e, t) => {
 		return n.innerHTML = e, n;
 	}
 };
-function K(e, t, n = e, r) {
+function ge(e, t, n = e, r) {
 	if (t === U) return t;
 	let i = r === void 0 ? n._$Cl : n._$Co?.[r], a = z(t) ? void 0 : t._$litDirective$;
-	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = K(e, i._$AS(e, t.values), i, r)), t;
+	return i?.constructor !== a && (i?._$AO?.(!1), a === void 0 ? i = void 0 : (i = new a(e), i._$AT(e, n, r)), r === void 0 ? n._$Cl = i : (n._$Co ??= [])[r] = i), i !== void 0 && (t = ge(e, i._$AS(e, t.values), i, r)), t;
 }
-var ge = class {
+var _e = class {
 	constructor(e, t) {
 		this._$AV = [], this._$AN = void 0, this._$AD = e, this._$AM = t;
 	}
@@ -745,7 +745,7 @@ var ge = class {
 		for (; s !== void 0;) {
 			if (a === s.index) {
 				let t;
-				s.type === 2 ? t = new _e(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Se(i, this, e)), this._$AV.push(t), s = n[++o];
+				s.type === 2 ? t = new ve(i, i.nextSibling, this, e) : s.type === 1 ? t = new s.ctor(i, s.name, s.strings, this, e) : s.type === 6 && (t = new Ce(i, this, e)), this._$AV.push(t), s = n[++o];
 			}
 			a !== s?.index && (i = G.nextNode(), a++);
 		}
@@ -755,7 +755,7 @@ var ge = class {
 		let t = 0;
 		for (let n of this._$AV) n !== void 0 && (n.strings === void 0 ? n._$AI(e[t]) : (n._$AI(e, n, t), t += n.strings.length - 2)), t++;
 	}
-}, _e = class e {
+}, ve = class e {
 	get _$AU() {
 		return this._$AM?._$AU ?? this._$Cv;
 	}
@@ -773,7 +773,7 @@ var ge = class {
 		return this._$AB;
 	}
 	_$AI(e, t = this) {
-		e = K(this, e, t), z(e) ? e === W || e == null || e === "" ? (this._$AH !== W && this._$AR(), this._$AH = W) : e !== this._$AH && e !== U && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? re(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
+		e = ge(this, e, t), z(e) ? e === W || e == null || e === "" ? (this._$AH !== W && this._$AR(), this._$AH = W) : e !== this._$AH && e !== U && this._(e) : e._$litType$ === void 0 ? e.nodeType === void 0 ? re(e) ? this.k(e) : this._(e) : this.T(e) : this.$(e);
 	}
 	O(e) {
 		return this._$AA.parentNode.insertBefore(e, this._$AB);
@@ -788,7 +788,7 @@ var ge = class {
 		let { values: t, _$litType$: n } = e, r = typeof n == "number" ? this._$AC(e) : (n.el === void 0 && (n.el = he.createElement(pe(n.h, n.h[0]), this.options)), n);
 		if (this._$AH?._$AD === r) this._$AH.p(t);
 		else {
-			let e = new ge(r, this), n = e.u(this.options);
+			let e = new _e(r, this), n = e.u(this.options);
 			e.p(t), this.T(n), this._$AH = e;
 		}
 	}
@@ -811,7 +811,7 @@ var ge = class {
 	setConnected(e) {
 		this._$AM === void 0 && (this._$Cv = e, this._$AP?.(e));
 	}
-}, ve = class {
+}, ye = class {
 	get tagName() {
 		return this.element.tagName;
 	}
@@ -823,43 +823,43 @@ var ge = class {
 	}
 	_$AI(e, t = this, n, r) {
 		let i = this.strings, a = !1;
-		if (i === void 0) e = K(this, e, t, 0), a = !z(e) || e !== this._$AH && e !== U, a && (this._$AH = e);
+		if (i === void 0) e = ge(this, e, t, 0), a = !z(e) || e !== this._$AH && e !== U, a && (this._$AH = e);
 		else {
 			let r = e, o, s;
-			for (e = i[0], o = 0; o < i.length - 1; o++) s = K(this, r[n + o], t, o), s === U && (s = this._$AH[o]), a ||= !z(s) || s !== this._$AH[o], s === W ? e = W : e !== W && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
+			for (e = i[0], o = 0; o < i.length - 1; o++) s = ge(this, r[n + o], t, o), s === U && (s = this._$AH[o]), a ||= !z(s) || s !== this._$AH[o], s === W ? e = W : e !== W && (e += (s ?? "") + i[o + 1]), this._$AH[o] = s;
 		}
 		a && !r && this.j(e);
 	}
 	j(e) {
 		e === W ? this.element.removeAttribute(this.name) : this.element.setAttribute(this.name, e ?? "");
 	}
-}, ye = class extends ve {
+}, be = class extends ye {
 	constructor() {
 		super(...arguments), this.type = 3;
 	}
 	j(e) {
 		this.element[this.name] = e === W ? void 0 : e;
 	}
-}, be = class extends ve {
+}, xe = class extends ye {
 	constructor() {
 		super(...arguments), this.type = 4;
 	}
 	j(e) {
 		this.element.toggleAttribute(this.name, !!e && e !== W);
 	}
-}, xe = class extends ve {
+}, Se = class extends ye {
 	constructor(e, t, n, r, i) {
 		super(e, t, n, r, i), this.type = 5;
 	}
 	_$AI(e, t = this) {
-		if ((e = K(this, e, t, 0) ?? W) === U) return;
+		if ((e = ge(this, e, t, 0) ?? W) === U) return;
 		let n = this._$AH, r = e === W && n !== W || e.capture !== n.capture || e.once !== n.once || e.passive !== n.passive, i = e !== W && (n === W || r);
 		r && this.element.removeEventListener(this.name, this, n), i && this.element.addEventListener(this.name, this, e), this._$AH = e;
 	}
 	handleEvent(e) {
 		typeof this._$AH == "function" ? this._$AH.call(this.options?.host ?? this.element, e) : this._$AH.handleEvent(e);
 	}
-}, Se = class {
+}, Ce = class {
 	constructor(e, t, n) {
 		this.element = e, this.type = 6, this._$AN = void 0, this._$AM = t, this.options = n;
 	}
@@ -867,18 +867,18 @@ var ge = class {
 		return this._$AM._$AU;
 	}
 	_$AI(e) {
-		K(this, e);
+		ge(this, e);
 	}
-}, Ce = j.litHtmlPolyfillSupport;
-Ce?.(he, _e), (j.litHtmlVersions ??= []).push("3.3.3");
-var we = (e, t, n) => {
+}, we = j.litHtmlPolyfillSupport;
+we?.(he, ve), (j.litHtmlVersions ??= []).push("3.3.3");
+var Te = (e, t, n) => {
 	let r = n?.renderBefore ?? t, i = r._$litPart$;
 	if (i === void 0) {
 		let e = n?.renderBefore ?? null;
-		r._$litPart$ = i = new _e(t.insertBefore(R(), e), e, void 0, n ?? {});
+		r._$litPart$ = i = new ve(t.insertBefore(R(), e), e, void 0, n ?? {});
 	}
 	return i._$AI(e), i;
-}, Te = globalThis, q = class extends A {
+}, Ee = globalThis, K = class extends A {
 	constructor() {
 		super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
 	}
@@ -888,7 +888,7 @@ var we = (e, t, n) => {
 	}
 	update(e) {
 		let t = this.render();
-		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = we(t, this.renderRoot, this.renderOptions);
+		this.hasUpdated || (this.renderOptions.isConnected = this.isConnected), super.update(e), this._$Do = Te(t, this.renderRoot, this.renderOptions);
 	}
 	connectedCallback() {
 		super.connectedCallback(), this._$Do?.setConnected(!0);
@@ -900,30 +900,30 @@ var we = (e, t, n) => {
 		return U;
 	}
 };
-q._$litElement$ = !0, q.finalized = !0, Te.litElementHydrateSupport?.({ LitElement: q });
-var Ee = Te.litElementPolyfillSupport;
-Ee?.({ LitElement: q }), (Te.litElementVersions ??= []).push("4.2.2");
+K._$litElement$ = !0, K.finalized = !0, Ee.litElementHydrateSupport?.({ LitElement: K });
+var De = Ee.litElementPolyfillSupport;
+De?.({ LitElement: K }), (Ee.litElementVersions ??= []).push("4.2.2");
 // src/ha.ts
-var J = "open_brew_by_weight", De = (e, t) => Object.values(e.entities).find((e) => e.device_id === t && e.platform === "open_brew_by_weight" && e.entity_id.startsWith("select."))?.entity_id, Oe = (e) => Object.values(e.entities).find((e) => e.platform === "open_brew_by_weight" && e.device_id)?.device_id ?? void 0, ke = 2e3, Ae = (e, t, n) => Me(e, {
-	type: `${J}/subscribe`,
+var q = "open_brew_by_weight", Oe = (e, t) => Object.values(e.entities).find((e) => e.device_id === t && e.platform === "open_brew_by_weight" && e.entity_id.startsWith("select."))?.entity_id, ke = (e) => Object.values(e.entities).find((e) => e.platform === "open_brew_by_weight" && e.device_id)?.device_id ?? void 0, Ae = 2e3, je = (e, t, n) => Ne(e, {
+	type: `${q}/subscribe`,
 	device_id: t
-}, n), je = (e, t, n, r, i) => Me(e, {
-	type: `${J}/stats/subscribe`,
+}, n), Me = (e, t, n, r, i) => Ne(e, {
+	type: `${q}/stats/subscribe`,
 	device_id: t,
 	window: n,
 	preset: r
 }, i);
-function Me(e, t, n) {
+function Ne(e, t, n) {
 	let r = !1, i, a, o = () => {
 		a = void 0, e.connection.subscribeMessage((e) => {
-			typeof e == "object" && e && "unloaded" in e ? (i?.(), i = void 0, n({ status: "loading" }), r || (a = setTimeout(o, ke))) : n({
+			typeof e == "object" && e && "unloaded" in e ? (i?.(), i = void 0, n({ status: "loading" }), r || (a = setTimeout(o, Ae))) : n({
 				status: "ready",
 				data: e
 			});
 		}, t).then((e) => {
 			r ? e() : i = e;
 		}, () => {
-			n({ status: "not_found" }), r || (a = setTimeout(o, ke * 5));
+			n({ status: "not_found" }), r || (a = setTimeout(o, Ae * 5));
 		});
 	};
 	return o(), () => {
@@ -931,16 +931,16 @@ function Me(e, t, n) {
 	};
 }
 // src/base-card.ts
-var Y;
-function Ne(e, t) {
-	if (Y === void 0) try {
-		Y = document.createElement("canvas").getContext("2d");
+var J;
+function Pe(e, t) {
+	if (J === void 0) try {
+		J = document.createElement("canvas").getContext("2d");
 	} catch {
-		Y = null;
+		J = null;
 	}
-	return Y ? (Y.font = t, Y.measureText(e).width) : e.length * 6.5;
+	return J ? (J.font = t, J.measureText(e).width) : e.length * 6.5;
 }
-function Pe(e, t, n, r, i, a) {
+function Fe(e, t, n, r, i, a) {
 	let o = e.split(" · "), s = (e) => !r || e + 28 <= Math.max(t, r - t), c = [e], l = a(e), u = 9;
 	if (!s(l) && o.length > 1) {
 		let e = Math.max(1, o.length - 2);
@@ -955,7 +955,7 @@ function Pe(e, t, n, r, i, a) {
 		py: p
 	};
 }
-var X = class extends q {
+var Y = class extends K {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -981,10 +981,10 @@ var X = class extends q {
 		super.disconnectedCallback(), this._stop?.(), this._stop = void 0, this._resize?.disconnect(), this._resize = void 0;
 	}
 	_measure(e, t, n = 400) {
-		return Ne(e, `${n} ${t}px ${getComputedStyle(this).fontFamily || "sans-serif"}`);
+		return Pe(e, `${n} ${t}px ${getComputedStyle(this).fontFamily || "sans-serif"}`);
 	}
 	_pillAt(e, t, n, r, i) {
-		let a = Pe(e, t, n, r, i, (e) => this._measure(e, 11, 600));
+		let a = Fe(e, t, n, r, i, (e) => this._measure(e, 11, 600));
 		return H`<g class="pill" transform=${`translate(${a.px} ${a.py})`}>
       <rect y=${-a.h} rx="9" height=${2 * a.h} width=${a.pw}/>
       <text class="axis-label strong" x="8" y="4">${a.lines.length === 1 ? a.lines[0] : a.lines.map((e, t) => H`<tspan x="8" dy=${t ? 16 : -9}>${e}</tspan>`)}</text></g>`;
@@ -999,11 +999,11 @@ var X = class extends q {
 	}
 	_follow() {
 		let e = this._config?.device_id ?? "";
-		this.hass && this.isConnected && e !== this._following && (this._stop?.(), this._following = e, e ? (this._state = { status: "loading" }, this._stop = Ae(this.hass, e, (e) => this._state = e)) : this._state = { status: "not_found" });
+		this.hass && this.isConnected && e !== this._following && (this._stop?.(), this._following = e, e ? (this._state = { status: "loading" }, this._stop = je(this.hass, e, (e) => this._state = e)) : this._state = { status: "not_found" });
 	}
-}, Fe = .18;
-function Ie(e) {
-	let t = (e) => Number.isFinite(Number(e)) ? Number(e) : NaN, n = t(e.goalWeightG), r = t(e.fastBeforeS), i = t(e.slowAfterS), a = t(e.bbwProtectionMs) / 1e3, o = t(e.operationalWallMs) / 1e3, s = t(e.fastRampS), c = t(e.slowRampS), l = Le(e.fastCurve, e.fastCurveHardness), u = Le(e.slowCurve, e.slowCurveHardness), d = !!e.fastExtractionGuardEnabled, f = !!e.slowExtractionGuardEnabled, p = t(e.fastMarginG), m = t(e.slowMarginG), h = d ? n + p : n, g = f ? n - m : n, _ = Math.max(0, Math.min(t(e.firstDropS) || 0, r - .5));
+}, Ie = .18;
+function Le(e) {
+	let t = (e) => Number.isFinite(Number(e)) ? Number(e) : NaN, n = t(e.goalWeightG), r = t(e.fastBeforeS), i = t(e.slowAfterS), a = t(e.bbwProtectionMs) / 1e3, o = t(e.operationalWallMs) / 1e3, s = t(e.fastRampS), c = t(e.slowRampS), l = Re(e.fastCurve, e.fastCurveHardness), u = Re(e.slowCurve, e.slowCurveHardness), d = !!e.fastExtractionGuardEnabled, f = !!e.slowExtractionGuardEnabled, p = t(e.fastMarginG), m = t(e.slowMarginG), h = d ? n + p : n, g = f ? n - m : n, _ = Math.max(0, Math.min(t(e.firstDropS) || 0, r - .5));
 	return ![
 		n,
 		r,
@@ -1038,7 +1038,7 @@ function Ie(e) {
 		scrubMin: Math.max(a, _ + .5)
 	};
 }
-function Le(e, t) {
+function Re(e, t) {
 	let n = [
 		"even",
 		"early",
@@ -1054,7 +1054,7 @@ function Le(e, t) {
 	].indexOf(String(t));
 	return i < 0 ? NaN : n * 3 + i;
 }
-var Re = [
+var ze = [
 	[2, 2],
 	[3, 3],
 	[4, 4],
@@ -1065,44 +1065,44 @@ var Re = [
 	[4, 2],
 	[6, 2]
 ];
-function ze(e, t) {
+function Be(e, t) {
 	let n = Math.floor(e), r = e - n;
 	if (r > 0) {
-		let e = ze(n, t);
-		return e + (ze(n + 1, t) - e) * r;
+		let e = Be(n, t);
+		return e + (Be(n + 1, t) - e) * r;
 	}
-	let [i, a] = Re[e], o = i + a - 1, s = 0, c = 1;
+	let [i, a] = ze[e], o = i + a - 1, s = 0, c = 1;
 	for (let e = 0; e <= o; e++) e >= i && (s += c * t ** e * (1 - t) ** (o - e)), c = c * (o - e) / (e + 1);
 	return s;
 }
-function Be(e, t, n, r, i) {
+function Ve(e, t, n, r, i) {
 	let a = Math.floor(r), o = Math.round((r - a) * 100);
 	if (o > 0) {
-		let r = Be(e, t, n, a, i), s = Be(e, t, n, a + 1, i);
+		let r = Ve(e, t, n, a, i), s = Ve(e, t, n, a + 1, i);
 		return Math.floor((r * (100 - o) + s * o + 50) / 100);
 	}
-	let [s, c] = Re[r], l = s + c - 1, u = BigInt(0), d = BigInt(1);
+	let [s, c] = ze[r], l = s + c - 1, u = BigInt(0), d = BigInt(1);
 	for (let e = 0; e <= l; e++) e >= s === i && (u += d * BigInt(t) ** BigInt(e) * BigInt(n - t) ** BigInt(l - e)), d = d * BigInt(l - e) / BigInt(e + 1);
 	return Number(BigInt(e) * u / BigInt(n) ** BigInt(l));
 }
-function Ve(e, t) {
+function He(e, t) {
 	let n = (e) => Math.round(e * 1e3), r = (e) => Math.round(e * 10), i = n(Math.max(t.prot, Math.min(t.wall, e))), a = r(t.goal), o = n(Math.max(t.prot, t.t1 - t.dFast)), s = n(t.t1), c = n(t.t2), l = n(Math.min(t.wall, t.t2 + t.dSlow));
 	if (i < s) {
 		let e = t.fast ? r(t.fastMargin) : 0;
-		return (a + (i < o ? e : Be(e, i - o, s - o, t.curveFast, !1))) / 10;
+		return (a + (i < o ? e : Ve(e, i - o, s - o, t.curveFast, !1))) / 10;
 	}
 	if (i > c || i === c && l === c) {
 		let e = t.slow ? r(t.slowMargin) : 0;
-		return (a - (i >= l ? e : Be(e, i - c, l - c, t.curveSlow, !0))) / 10;
+		return (a - (i >= l ? e : Ve(e, i - c, l - c, t.curveSlow, !0))) / 10;
 	}
 	return a / 10;
 }
-function He(e, t, n, r = 0) {
+function Ue(e, t, n, r = 0) {
 	let i = Math.max(0, e - r) / (n - r);
-	return t * (2 * Fe * i + (1 - 2 * Fe) * i * i);
+	return t * (2 * Ie * i + (1 - 2 * Ie) * i * i);
 }
-function Ue(e, t) {
-	let n = Ve(e, t), r = Fe, i = (Math.sqrt(4 * r * r + 4 * (1 - 2 * r) * n / t.goal) - 2 * r) / (2 * (1 - 2 * r)), a = t.firstDrop + (e - t.firstDrop) / i;
+function We(e, t) {
+	let n = He(e, t), r = Ie, i = (Math.sqrt(4 * r * r + 4 * (1 - 2 * r) * n / t.goal) - 2 * r) / (2 * (1 - 2 * r)), a = t.firstDrop + (e - t.firstDrop) / i;
 	return {
 		stop: e,
 		weight: n,
@@ -1111,17 +1111,17 @@ function Ue(e, t) {
 		atTarget: Math.abs(n - t.goal) < .05
 	};
 }
-var We = (e) => Math.max(e.scrubMin, Math.round((e.t1 + e.t2) * 5) / 10);
-function Ge(e, t, n = {}) {
+var Ge = (e) => Math.max(e.scrubMin, Math.round((e.t1 + e.t2) * 5) / 10);
+function Ke(e, t, n = {}) {
 	let { arrivals: r = [], compact: i = !1, tens: a = !1, maxG: o = 0, maxT: s = 0 } = n, c = t, l = Math.round(i ? Math.min(180, Math.max(140, c * .48)) : Math.min(220, Math.max(180, c * .56))), u = c - 10, d = l - 18, f = Math.ceil(Math.max(e.ceil, o) + 2), p = f > 30 ? 10 : 5, m = Math.max(e.wall, s), h = (e) => 34 + (u - 34) * e / m, g = (e) => d - (d - 14) * e / f, _ = (e) => +(+e).toFixed(1), v = (e, t) => h(e).toFixed(2) + " " + g(t).toFixed(2), y = (e, t, n, r, i) => {
 		if (!i) return `C${v(e + (n - e) / 3, t)} ${v(e + 2 * (n - e) / 3, r)} ${v(n, r)}`;
 		let a = "";
-		for (let o = 1; o <= 48; o++) a += `L${v(e + (n - e) * o / 48, t + (r - t) * ze(i, o / 48))}`;
+		for (let o = 1; o <= 48; o++) a += `L${v(e + (n - e) * o / 48, t + (r - t) * Be(i, o / 48))}`;
 		return a;
 	}, b = Math.max(e.prot, e.t1 - e.dFast), x = Math.min(e.wall, e.t2 + e.dSlow), S = `L${v(b, e.ceil)}` + y(b, e.ceil, e.t1, e.goal, e.curveFast), C = `L${v(e.t2, e.goal)}`, w = y(e.t2, e.goal, x, e.floor, e.curveSlow) + `L${v(e.wall, e.floor)}`, T = e.firstDrop, E = (t) => {
-		let n = Fe, r = (f + 1) / e.goal;
+		let n = Ie, r = (f + 1) / e.goal;
 		return Math.min(m, T + (t - T) * (Math.sqrt(4 * n * n + 4 * (1 - 2 * n) * r) - 2 * n) / (2 * (1 - 2 * n)));
-	}, D = (t, n) => v(T + (n - T) / 2, e.goal * Fe * (n - T) / (t - T)), O = (t, n = E(t)) => v(n, He(n, e.goal, t, T)), k = (e, t = E(e)) => `Q${D(e, t)} ${O(e, t)}`, A = (e, t = E(e)) => `Q${D(e, t)} ${v(T, 0)}`, j = `M${v(0, 0)}L${v(T, 0)}`, M = `M${v(T, 0)}`, N = `L${v(m, f + 1)}`, P = Math.max(T + .5, e.t1 - e.dFast), F = e.t2 + e.dSlow, I = [], ee = [], te = [];
+	}, D = (t, n) => v(T + (n - T) / 2, e.goal * Ie * (n - T) / (t - T)), O = (t, n = E(t)) => v(n, Ue(n, e.goal, t, T)), k = (e, t = E(e)) => `Q${D(e, t)} ${O(e, t)}`, A = (e, t = E(e)) => `Q${D(e, t)} ${v(T, 0)}`, j = `M${v(0, 0)}L${v(T, 0)}`, M = `M${v(T, 0)}`, N = `L${v(m, f + 1)}`, P = Math.max(T + .5, e.t1 - e.dFast), F = e.t2 + e.dSlow, I = [], ee = [], te = [];
 	for (let e = 0; e <= f; e += p) I.push(`M34 ${g(e).toFixed(1)}H${u}`), ee.push({
 		x: 30,
 		y: g(e) + 3,
@@ -1182,7 +1182,7 @@ function Ge(e, t, n = {}) {
 		},
 		arrivals: r.filter((e) => e <= m).map((t) => ({
 			x: h(t),
-			y: g(Ve(t, e))
+			y: g(He(t, e))
 		})),
 		pace: (e, t) => M + k(e, t),
 		noCutLabel: !i && h(e.prot) - 34 >= 96,
@@ -1202,7 +1202,7 @@ function Ge(e, t, n = {}) {
 	};
 }
 // src/theme.ts
-var Ke = p`
+var qe = p`
   /* Defaults live in private variables, so a theme, the card, or ha-card can
      set any --obbw-* variable and win. */
   :host {
@@ -1483,7 +1483,7 @@ var Ke = p`
     padding: 8px 0;
     color: var(--_muted);
   }
-`, qe = p`
+`, Je = p`
   :where(ha-card) {
     height: 100%;
     box-sizing: border-box;
@@ -1562,7 +1562,7 @@ var Ke = p`
   :where(.chip.manual) {
     --_c: var(--_muted);
   }
-`, Je = {
+`, Ye = {
 	preset: "active",
 	show_header: !0,
 	show_selector: !0,
@@ -1571,16 +1571,16 @@ var Ke = p`
 	show_arrivals: !0,
 	show_legend: !0,
 	show_note: !0
-}, Z = (e) => +(+e).toFixed(1), Ye = 0, Xe = class extends X {
+}, X = (e) => +(+e).toFixed(1), Xe = 0, Ze = class extends Y {
 	static {
 		this.properties = {
-			...X.properties,
+			...Y.properties,
 			_scrub: { state: !0 },
 			_held: { state: !0 }
 		};
 	}
 	constructor() {
-		super(), this.defaults = Je, this._id = `obbw${++Ye}`, this._down = (e) => {
+		super(), this.defaults = Ye, this._id = `obbw${++Xe}`, this._down = (e) => {
 			e.currentTarget.setPointerCapture(e.pointerId), this.renderRoot.querySelector(".scrub")?.focus({ preventScroll: !0 }), this._held = !0, this._at(e);
 		}, this._move = (e) => {
 			e.currentTarget.hasPointerCapture(e.pointerId) && this._at(e);
@@ -1601,7 +1601,7 @@ var Ke = p`
 	}
 	static getStubConfig(e) {
 		return {
-			device_id: Oe(e),
+			device_id: ke(e),
 			preset: "active"
 		};
 	}
@@ -1628,7 +1628,7 @@ var Ke = p`
 		let { data: n } = t, r = this._config, i = r.preset === "active" || r.preset == null, a = n.presets.find((e) => e.id === (i ? n.activePresetId : Number(r.preset)));
 		if (!a) return V`<p class="message">${e("state.missing_preset")}</p>`;
 		if (a.goalWeightG == null) return V`<p class="message">${e("state.no_rules")}</p>`;
-		let o = Ie(a);
+		let o = Le(a);
 		return V`
       ${r.show_header ? this._header(e, n, a, i) : W}
       ${n.available ? W : V`<p class="message" part="status">${e("state.unavailable")}</p>`}
@@ -1636,10 +1636,10 @@ var Ke = p`
     `;
 	}
 	_header(e, t, n, r) {
-		let i = this._config, a = r && i.show_selector && this.hass ? De(this.hass, i.device_id) : void 0, o = [
+		let i = this._config, a = r && i.show_selector && this.hass ? Oe(this.hass, i.device_id) : void 0, o = [
 			e(r ? "header.active" : "header.preset"),
-			e("header.target", Z(n.goalWeightG)),
-			...n.doseG ? [e("header.dose", Z(n.doseG))] : []
+			e("header.target", X(n.goalWeightG)),
+			...n.doseG ? [e("header.dose", X(n.doseG))] : []
 		].join(" · ");
 		return V`<div class="header" part="header">
       <div class="titles">
@@ -1667,15 +1667,15 @@ var Ke = p`
 	}
 	_chart(e, t, n) {
 		if (!this._width) return V`<div class="chart"></div>`;
-		let r = this._config, i = Ge(t, this._width, { arrivals: r.show_arrivals ? n.arrivalsS : [] }), a = `${n.id}:${t.t1}:${t.t2}:${t.wall}`, o = this._id;
-		this._geometry = i, this._model = t, this._scrubKey === a && this._scrub >= t.scrubMin && this._scrub <= t.wall || (this._scrub = We(t), this._scrubKey = a);
-		let s = Ue(this._scrub, t), c = [
-			Z(t.goal),
+		let r = this._config, i = Ke(t, this._width, { arrivals: r.show_arrivals ? n.arrivalsS : [] }), a = `${n.id}:${t.t1}:${t.t2}:${t.wall}`, o = this._id;
+		this._geometry = i, this._model = t, this._scrubKey === a && this._scrub >= t.scrubMin && this._scrub <= t.wall || (this._scrub = Ge(t), this._scrubKey = a);
+		let s = We(this._scrub, t), c = [
+			X(t.goal),
 			s.arrival.toFixed(1),
 			e(`verdict.${s.verdict}`),
 			s.weight.toFixed(1),
 			s.stop.toFixed(1)
-		], l = e(s.atTarget ? "graph.readout_target" : "graph.readout", ...c), u = Math.max(t.prot, t.t1 - t.dFast), d = Math.min(t.wall, t.t2 + t.dSlow), f = e("graph.summary", Z(t.prot), Z(t.ceil), Z(u), Z(t.goal), Z(t.t1), Z(t.t2), Z(t.floor), Z(d), Z(t.wall)), p = (e, t, n) => H`<path class=${n ? `band ${e}` : "band-off"} part=${`band ${e}`} d=${t} fill=${`url(#${o}${e})`}/>`, m = (e, t) => H`<linearGradient id=${o + e} x1="0" y1="0" x2="0" y2="1"><stop class=${t}/><stop class=${`${t} stop-fade`} offset="1"/></linearGradient>`, h = (e, t, n, r = "", i = "middle") => H`<text class=${`axis-label ${r}`} x=${e.toFixed(1)} y=${t.toFixed(1)} text-anchor=${i}>${n}</text>`, g = i.X(s.stop), _ = i.Y(s.weight), v = e("graph.pill", ...c);
+		], l = e(s.atTarget ? "graph.readout_target" : "graph.readout", ...c), u = Math.max(t.prot, t.t1 - t.dFast), d = Math.min(t.wall, t.t2 + t.dSlow), f = e("graph.summary", X(t.prot), X(t.ceil), X(u), X(t.goal), X(t.t1), X(t.t2), X(t.floor), X(d), X(t.wall)), p = (e, t, n) => H`<path class=${n ? `band ${e}` : "band-off"} part=${`band ${e}`} d=${t} fill=${`url(#${o}${e})`}/>`, m = (e, t) => H`<linearGradient id=${o + e} x1="0" y1="0" x2="0" y2="1"><stop class=${t}/><stop class=${`${t} stop-fade`} offset="1"/></linearGradient>`, h = (e, t, n, r = "", i = "middle") => H`<text class=${`axis-label ${r}`} x=${e.toFixed(1)} y=${t.toFixed(1)} text-anchor=${i}>${n}</text>`, g = i.X(s.stop), _ = i.Y(s.weight), v = e("graph.pill", ...c);
 		return V`
       <div
         class="chart ${this._held ? "held" : ""}"
@@ -1710,10 +1710,10 @@ var Ke = p`
             <path class="cut-line ${t.mode === "timerOnly" ? "off" : ""}" part="cut-line" d=${i.cut} />
             ${i.arrivals.map((e) => H`<circle class="recent-shot" part="recent-shot" cx=${e.x.toFixed(1)} cy=${e.y.toFixed(1)} r="3"/>`)}
             ${i.noCutLabel ? h((i.L + i.hatch.x + i.hatch.width) / 2, (i.T + i.B) / 2, e("graph.no_cut"), "halo") : W}
-            ${h(i.R - 2, i.target + (i.targetAbove ? -4 : 13), e("graph.target", Z(t.goal)), "halo strong", "end")}
-            ${i.holds.up ? h(i.holds.up.x, i.holds.up.y, e("graph.up_to", Z(t.ceil)), "halo hold", "start") : W}
-            ${i.holds.down ? h(i.holds.down.x, i.holds.down.y, e("graph.down_to", Z(t.floor)), "halo hold", "end") : W}
-            ${h(i.maxX, i.T - 4, e("graph.max", Z(t.wall)), "", "end")}
+            ${h(i.R - 2, i.target + (i.targetAbove ? -4 : 13), e("graph.target", X(t.goal)), "halo strong", "end")}
+            ${i.holds.up ? h(i.holds.up.x, i.holds.up.y, e("graph.up_to", X(t.ceil)), "halo hold", "start") : W}
+            ${i.holds.down ? h(i.holds.down.x, i.holds.down.y, e("graph.down_to", X(t.floor)), "halo hold", "end") : W}
+            ${h(i.maxX, i.T - 4, e("graph.max", X(t.wall)), "", "end")}
           </g>
           ${r.show_example ? H`<g class="scrub" part="scrub" role="slider" tabindex="0" aria-label=${e("graph.scrub")}
                 aria-valuemin=${t.scrubMin} aria-valuemax=${t.wall} aria-valuenow=${s.stop.toFixed(1)}
@@ -1759,21 +1759,21 @@ var Ke = p`
 		this._seek(this._geometry.tAt((e.clientX - n.left) * this._geometry.width / n.width));
 	}
 	static {
-		this.styles = [Ke, qe];
+		this.styles = [qe, Je];
 	}
-}, Ze;
-function Qe() {
-	return customElements.get("ha-form") ? Promise.resolve() : (Ze ??= (async () => {
+}, Qe;
+function $e() {
+	return customElements.get("ha-form") ? Promise.resolve() : (Qe ??= (async () => {
 		await (await (await window.loadCardHelpers?.())?.createCardElement({
 			type: "entities",
 			entities: []
 		}))?.constructor.getConfigElement?.();
 	})().catch(() => {
-		Ze = void 0;
-	}), Ze);
+		Qe = void 0;
+	}), Qe);
 }
 // src/preset-card-editor.ts
-var $e = [
+var et = [
 	"show_header",
 	"show_selector",
 	"show_example",
@@ -1781,7 +1781,7 @@ var $e = [
 	"show_arrivals",
 	"show_legend",
 	"show_note"
-], et = class extends q {
+], tt = class extends K {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -1790,7 +1790,7 @@ var $e = [
 		};
 	}
 	connectedCallback() {
-		super.connectedCallback(), Qe().then(() => this.requestUpdate());
+		super.connectedCallback(), $e().then(() => this.requestUpdate());
 	}
 	setConfig(e) {
 		this._config = e;
@@ -1800,14 +1800,14 @@ var $e = [
 	}
 	updated(e) {
 		let t = this._config?.device_id;
-		this.hass && t !== this._following && (this._stop?.(), this._following = t, this._state = void 0, t && (this._stop = Ae(this.hass, t, (e) => this._state = e)));
+		this.hass && t !== this._following && (this._stop?.(), this._following = t, this._state = void 0, t && (this._stop = je(this.hass, t, (e) => this._state = e)));
 	}
 	render() {
 		if (!this.hass || !this._config) return W;
 		let e = n(this.hass.locale?.language ?? this.hass.language), t = this._state?.status === "ready" ? this._state.data.presets : [], r = [
 			{
 				name: "device_id",
-				selector: { device: { integration: J } }
+				selector: { device: { integration: q } }
 			},
 			{
 				name: "preset",
@@ -1829,14 +1829,14 @@ var $e = [
 			{
 				name: "",
 				type: "grid",
-				schema: $e.map((e) => ({
+				schema: et.map((e) => ({
 					name: e,
 					selector: { boolean: {} }
 				}))
 			}
 		], i = {
 			preset: "active",
-			...Object.fromEntries($e.map((e) => [e, !0])),
+			...Object.fromEntries(et.map((e) => [e, !0])),
 			...this._config,
 			...typeof this._config.preset == "number" ? { preset: String(this._config.preset) } : {}
 		};
@@ -1856,127 +1856,9 @@ var $e = [
 			composed: !0
 		}));
 	}
-}, tt = [
-	"duration",
-	"yield",
-	"goal",
-	"error",
-	"drip",
-	"avg_flow",
-	"max_flow",
-	"first_drop",
-	"dose",
-	"ratio",
-	"target_temp",
-	"cut_at",
-	"drip_delay",
-	"late_cup",
-	"ended",
-	"shot_type",
-	"preset",
-	"scale",
-	"rating"
-], Q = (e) => typeof e == "number" && Number.isFinite(e) ? e : null;
-function nt(e, t) {
-	if (typeof e == "number" && e !== 0) return e;
-	if (Array.isArray(t)) {
-		for (let e = t.length - 1; e >= 0; e--) if (typeof t[e] == "number" && t[e] !== 0) return t[e] / 100;
-	}
-	return typeof e == "number" ? e : null;
-}
-function rt(e) {
-	let t = Q(e.avgFlowGS);
-	if (t !== null) return t;
-	let n = nt(e.actualG, e.wCg), r = Q(e.durationS), i = Q(e.firstDropS) ?? Q(e.dropS);
-	return n == null || r == null || i == null || !(r - i > .5) || !(n > 0) ? null : n / (r - i);
-}
-function it(e, t, n) {
-	let r = t?.pts.reduce((e, t) => t.t > e.t ? t : e), i = t && e.endS != null && (t.dripSegs[0]?.pts[0] ?? r), a = i ? i.cg / 100 : null;
-	return i ? {
-		s: Number(e.endS),
-		g: a,
-		drip: n !== null && e.actualWeightSource === "post_drip" ? n - a : null
-	} : {
-		s: null,
-		g: null,
-		drip: null
-	};
-}
-function at(e, t, n) {
-	let r = String(t || "").toLowerCase().replace(/_(failure|timeout)$/, ""), i = (t) => e(t === "fast" ? "verdict.fast" : t === "slow" ? "verdict.slow" : "verdict.on_recipe");
-	return /^(ext|fast_|slow_)/.test(r) ? i(r[0] === "s" ? "slow" : "fast") : {
-		paddle: () => e("shot.manual"),
-		activator: () => e("shot.manual"),
-		physical_override: () => e("shot.manual"),
-		normal_target: () => i(n),
-		scale_threshold: () => i(n),
-		auto_to_manual: () => e("ended.scale_loss"),
-		cup_removed: () => e("ended.cup"),
-		web_stop: () => e("ended.web"),
-		web_heartbeat: () => e("ended.heartbeat"),
-		hard_limit: () => e("ended.hard_limit"),
-		global_limit: () => e("ended.hard_limit"),
-		wall_limit: () => e("verdict.max_time"),
-		configured_wall_limit: () => e("verdict.max_time"),
-		relay_safety: () => e("ended.relay"),
-		weight_anomaly: () => e("ended.anomaly"),
-		touch_weight_fallback: () => e("ended.touch")
-	}[r]?.() ?? "—";
-}
-function ot(e, t, n) {
-	let r = t.actualG == null && t.estimatedG != null, i = r ? null : nt(t.actualG, t.wCg), a = Q(t.goalG), o = Q(t.cutLineG) > 0 ? Q(t.cutLineG) : a, s = i === null || !o ? null : (i - o) / o * 100, c = rt(t), l = it(t, n, i), u = Q(t.targetTempDeciC) > 0 ? Q(t.targetTempDeciC) / 10 : null, d = (e, t, n) => e === null ? "—" : e.toFixed(t) + n, f = String(t.shotType ?? ""), p = Math.max(0, Math.min(5, Q(t.rating) ?? 0)), m = {
-		duration: { value: d(Q(t.durationS), 1, " s") },
-		yield: { value: r ? e("field.yield_estimated", Math.round(Number(t.estimatedG))) : d(i, 1, " g") },
-		goal: { value: d(a, 1, " g") },
-		error: {
-			value: s === null ? "—" : s.toFixed(1) + "%",
-			tone: s > 0 ? "high" : s < 0 ? "low" : void 0
-		},
-		drip: { value: l.drip === null ? "—" : (l.drip < 0 ? "" : "+") + l.drip.toFixed(1) + " g" },
-		avg_flow: { value: d(c, 2, " g/s") },
-		max_flow: { value: n?.maxFlow == null ? "—" : n.maxFlow.toFixed(2) + " g/s" + (t.wTruncated ? e("field.recorded") : "") },
-		first_drop: { value: d(Q(t.firstDropS), 1, " s") },
-		dose: { value: Q(t.doseG) > 0 ? Number(t.doseG).toFixed(1) + " g" : "—" },
-		ratio: { value: Q(t.ratio) > 0 ? "1:" + Number(t.ratio).toFixed(1) : "—" },
-		cut_at: { value: l.g == null ? "—" : l.g.toFixed(1) + " g · " + l.s.toFixed(1) + " s" },
-		drip_delay: { value: d(Q(t.dripDelayS), 1, " s") },
-		late_cup: { value: Q(t.tareS) == null ? e("field.none") : Number(t.tareS).toFixed(1) + " s" },
-		ended: { value: at(e, t.stopDetail, t.verdict) },
-		shot_type: { value: e(f === "manual" ? "shot.manual" : f === "timer_only" ? "shot.timer_only" : "shot.auto") },
-		preset: { value: String(t.presetName || "—") },
-		scale: { value: String(t.scaleName || e("field.none")) },
-		rating: {
-			value: p ? `${p}/5` : e("field.unrated"),
-			stars: p
-		}
-	};
-	return u !== null && (m.target_temp = { value: u.toFixed(1) + " °C" }), m;
-}
-// src/shot-header.ts
-function st(e, t, n, r) {
-	let i = String(t?.shotType ?? ""), a = ["fast", "slow"].includes(String(t?.verdict)) ? String(t.verdict) : "on_recipe", o = t ? i === "manual" ? {
-		cls: "manual",
-		text: e("shot.manual")
-	} : i === "timer_only" ? {
-		cls: "manual",
-		text: e("shot.timer_only")
-	} : {
-		cls: a,
-		text: e(`verdict.${a}`)
-	} : null, s = [t && t.hasWallTime && typeof t.endedAtUnixSec == "number" ? new Intl.DateTimeFormat(r, {
-		dateStyle: "medium",
-		timeStyle: "short"
-	}).format(/* @__PURE__ */ new Date(t.endedAtUnixSec * 1e3)) : null, t?.presetName].filter(Boolean).join(" · ");
-	return V`<div class="header" part="header">
-    <div class="titles">
-      <div class="title" part="title">${n || e("shot.title")}</div>
-      ${s ? V`<div class="subtitle" part="subtitle">${s}</div>` : W}
-    </div>
-    ${o ? V`<span class="chip ${o.cls}" part="chip">${o.text}</span>` : W}
-  </div>`;
-}
+};
 // src/shot-model.ts
-function ct(e, t) {
+function nt(e, t) {
 	let n;
 	try {
 		n = atob(String(e));
@@ -1993,15 +1875,15 @@ function ct(e, t) {
 		wCg: i
 	} : null;
 }
-function lt(e) {
-	let { wD: t, wRef: n, ...r } = e.curve ?? {}, i = ct(t, n);
+function rt(e) {
+	let { wD: t, wRef: n, ...r } = e.curve ?? {}, i = nt(t, n);
 	return i ? {
 		...e,
 		...r,
 		...i
 	} : null;
 }
-function ut(e) {
+function it(e) {
 	if (!e) return null;
 	let t = Array.isArray(e.wCg) ? e.wCg : [], n = e.wAtMs, r = e.wBreakBefore ?? [], i = e.wHeld ?? [], a = (e) => !Array.isArray(e) || e.some((n, r) => !Number.isInteger(n) || n < 0 || n >= t.length || r && n <= e[r - 1]);
 	if (!Array.isArray(n) || n.length !== t.length || t.length > 1201 || a(r) || a(i) || n.some((e, t) => !Number.isInteger(e) || e < 0 || e > 6e4 || t && e < n[t - 1])) return null;
@@ -2132,9 +2014,9 @@ function ut(e) {
 		flowMax: Math.max(.5, Math.ceil(A / .5) * .5)
 	};
 }
-function dt(e) {
+function at(e) {
 	let t = String(e.shotType || "").toLowerCase() === "timer_only";
-	return Ie({
+	return Le({
 		id: 0,
 		name: "",
 		goalWeightG: e.goalG,
@@ -2156,32 +2038,159 @@ function dt(e) {
 		slowCurveHardness: e.slowCurveHardness
 	});
 }
-function ft(e, t) {
+function ot(e, t = 1) {
+	let n = 10 ** t;
+	return Math.sign(e) * Math.round(Math.abs(e) * n + 1e-7) / n;
+}
+function Z(e, t = 1) {
+	return ot(e, t).toFixed(t);
+}
+function st(e, t) {
 	let n = 0;
 	for (; n < e.length - 2 && e[n + 1].t < t;) n++;
 	let r = e[n], i = e[n + 1] ?? r, a = i.t > r.t ? Math.min(1, Math.max(0, (t - r.t) / (i.t - r.t))) : 0;
 	return (r.cg + (i.cg - r.cg) * a) / 100;
 }
+// src/shot-fields.ts
+var ct = [
+	"duration",
+	"yield",
+	"goal",
+	"error",
+	"drip",
+	"avg_flow",
+	"max_flow",
+	"first_drop",
+	"dose",
+	"ratio",
+	"target_temp",
+	"cut_at",
+	"drip_delay",
+	"late_cup",
+	"ended",
+	"shot_type",
+	"preset",
+	"scale",
+	"rating"
+], Q = (e) => typeof e == "number" && Number.isFinite(e) ? e : null;
+function lt(e, t) {
+	if (typeof e == "number" && e !== 0) return e;
+	if (Array.isArray(t)) {
+		for (let e = t.length - 1; e >= 0; e--) if (typeof t[e] == "number" && t[e] !== 0) return t[e] / 100;
+	}
+	return typeof e == "number" ? e : null;
+}
+function ut(e) {
+	let t = Q(e.avgFlowGS);
+	if (t !== null) return t;
+	let n = lt(e.actualG, e.wCg), r = Q(e.durationS), i = Q(e.firstDropS) ?? Q(e.dropS);
+	return n == null || r == null || i == null || !(r - i > .5) || !(n > 0) ? null : n / (r - i);
+}
+function dt(e, t, n) {
+	let r = t?.pts.reduce((e, t) => t.t > e.t ? t : e), i = t && e.endS != null && (t.dripSegs[0]?.pts[0] ?? r), a = i ? i.cg / 100 : null;
+	return i ? {
+		s: Number(e.endS),
+		g: a,
+		drip: n !== null && e.actualWeightSource === "post_drip" ? n - a : null
+	} : {
+		s: null,
+		g: null,
+		drip: null
+	};
+}
+function ft(e, t, n) {
+	let r = String(t || "").toLowerCase().replace(/_(failure|timeout)$/, ""), i = (t) => e(t === "fast" ? "verdict.fast" : t === "slow" ? "verdict.slow" : "verdict.on_recipe");
+	return /^(ext|fast_|slow_)/.test(r) ? i(r[0] === "s" ? "slow" : "fast") : {
+		paddle: () => e("shot.manual"),
+		activator: () => e("shot.manual"),
+		physical_override: () => e("shot.manual"),
+		normal_target: () => i(n),
+		scale_threshold: () => i(n),
+		auto_to_manual: () => e("ended.scale_loss"),
+		cup_removed: () => e("ended.cup"),
+		web_stop: () => e("ended.web"),
+		web_heartbeat: () => e("ended.heartbeat"),
+		hard_limit: () => e("ended.hard_limit"),
+		global_limit: () => e("ended.hard_limit"),
+		wall_limit: () => e("verdict.max_time"),
+		configured_wall_limit: () => e("verdict.max_time"),
+		relay_safety: () => e("ended.relay"),
+		weight_anomaly: () => e("ended.anomaly"),
+		touch_weight_fallback: () => e("ended.touch")
+	}[r]?.() ?? "—";
+}
+function pt(e, t, n) {
+	let r = t.actualG == null && t.estimatedG != null, i = r ? null : lt(t.actualG, t.wCg), a = Q(t.goalG), o = Q(t.cutLineG) > 0 ? Q(t.cutLineG) : a, s = i === null || !o ? null : (i - o) / o * 100, c = ut(t), l = dt(t, n, i), u = Q(t.targetTempDeciC) > 0 ? Q(t.targetTempDeciC) / 10 : null, d = (e, t, n) => e === null ? "—" : Z(e, t) + n, f = String(t.shotType ?? ""), p = Math.max(0, Math.min(5, Q(t.rating) ?? 0)), m = {
+		duration: { value: d(Q(t.durationS), 1, " s") },
+		yield: { value: r ? e("field.yield_estimated", Math.round(Number(t.estimatedG))) : d(i, 1, " g") },
+		goal: { value: d(a, 1, " g") },
+		error: {
+			value: s === null ? "—" : s.toFixed(1) + "%",
+			tone: s > 0 ? "high" : s < 0 ? "low" : void 0
+		},
+		drip: { value: l.drip === null ? "—" : (l.drip < 0 ? "" : "+") + Z(l.drip) + " g" },
+		avg_flow: { value: d(c, 2, " g/s") },
+		max_flow: { value: n?.maxFlow == null ? "—" : n.maxFlow.toFixed(2) + " g/s" + (t.wTruncated ? e("field.recorded") : "") },
+		first_drop: { value: d(Q(t.firstDropS), 1, " s") },
+		dose: { value: Q(t.doseG) > 0 ? Number(t.doseG).toFixed(1) + " g" : "—" },
+		ratio: { value: Q(t.ratio) > 0 ? "1:" + Z(Number(t.ratio)) : "—" },
+		cut_at: { value: l.g == null ? "—" : Z(l.g) + " g · " + l.s.toFixed(1) + " s" },
+		drip_delay: { value: d(Q(t.dripDelayS), 1, " s") },
+		late_cup: { value: Q(t.tareS) == null ? e("field.none") : Number(t.tareS).toFixed(1) + " s" },
+		ended: { value: ft(e, t.stopDetail, t.verdict) },
+		shot_type: { value: e(f === "manual" ? "shot.manual" : f === "timer_only" ? "shot.timer_only" : "shot.auto") },
+		preset: { value: String(t.presetName || "—") },
+		scale: { value: String(t.scaleName || e("field.none")) },
+		rating: {
+			value: p ? `${p}/5` : e("field.unrated"),
+			stars: p
+		}
+	};
+	return u !== null && (m.target_temp = { value: u.toFixed(1) + " °C" }), m;
+}
+// src/shot-header.ts
+function mt(e, t, n, r) {
+	let i = String(t?.shotType ?? ""), a = ["fast", "slow"].includes(String(t?.verdict)) ? String(t.verdict) : "on_recipe", o = t ? i === "manual" ? {
+		cls: "manual",
+		text: e("shot.manual")
+	} : i === "timer_only" ? {
+		cls: "manual",
+		text: e("shot.timer_only")
+	} : {
+		cls: a,
+		text: e(`verdict.${a}`)
+	} : null, s = [t && t.hasWallTime && typeof t.endedAtUnixSec == "number" ? new Intl.DateTimeFormat(r, {
+		dateStyle: "medium",
+		timeStyle: "short"
+	}).format(/* @__PURE__ */ new Date(t.endedAtUnixSec * 1e3)) : null, t?.presetName].filter(Boolean).join(" · ");
+	return V`<div class="header" part="header">
+    <div class="titles">
+      <div class="title" part="title">${n || e("shot.title")}</div>
+      ${s ? V`<div class="subtitle" part="subtitle">${s}</div>` : W}
+    </div>
+    ${o ? V`<span class="chip ${o.cls}" part="chip">${o.text}</span>` : W}
+  </div>`;
+}
 // src/shot-card.ts
-var pt = ["duration", "yield"], mt = tt.filter((e) => !pt.includes(e)), ht = {
+var ht = ["duration", "yield"], gt = ct.filter((e) => !ht.includes(e)), _t = {
 	show_header: !0,
-	hero: pt,
-	fields: mt,
+	hero: ht,
+	fields: gt,
 	show_empty: !0
-}, gt = class extends X {
+}, vt = class extends Y {
 	constructor(...e) {
-		super(...e), this.defaults = ht;
+		super(...e), this.defaults = _t;
 	}
 	static getConfigElement() {
 		return document.createElement("open-brew-by-weight-shot-card-editor");
 	}
 	static getStubConfig(e) {
-		return { device_id: Oe(e) };
+		return { device_id: ke(e) };
 	}
 	setConfig(e) {
 		for (let t of ["hero", "fields"]) {
 			let n = e?.[t];
-			if (n !== void 0 && (!Array.isArray(n) || n.some((e) => !tt.includes(e)))) throw Error(`${t} must list fields from: ${tt.join(", ")}`);
+			if (n !== void 0 && (!Array.isArray(n) || n.some((e) => !ct.includes(e)))) throw Error(`${t} must list fields from: ${ct.join(", ")}`);
 		}
 		super.setConfig(e);
 	}
@@ -2201,17 +2210,17 @@ var pt = ["duration", "yield"], mt = tt.filter((e) => !pt.includes(e)), ht = {
 		let t = this._state;
 		if (t.status === "loading") return V`<p class="message">${e("state.loading")}</p>`;
 		if (t.status === "not_found") return V`<p class="message">${e("state.not_found")}</p>`;
-		let n = this._config, r = t.data.lastShot, i = (t) => n.show_header ? st(e, t, n.title, this.hass?.locale?.language ?? this.hass?.language) : W;
+		let n = this._config, r = t.data.lastShot, i = (t) => n.show_header ? mt(e, t, n.title, this.hass?.locale?.language ?? this.hass?.language) : W;
 		if (!r) return V`${i(null)}<p class="message">${e("shot.none")}</p>`;
 		if (r !== this._shotKey) {
 			this._shotKey = r;
-			let e = lt(r);
+			let e = rt(r);
 			this._shot = {
 				row: e ?? r,
-				model: e && ut(e)
+				model: e && it(e)
 			};
 		}
-		let { row: a, model: o } = this._shot, s = ot(e, a, o), c = (e = []) => e.filter((e) => s[e] && (n.show_empty || s[e].value !== "—"));
+		let { row: a, model: o } = this._shot, s = pt(e, a, o), c = (e = []) => e.filter((e) => s[e] && (n.show_empty || s[e].value !== "—"));
 		return V`
       ${i(a)}
       ${t.data.available ? W : V`<p class="message" part="status">${e("state.unavailable")}</p>`}
@@ -2237,8 +2246,8 @@ var pt = ["duration", "yield"], mt = tt.filter((e) => !pt.includes(e)), ht = {
 	}
 	static {
 		this.styles = [
-			Ke,
 			qe,
+			Je,
 			p`
       :where(.hero) {
         display: grid;
@@ -2290,7 +2299,7 @@ var pt = ["duration", "yield"], mt = tt.filter((e) => !pt.includes(e)), ht = {
     `
 		];
 	}
-}, _t = class extends q {
+}, yt = class extends K {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -2298,7 +2307,7 @@ var pt = ["duration", "yield"], mt = tt.filter((e) => !pt.includes(e)), ht = {
 		};
 	}
 	connectedCallback() {
-		super.connectedCallback(), Qe().then(() => this.requestUpdate());
+		super.connectedCallback(), $e().then(() => this.requestUpdate());
 	}
 	setConfig(e) {
 		this._config = e;
@@ -2309,14 +2318,14 @@ var pt = ["duration", "yield"], mt = tt.filter((e) => !pt.includes(e)), ht = {
 			multiple: !0,
 			reorder: !0,
 			mode: "list",
-			options: tt.map((t) => ({
+			options: ct.map((t) => ({
 				value: t,
 				label: e(`field.${t}`)
 			}))
 		} }, r = [
 			{
 				name: "device_id",
-				selector: { device: { integration: J } }
+				selector: { device: { integration: q } }
 			},
 			{
 				name: "title",
@@ -2355,8 +2364,8 @@ var pt = ["duration", "yield"], mt = tt.filter((e) => !pt.includes(e)), ht = {
 		], i = {
 			show_header: !0,
 			show_empty: !0,
-			hero: pt,
-			fields: mt,
+			hero: ht,
+			fields: gt,
 			...this._config
 		}, a = (t) => t ? e(t === "device_id" ? "editor.device" : t === "show_empty" ? "editor.show_empty" : `editor.${t}`) : "";
 		return V`<ha-form
@@ -2376,10 +2385,10 @@ var pt = ["duration", "yield"], mt = tt.filter((e) => !pt.includes(e)), ht = {
 	}
 };
 // src/shot-chart.ts
-function vt(e, t, n, r) {
+function bt(e, t, n, r) {
 	return e.filter((e) => e.t <= r).map((e, r) => (r ? "L" : "M") + t(e.t).toFixed(2) + " " + n(e.cg / 100).toFixed(2)).join("");
 }
-function yt(e, t, n, r = e.timeMax) {
+function xt(e, t, n, r = e.timeMax) {
 	let i = n !== "flow", a = n !== "weight", o = e.maxW / 10, s = [
 		.25,
 		.5,
@@ -2460,24 +2469,24 @@ function yt(e, t, n, r = e.timeMax) {
 	};
 }
 // src/shot-chart-card.ts
-var bt = [
+var St = [
 	"preset_weight",
 	"weight_flow",
 	"weight",
 	"flow"
-], xt = {
+], Ct = {
 	chart: "preset_weight",
 	mode_switch: !0,
 	show_header: !0,
 	show_readout: !0,
 	show_legend: !0
-}, St = (e) => `obbw-shot-view:${e.device_id}:${e.chart}`, Ct = 0, wt = class extends X {
+}, wt = (e) => `obbw-shot-view:${e.device_id}:${e.chart}`, Tt = 0, Et = class extends Y {
 	constructor(...e) {
-		super(...e), this.defaults = xt, this._id = `obbws${++Ct}`;
+		super(...e), this.defaults = Ct, this._id = `obbws${++Tt}`;
 	}
 	static {
 		this.properties = {
-			...X.properties,
+			...Y.properties,
 			_view: { state: !0 },
 			_cursor: { state: !0 }
 		};
@@ -2487,18 +2496,18 @@ var bt = [
 	}
 	static getStubConfig(e) {
 		return {
-			device_id: Oe(e),
+			device_id: ke(e),
 			chart: "preset_weight"
 		};
 	}
 	setConfig(e) {
-		if (e?.chart && !bt.includes(e.chart)) throw Error(`Unknown chart: ${e.chart}`);
+		if (e?.chart && !St.includes(e.chart)) throw Error(`Unknown chart: ${e.chart}`);
 		super.setConfig(e);
 		let t = null;
 		try {
-			t = this._config.mode_switch ? localStorage.getItem(St(this._config)) : null;
+			t = this._config.mode_switch ? localStorage.getItem(wt(this._config)) : null;
 		} catch {}
-		this._view = bt.includes(t) ? t : this._config.chart;
+		this._view = St.includes(t) ? t : this._config.chart;
 	}
 	getCardSize() {
 		return 6;
@@ -2515,11 +2524,11 @@ var bt = [
 	_prepare(e) {
 		if (e === this._shotKey) return this._prepared;
 		this._shotKey = e, this._cursor = void 0;
-		let t = lt(e), n = t && ut(t);
+		let t = rt(e), n = t && it(t);
 		return this._prepared = n ? {
 			row: t,
 			model: n,
-			rule: dt(t),
+			rule: at(t),
 			weight: n.pts.slice().sort((e, t) => e.t - t.t),
 			flow: n.flowSegs.concat(n.dripFlowSegs).flatMap((e) => e.pts).sort((e, t) => e.t - t.t)
 		} : null, this._prepared;
@@ -2541,11 +2550,11 @@ var bt = [
     `;
 	}
 	_header(e, t) {
-		return st(e, t, this._config.title, this.hass?.locale?.language ?? this.hass?.language);
+		return mt(e, t, this._config.title, this.hass?.locale?.language ?? this.hass?.language);
 	}
 	_switch(e, t, n) {
 		return V`<div class="views" part="views" role="group" aria-label=${e("view.label")}>
-      ${bt.filter((e) => n || e !== "preset_weight").map((n) => V`<button
+      ${St.filter((e) => n || e !== "preset_weight").map((n) => V`<button
           type="button"
           class="view"
           part="view"
@@ -2559,7 +2568,7 @@ var bt = [
 	_pick(e) {
 		this._view = e;
 		try {
-			localStorage.setItem(St(this._config), e);
+			localStorage.setItem(wt(this._config), e);
 		} catch {}
 	}
 	_label(e, t = "") {
@@ -2567,12 +2576,12 @@ var bt = [
 	}
 	_presetView(e, t) {
 		if (!this._width) return V`<div class="chart"></div>`;
-		let { model: n, rule: r, row: i } = t, a = r, o = Math.max(a.wall, n.dur), s = Ge(a, this._width, {
+		let { model: n, rule: r, row: i } = t, a = r, o = Math.max(a.wall, n.dur), s = Ke(a, this._width, {
 			compact: !0,
 			tens: !0,
 			maxG: n.rawMaxW,
 			maxT: o
-		}), c = this._id, l = String(i.shotType).toLowerCase() === "timer_only" ? "none" : ["fast", "slow"].includes(String(i.verdict)) ? String(i.verdict) : "on_recipe", u = (e, t, n, r) => n ? r ? H`<path class=${`band ${e}`} part=${`band ${e}`} d=${t} fill=${`url(#${c}${e})`}/>` : W : H`<path class="band-off" d=${t}/>`, d = (e, t) => H`<linearGradient id=${c + e} x1="0" y1="0" x2="0" y2="1"><stop class=${t}/><stop class=${`${t} stop-fade`} offset="1"/></linearGradient>`, f = n.dripSegs.length && Number.isFinite(Number(i.endS)) ? Number(i.endS) : null, p = this._cursor, m = ft(t.weight, p), h = a.mode === "active" ? `${Ve(p, a).toFixed(1)} g` : "—", g = e("shot.cursor", p.toFixed(1), m.toFixed(1), h);
+		}), c = this._id, l = String(i.shotType).toLowerCase() === "timer_only" ? "none" : ["fast", "slow"].includes(String(i.verdict)) ? String(i.verdict) : "on_recipe", u = (e, t, n, r) => n ? r ? H`<path class=${`band ${e}`} part=${`band ${e}`} d=${t} fill=${`url(#${c}${e})`}/>` : W : H`<path class="band-off" d=${t}/>`, d = (e, t) => H`<linearGradient id=${c + e} x1="0" y1="0" x2="0" y2="1"><stop class=${t}/><stop class=${`${t} stop-fade`} offset="1"/></linearGradient>`, f = n.dripSegs.length && Number.isFinite(Number(i.endS)) ? Number(i.endS) : null, p = this._cursor, m = st(t.weight, p), h = a.mode === "active" ? `${He(p, a).toFixed(1)} g` : "—", g = e("shot.cursor", p.toFixed(1), Z(m), h);
 		return this._tAt = s.tAt, V`
       ${this._chart(s.width, s.height, H`
           <defs>
@@ -2595,8 +2604,8 @@ var bt = [
           <path class="max-line" part="max-line" d=${`M${s.maxX.toFixed(1)} ${s.T}V${s.B}`}/>
           <path class="window-edge" part="window-edge" d=${s.windowEdges}/>
           <path class=${`cut-line ${a.mode === "timerOnly" ? "off" : ""}`} part="cut-line" d=${s.cut}/>
-          ${n.segs.map((e) => H`<path class="shot-line" part="shot-line" d=${vt(e.pts, s.X, s.Y, o)}/>`)}
-          ${n.dripSegs.map((e) => H`<path class="shot-line drip" part="shot-line drip" d=${vt(e.pts, s.X, s.Y, o)}/>`)}
+          ${n.segs.map((e) => H`<path class="shot-line" part="shot-line" d=${bt(e.pts, s.X, s.Y, o)}/>`)}
+          ${n.dripSegs.map((e) => H`<path class="shot-line drip" part="shot-line drip" d=${bt(e.pts, s.X, s.Y, o)}/>`)}
           ${n.held.map((e) => H`<circle class="held" part="held" cx=${s.X(e.t).toFixed(1)} cy=${s.Y(e.cg / 100).toFixed(1)} r="2"/>`)}
           ${this._label({
 			x: s.R - 2,
@@ -2612,7 +2621,7 @@ var bt = [
 			...s.holds.down,
 			text: e("graph.down_to", +a.floor.toFixed(1))
 		}, "halo hold") : W}
-          ${f == null ? W : H`<circle class="stop-point" part="stop-point" r="3" cx=${s.X(f).toFixed(2)} cy=${s.Y(ft(t.weight, f)).toFixed(2)}/>`}
+          ${f == null ? W : H`<circle class="stop-point" part="stop-point" r="3" cx=${s.X(f).toFixed(2)} cy=${s.Y(st(t.weight, f)).toFixed(2)}/>`}
           ${n.finalPoint ? H`<circle class="final-point shot" part="final-point" r="3" cx=${s.X(n.finalPoint.t).toFixed(1)} cy=${s.Y(n.finalPoint.cg / 100).toFixed(1)}/>` : W}
           <g class="cursor" part="cursor">
             <path class="cursor-guide" d=${`M${s.X(p).toFixed(1)} ${s.T}V${s.B}`}/>
@@ -2633,7 +2642,7 @@ var bt = [
 	}
 	_sparkView(e, t, n) {
 		if (!this._width) return V`<div class="chart"></div>`;
-		let { model: r, rule: i } = t, a = yt(r, this._width, n, i ? Math.max(i.wall, r.dur) : r.timeMax), o = this._id, s = this._cursor, c = ft(t.weight, s), l = t.flow.length && s >= t.flow[0].t && s <= t.flow.at(-1).t ? ft(t.flow, s) : null, u = n === "weight" ? `${s.toFixed(1)} s · ${c.toFixed(1)} g` : n === "flow" ? `${s.toFixed(1)} s · ${l?.toFixed(1) ?? "—"} g/s` : e("shot.flow_cursor", s.toFixed(1), c.toFixed(1), l?.toFixed(1) ?? "—"), d = [...new Set(r.segs.map((e) => e.kind))], f = (e, t) => {
+		let { model: r, rule: i } = t, a = xt(r, this._width, n, i ? Math.max(i.wall, r.dur) : r.timeMax), o = this._id, s = this._cursor, c = st(t.weight, s), l = t.flow.length && s >= t.flow[0].t && s <= t.flow.at(-1).t ? st(t.flow, s) : null, u = n === "weight" ? `${s.toFixed(1)} s · ${Z(c)} g` : n === "flow" ? `${s.toFixed(1)} s · ${l?.toFixed(1) ?? "—"} g/s` : e("shot.flow_cursor", s.toFixed(1), Z(c), l?.toFixed(1) ?? "—"), d = [...new Set(r.segs.map((e) => e.kind))], f = (e, t) => {
 			let n = (e) => t ? "flow" : `weight ${e.kind}`;
 			return H`${e.map((e, r) => e.area ? H`<linearGradient id=${`${o}${t ? "f" : "w"}${r}`} x1="0" y1="0" x2="0" y2="1">
                 <stop class=${`fill-top ${n(e)}`}/><stop class=${`fill-base ${n(e)}`} offset="1"/></linearGradient>
@@ -2713,8 +2722,8 @@ var bt = [
 	}
 	static {
 		this.styles = [
-			Ke,
 			qe,
+			Je,
 			p`
       :where(.views) {
         display: inline-flex;
@@ -2906,12 +2915,12 @@ var bt = [
     `
 		];
 	}
-}, Tt = [
+}, Dt = [
 	"mode_switch",
 	"show_header",
 	"show_readout",
 	"show_legend"
-], Et = class extends q {
+], Ot = class extends K {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -2919,7 +2928,7 @@ var bt = [
 		};
 	}
 	connectedCallback() {
-		super.connectedCallback(), Qe().then(() => this.requestUpdate());
+		super.connectedCallback(), $e().then(() => this.requestUpdate());
 	}
 	setConfig(e) {
 		this._config = e;
@@ -2929,13 +2938,13 @@ var bt = [
 		let e = n(this.hass.locale?.language ?? this.hass.language), t = [
 			{
 				name: "device_id",
-				selector: { device: { integration: J } }
+				selector: { device: { integration: q } }
 			},
 			{
 				name: "chart",
 				selector: { select: {
 					mode: "dropdown",
-					options: bt.map((t) => ({
+					options: St.map((t) => ({
 						value: t,
 						label: e(`view.${t}`)
 					}))
@@ -2948,14 +2957,14 @@ var bt = [
 			{
 				name: "",
 				type: "grid",
-				schema: Tt.map((e) => ({
+				schema: Dt.map((e) => ({
 					name: e,
 					selector: { boolean: {} }
 				}))
 			}
 		], r = {
 			chart: "preset_weight",
-			...Object.fromEntries(Tt.map((e) => [e, !0])),
+			...Object.fromEntries(Dt.map((e) => [e, !0])),
 			...this._config
 		};
 		return V`<ha-form
@@ -2973,7 +2982,7 @@ var bt = [
 		}}
     ></ha-form>`;
 	}
-}, Dt = [
+}, kt = [
 	10,
 	25,
 	50,
@@ -2981,16 +2990,16 @@ var bt = [
 	500,
 	1e3
 ];
-function Ot(e, t = !1) {
-	let n = Dt.filter((e) => t || e <= 100);
+function At(e, t = !1) {
+	let n = kt.filter((e) => t || e <= 100);
 	return n.filter((t, r) => r === 0 || n[r - 1] < e);
 }
-function kt(e, t, n) {
+function jt(e, t, n) {
 	let r = (e) => (n?.facets?.presets ?? []).some(([t]) => t === e);
 	return e === 0 || !n || r(e) ? e : r(t) ? t : 0;
 }
 var $ = (e, t) => (e = Math.round(e * 10) / 10, isFinite(e) ? `${e} ${t}` : "—");
-function At(e) {
+function Mt(e) {
 	let { lo: t, hi: n, a: r, b: i, h: a } = e, o = (e) => ((e - t) / (n - t) * 100).toFixed(2), s = (e) => {
 		let r = (e - t) / (n - t) * 120, i = Math.max(0, Math.min(119, Math.floor(r)));
 		return a[i] + (a[i + 1] - a[i]) * (r - i);
@@ -3045,7 +3054,7 @@ function At(e) {
 		peakT: t + a.indexOf(Math.max(...a)) * h
 	};
 }
-function jt(e, t, n) {
+function Nt(e, t, n) {
 	let { lo: r, hi: i, a, b: o, shared: s } = e, c = [[
 		a,
 		s ? $(a, n) : t(!0),
@@ -3070,7 +3079,7 @@ function jt(e, t, n) {
 		p: n
 	}));
 }
-function Mt(e, t, n) {
+function Pt(e, t, n) {
 	let r = [], i = [];
 	for (let a of [...e].sort((e, t) => t.p - e.p)) {
 		let e = n(a.text), o = a.at * t, s = o - e / 2 < 0 ? 0 : o + e / 2 > t ? t - e : o - e / 2;
@@ -3081,8 +3090,8 @@ function Mt(e, t, n) {
 	}
 	return i.sort((e, t) => e.at - t.at);
 }
-var Nt = .05, Pt = .1, Ft = .5, It = .2, Lt = .5, Rt = (e, t, n) => Math.abs(e) <= t + 1e-9 ? "near" : Math.abs(e) <= n + 1e-9 ? "mid" : "far";
-function zt(e) {
+var Ft = .05, It = .1, Lt = .5, Rt = .2, zt = .5, Bt = (e, t, n) => Math.abs(e) <= t + 1e-9 ? "near" : Math.abs(e) <= n + 1e-9 ? "mid" : "far";
+function Vt(e) {
 	let t = new Map(e.facets?.presets ?? []), n = e.cons?.p;
 	return (e.cons?.t ?? []).map((r, i) => {
 		let a = (Array.isArray(n) ? n[i] : n) ?? 0, { g: o, n: s } = e.cons;
@@ -3095,11 +3104,11 @@ function zt(e) {
 		};
 	});
 }
-function Bt(e) {
+function Ht(e) {
 	let t = e.length, n = {}, r = {};
 	for (let t of e) (r[t.presetId] ??= []).push(t.arrivalS);
 	for (let e in r) n[e] = r[e].reduce((e, t) => e + t, 0) / r[e].length;
-	let i = e.map((e) => e.arrivalS / n[e.presetId] - 1), a = i.map(Math.abs).sort((e, t) => e - t), o = t < 5 ? null : (a[t - 1 >> 1] + a[t >> 1]) / 2, s = Object.keys(r).length === 1 ? n[e[0].presetId] : 0, c = Math.min(6 * Nt, Math.max(2 * Nt, Math.max(0, ...i.map(Math.abs)) * 1.15)), l = s ? (c * s < 2 ? .5 : 1) / s : .05;
+	let i = e.map((e) => e.arrivalS / n[e.presetId] - 1), a = i.map(Math.abs).sort((e, t) => e - t), o = t < 5 ? null : (a[t - 1 >> 1] + a[t >> 1]) / 2, s = Object.keys(r).length === 1 ? n[e[0].presetId] : 0, c = Math.min(6 * Ft, Math.max(2 * Ft, Math.max(0, ...i.map(Math.abs)) * 1.15)), l = s ? (c * s < 2 ? .5 : 1) / s : .05;
 	return {
 		rows: e,
 		rel: i,
@@ -3110,14 +3119,14 @@ function Bt(e) {
 		spread: t ? Math.max(...i) - Math.min(...i) : 0
 	};
 }
-function Vt(e) {
+function Ut(e) {
 	let t = e.e.map((t, n) => ({
 		targetG: (Array.isArray(e.t) ? e.t[n] : e.t) / 10,
 		presetId: Array.isArray(e.p) ? e.p[n] : e.p,
 		missG: t / 100,
 		guard: e.g?.[n] || 0,
 		number: e.n?.[n]
-	})), n = (e) => e.guard ? `guard g${e.guard}` : Math.round(e.missG * 100) ? Rt(e.missG, It, Lt) : "bull", r = t.filter((e) => !e.guard), i = (e) => r.reduce((t, n) => t + e(n), 0) / (r.length || 1), a = Math.max(0, ...r.map((e) => Math.abs(e.missG)));
+	})), n = (e) => e.guard ? `guard g${e.guard}` : Math.round(e.missG * 100) ? Bt(e.missG, Rt, zt) : "bull", r = t.filter((e) => !e.guard), i = (e) => r.reduce((t, n) => t + e(n), 0) / (r.length || 1), a = Math.max(0, ...r.map((e) => Math.abs(e.missG)));
 	return {
 		rows: t,
 		kind: n,
@@ -3129,7 +3138,7 @@ function Vt(e) {
 		M: Math.min(1.5, Math.max(.5, Math.ceil(a * 1.15 / .25 - 1e-9) * .25))
 	};
 }
-function Ht(e, t) {
+function Wt(e, t) {
 	let n = Math.max(10, e), r = 94 / (n - 1);
 	return {
 		n: e,
@@ -3141,12 +3150,12 @@ function Ht(e, t) {
 		f: (e) => e.toFixed(2)
 	};
 }
-function Ut(e, t, n, r, i) {
+function Gt(e, t, n, r, i) {
 	let a = [];
 	for (let i = 0, o = 0, s = 0, c = 0, l = 0; i < e.length; i++) {
 		if (t(i)) {
 			let t = e[i] - s;
-			o++ ? (s += Ft * t, c = .5 * (c + Ft * t * t), l += Ft * (Math.abs(e[i]) - l)) : (s = e[i], l = Math.abs(s));
+			o++ ? (s += Lt * t, c = .5 * (c + Lt * t * t), l += Lt * (Math.abs(e[i]) - l)) : (s = e[i], l = Math.abs(s));
 		}
 		if (o >= 3) {
 			let e = Math.sqrt(c);
@@ -3155,7 +3164,7 @@ function Ut(e, t, n, r, i) {
 				m: s,
 				hi: Math.max(0, s + e),
 				lo: Math.min(0, s - e),
-				k: Rt(l, n, r)
+				k: Bt(l, n, r)
 			});
 		}
 	}
@@ -3177,7 +3186,7 @@ function Ut(e, t, n, r, i) {
 		mean: a.length ? "M" + a.map((e) => c(o(e.i)) + " " + c(s(e.m))).join("L") : null
 	};
 }
-function Wt(e, t, n, r, i) {
+function Kt(e, t, n, r, i) {
 	let { n: a, X: o, Y: s, half: c, f: l } = i, u = [], d = [];
 	for (let n = 0, r = []; n < a; n++) t(n) && (r = [...r, e[n]].slice(-5)), u.push(r.length ? r : null);
 	let f = (e) => Math.min(e, 25), p = (e) => Math.max(e, 25), m = (e, t, n, r, i, a, o) => {
@@ -3202,14 +3211,14 @@ function Wt(e, t, n, r, i) {
 			x: o(e),
 			hi: s(Math.max(...t)),
 			lo: s(Math.min(...t)),
-			up: Rt(Math.max(0, ...t), n, r),
-			down: Rt(Math.min(0, ...t), n, r)
+			up: Bt(Math.max(0, ...t), n, r),
+			down: Bt(Math.min(0, ...t), n, r)
 		}, a = i.x - c;
 		h && (m(h.up, h.x + c, f(h.hi), f(h.lo), a, f(i.hi), f(i.lo)), m(h.down, h.x + c, p(h.hi), p(h.lo), a, p(i.hi), p(i.lo))), m(i.up, a, f(i.hi), f(i.lo), i.x + c, f(i.hi), f(i.lo)), m(i.down, a, p(i.hi), p(i.lo), i.x + c, p(i.hi), p(i.lo)), h = i;
 	}
 	return d;
 }
-function Gt(e, t, n, r, i, a = () => !1) {
+function qt(e, t, n, r, i, a = () => !1) {
 	let { X: o, Y: s, half: c, f: l } = n;
 	return e.map((e, n) => {
 		let u = l(o(n) - c), d = l(2 * c), f = s(e), p = Math.abs(f - 25), m = !!i(n);
@@ -3226,12 +3235,12 @@ function Gt(e, t, n, r, i, a = () => !1) {
 		};
 	});
 }
-function Kt(e) {
+function Jt(e) {
 	let t = (Math.round(e * 100) / 100).toFixed(2);
 	return t.endsWith("0") ? t.slice(0, -1) : t;
 }
 // src/stats-card.ts
-var qt = {
+var Yt = {
 	preset: "active",
 	shots: 10,
 	show_header: !0,
@@ -3240,18 +3249,18 @@ var qt = {
 	show_figures: !0,
 	show_legend: !0,
 	band: "range"
-}, Jt = -1, Yt = {
+}, Xt = -1, Zt = {
 	near: "var(--_ok)",
 	mid: "var(--_mid)",
 	far: "var(--_fast)"
-}, Xt = (e) => e === 1 ? "var(--_fast)" : "var(--_slow)", Zt = {
+}, Qt = (e) => e === 1 ? "var(--_fast)" : "var(--_slow)", $t = {
 	fast: "var(--_fast)",
 	on_recipe: "var(--_ok)",
 	slow: "var(--_slow)"
-}, Qt = 38.4, $t = 0, en = class extends X {
+}, en = 38.4, tn = 0, nn = class extends Y {
 	static {
 		this.properties = {
-			...X.properties,
+			...Y.properties,
 			_stats: { state: !0 },
 			_pickPreset: { state: !0 },
 			_pickWindow: { state: !0 },
@@ -3259,16 +3268,16 @@ var qt = {
 		};
 	}
 	constructor() {
-		super(), this.defaults = qt, this._id = `obbwst${++$t}`, this._plot = {
+		super(), this.defaults = Yt, this._id = `obbwst${++tn}`, this._plot = {
 			w: 0,
 			h: 0
 		}, this._held = !1;
 	}
 	static getStubConfig(e) {
-		return { device_id: Oe(e) };
+		return { device_id: ke(e) };
 	}
 	setConfig(e) {
-		if (e?.shots != null && !Dt.includes(e.shots)) throw Error(`Unknown shots: ${e.shots}`);
+		if (e?.shots != null && !kt.includes(e.shots)) throw Error(`Unknown shots: ${e.shots}`);
 		if (e?.band != null && !["range", "ewma"].includes(e.band)) throw Error(`Unknown band: ${e.band}`);
 		let t = e?.preset;
 		if (t != null && t !== "active" && t !== "all" && !(Number.isInteger(t) && t > 0)) throw Error(`Unknown preset: ${t}`);
@@ -3299,9 +3308,9 @@ var qt = {
 		return `obbw-stats:${this.kind}:${e.device_id}:${e.preset}:${e.shots}`;
 	}
 	_choice() {
-		let e = this._config, t = this._stats?.chart, n = this._state.status === "ready" ? this._state.data.activePresetId : 0, r = e.preset === "all" ? 0 : e.preset === "active" || e.preset == null ? Jt : e.preset, i = this._pickPreset ?? r, a = t ? Ot(t.good, t.source === "companion") : [...Dt], o = this._pickWindow ?? e.shots ?? 10;
+		let e = this._config, t = this._stats?.chart, n = this._state.status === "ready" ? this._state.data.activePresetId : 0, r = e.preset === "all" ? 0 : e.preset === "active" || e.preset == null ? Xt : e.preset, i = this._pickPreset ?? r, a = t ? At(t.good, t.source === "companion") : [...kt], o = this._pickWindow ?? e.shots ?? 10;
 		return {
-			preset: kt(i === Jt ? n : i, n, t?.stats),
+			preset: jt(i === Xt ? n : i, n, t?.stats),
 			window: a.includes(o) ? o : a.at(-1),
 			windows: a
 		};
@@ -3310,7 +3319,7 @@ var qt = {
 		let e = this._config?.device_id;
 		if (!this.hass || !e || !this.isConnected || this._state.status !== "ready") return;
 		let { window: t, preset: n } = this._choice(), r = `${e}:${t}:${n}`;
-		r !== this._asked && (this._stopStats?.(), this._asked = r, this._stopStats = je(this.hass, e, t, n, (e) => {
+		r !== this._asked && (this._stopStats?.(), this._asked = r, this._stopStats = Me(this.hass, e, t, n, (e) => {
 			e.status === "ready" && (this._stats = e.data.chart || !this._stats?.chart ? e.data : {
 				...this._stats,
 				available: e.data.available
@@ -3440,7 +3449,7 @@ var qt = {
 		];
 	}
 	_miss(e, t, n) {
-		let { vals: r, M: i } = t, a = r.length, o = Ht(a, i), { X: s, Y: c, f: l } = o, u = this._id, d = this._config.band === "ewma" ? Ut(r, t.counts, t.near, t.far, o) : { range: Wt(r, t.counts, t.near, t.far, o) }, f = Gt(r, i, o, t.cls, t.guard, t.ring), p = this._cursorAt(n, a - 1), m = t.ring?.(p) ? 25 : c(r[p]), h = t.pill(p);
+		let { vals: r, M: i } = t, a = r.length, o = Wt(a, i), { X: s, Y: c, f: l } = o, u = this._id, d = this._config.band === "ewma" ? Gt(r, t.counts, t.near, t.far, o) : { range: Kt(r, t.counts, t.near, t.far, o) }, f = qt(r, i, o, t.cls, t.guard, t.ring), p = this._cursorAt(n, a - 1), m = t.ring?.(p) ? 25 : c(r[p]), h = t.pill(p);
 		return V`
       ${this._config.show_figures ? V`<div class=${`zones ${t.headClass}`} part="figures">${t.head}</div>` : W}
       ${this._scrub(V`<svg class="area" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">
@@ -3490,8 +3499,8 @@ var qt = {
 	}
 	static {
 		this.styles = [
-			Ke,
 			qe,
+			Je,
 			p`
       :where(ha-card) {
         display: flex;
@@ -3597,7 +3606,7 @@ var qt = {
       }
       :where(.plot.miss) {
         min-height: 4.5rem;
-        margin: 0.85rem ${Qt}px 0 0;
+        margin: 0.85rem ${en}px 0 0;
       }
       /* Stretched to the plot: the viewBox's own ratio would set its height. */
       :where(.area) {
@@ -3652,7 +3661,7 @@ var qt = {
         }
       }
       :where(.miss-ticks) {
-        margin-right: calc(${Qt}px + 1.6px);
+        margin-right: calc(${en}px + 1.6px);
       }
       :where(.tick) {
         position: absolute;
@@ -3806,7 +3815,7 @@ var qt = {
     `
 		];
 	}
-}, tn = class extends en {
+}, rn = class extends nn {
 	constructor(...e) {
 		super(...e), this.kind = "time";
 	}
@@ -3816,11 +3825,11 @@ var qt = {
 	_chart(e, t, n) {
 		let r = t.dens ?? [], i = !n || r[1] === !0 ? r[0] : r[1];
 		if (!i || i === !0) return V`<p class="message">${e("stats.no_timed")}</p>`;
-		let a = At(i), { lo: o, hi: s, a: c, b: l, shared: u } = i, d = e("stats.s"), f = this._id, p = {
+		let a = Mt(i), { lo: o, hi: s, a: c, b: l, shared: u } = i, d = e("stats.s"), f = this._id, p = {
 			fast: e("verdict.fast"),
 			on_recipe: e("verdict.on_recipe"),
 			slow: e("verdict.slow")
-		}, m = this._cursorAt(i, a.peakT), h = e("stats.time_pill", ((t) => u ? $(t, d) : t < c ? "−" + $(c - t, d) : t > l ? "+" + $(t - l, d) : e("stats.time_window", $(t - c, d)))(m), Math.round(100 * a.dens(m) / a.area)), g = 1 - .92 * a.dens(m) / 100, _ = a.zones[m < c ? 0 : m > l ? 2 : 1].key, v = this._width <= 420, y = Mt(jt(i, (t) => e(t ? "stats.window_start" : "stats.window_end"), d), this._width, (e) => this._measure(e, v ? 9.92 : 10.88));
+		}, m = this._cursorAt(i, a.peakT), h = e("stats.time_pill", ((t) => u ? $(t, d) : t < c ? "−" + $(c - t, d) : t > l ? "+" + $(t - l, d) : e("stats.time_window", $(t - c, d)))(m), Math.round(100 * a.dens(m) / a.area)), g = 1 - .92 * a.dens(m) / 100, _ = a.zones[m < c ? 0 : m > l ? 2 : 1].key, v = this._width <= 420, y = Pt(Nt(i, (t) => e(t ? "stats.window_start" : "stats.window_end"), d), this._width, (e) => this._measure(e, v ? 9.92 : 10.88));
 		return V`
       ${this._config.show_figures ? V`<div class="zones time" part="figures" style=${`--zf:${a.x(c)}%;--zo:${a.x(l) - a.x(c)}%`}>
             ${a.zones.map((e) => V`<span><b>${e.pct}%</b>${e.count} ${p[e.key]}</span>`)}
@@ -3833,7 +3842,7 @@ var qt = {
             ${a.zones.map((e) => H`<path d=${e.area} fill=${`url(#${f}sd${e.key})`}/><path class=${`dens-line ${e.key}`} d=${e.line}/>`)}
           </svg>
           <svg class="cursor" aria-hidden="true">
-            <g style=${`--c:${Zt[_]}`}>
+            <g style=${`--c:${$t[_]}`}>
               <line class="guide" x1=${`${a.x(m)}%`} x2=${`${a.x(m)}%`} y1="0" y2="100%" />
               <circle class="handle" cx=${`${a.x(m)}%`} cy=${`${g * 100}%`} r="5" />
               ${this._pill(h, a.x(m), g)}
@@ -3855,7 +3864,7 @@ var qt = {
 		])}
     `;
 	}
-}, nn = class extends en {
+}, an = class extends nn {
 	constructor(...e) {
 		super(...e), this.kind = "consistency";
 	}
@@ -3863,9 +3872,9 @@ var qt = {
 		return Object.assign(document.createElement("open-brew-by-weight-stats-card-editor"), { kind: "consistency" });
 	}
 	_chart(e, t, n) {
-		let r = Bt(zt(t).filter((e) => !n || e.presetId === n)), { rows: i, rel: a, sec: o, M: s } = r, c = i.length;
+		let r = Ht(Vt(t).filter((e) => !n || e.presetId === n)), { rows: i, rel: a, sec: o, M: s } = r, c = i.length;
 		if (!c) return V`<p class="message">${e("stats.no_timed")}</p>`;
-		let l = e("stats.s"), u = (e) => o ? $(e * o, l) : +(e * 100).toFixed(1) + "%", d = (e, t = Math.round(e * (o || 100) * 10)) => (t > 0 ? "+" : t < 0 ? "−" : "") + u(Math.abs(e)), f = (e) => Rt(a[e], Nt, Pt), p = (e) => Math.round(e * 100);
+		let l = e("stats.s"), u = (e) => o ? $(e * o, l) : +(e * 100).toFixed(1) + "%", d = (e, t = Math.round(e * (o || 100) * 10)) => (t > 0 ? "+" : t < 0 ? "−" : "") + u(Math.abs(e)), f = (e) => Bt(a[e], Ft, It), p = (e) => Math.round(e * 100);
 		return this._miss(e, {
 			head: V`<span><b>${r.typical == null ? "—" : "±" + u(r.typical)}</b>${e(`stats.consistency_${r.level}`)}</span>
             <span><b>${u(r.spread)}</b>${e("stats.consistency_spread")}</span>
@@ -3876,9 +3885,9 @@ var qt = {
 			counts: () => !0,
 			cls: (e) => i[e].guard ? "guard g" + i[e].guard : f(e),
 			guard: (e) => i[e].guard,
-			color: (e) => i[e].guard ? Xt(i[e].guard) : Yt[f(e)],
-			near: Nt,
-			far: Pt,
+			color: (e) => i[e].guard ? Qt(i[e].guard) : Zt[f(e)],
+			near: Ft,
+			far: It,
 			edges: [
 				"+" + u(s),
 				o ? u(1) : e("stats.consistency_avg"),
@@ -3886,10 +3895,10 @@ var qt = {
 			],
 			pill: (t) => e("stats.consistency_pill", i[t].number ?? t + 1, o ? "" : " · " + (i[t].presetName || "—"), $(i[t].arrivalS, l), d(a[t])),
 			aria: e("stats.consistency_cursor"),
-			legend: this._sizeLegend(e, p(Nt) + "%", [String(p(Nt)), p(Pt) + "%"], p(Pt) + "%")
+			legend: this._sizeLegend(e, p(Ft) + "%", [String(p(Ft)), p(It) + "%"], p(It) + "%")
 		}, t.cons);
 	}
-}, rn = class extends en {
+}, on = class extends nn {
 	constructor(...e) {
 		super(...e), this.kind = "cut";
 	}
@@ -3898,10 +3907,10 @@ var qt = {
 	}
 	_chart(e, t, n) {
 		if (!t.cut?.e?.length) return V`<p class="message">${e("stats.cut_none")}</p>`;
-		let r = Vt(t.cut), { rows: i, kind: a, M: o } = r, s = e("stats.g"), c = (e) => Kt(e) + " " + s, l = (e, t = Math.round(e * 100)) => (t > 0 ? "+" : t < 0 ? "−" : "±") + c(Math.abs(e));
+		let r = Ut(t.cut), { rows: i, kind: a, M: o } = r, s = e("stats.g"), c = (e) => Jt(e) + " " + s, l = (e, t = Math.round(e * 100)) => (t > 0 ? "+" : t < 0 ? "−" : "±") + c(Math.abs(e));
 		return this._miss(e, {
 			head: V`<span><b>${e("stats.cut_of", r.bulls, r.scored)}</b>${e("stats.cut_bullseyes")}</span>
-          <span><b>${((e) => r.scored ? Math.round(100 * e / r.scored) + "%" : "—")(r.within)}</b>${e("stats.cut_within", c(It))}</span>
+          <span><b>${((e) => r.scored ? Math.round(100 * e / r.scored) + "%" : "—")(r.within)}</b>${e("stats.cut_within", c(Rt))}</span>
           <span><b>${r.scored ? c(r.miss) : "—"}</b>${e("stats.cut_avg_miss")}</span>
           <span
             ><b>${r.scored ? l(r.lean) : "—"}</b>${Math.abs(r.lean) < .05 ? e("stats.cut_centred") : r.lean > 0 ? e("stats.cut_leans_over") : e("stats.cut_leans_under")}</span
@@ -3913,9 +3922,9 @@ var qt = {
 			cls: (e) => a(i[e]),
 			ring: (e) => a(i[e]) === "bull",
 			guard: (e) => i[e].guard,
-			color: (e) => i[e].guard ? Xt(i[e].guard) : Yt[Rt(i[e].missG, It, Lt)],
-			near: It,
-			far: Lt,
+			color: (e) => i[e].guard ? Qt(i[e].guard) : Zt[Bt(i[e].missG, Rt, zt)],
+			near: Rt,
+			far: zt,
 			edges: [
 				"+" + c(o),
 				e("stats.cut_target"),
@@ -3923,16 +3932,16 @@ var qt = {
 			],
 			pill: (r) => e("stats.cut_pill", i[r].number ?? r + 1, n ? "" : " · " + this._nameOf(i[r].presetId, t), e("stats.cut_of", c(i[r].targetG + i[r].missG), c(i[r].targetG)), a(i[r]) === "bull" ? e("stats.cut_bullseye") : l(i[r].missG)),
 			aria: e("stats.cut_cursor"),
-			legend: [["bull", e("stats.cut_bullseye")], ...this._sizeLegend(e, c(It), [Kt(It), c(Lt)], c(Lt))]
+			legend: [["bull", e("stats.cut_bullseye")], ...this._sizeLegend(e, c(Rt), [Jt(Rt), c(zt)], c(zt))]
 		}, t.cut);
 	}
-}, an = [
+}, sn = [
 	"show_header",
 	"show_shots_selector",
 	"show_preset_selector",
 	"show_figures",
 	"show_legend"
-], on = class extends q {
+], cn = class extends K {
 	static {
 		this.properties = {
 			hass: { attribute: !1 },
@@ -3945,7 +3954,7 @@ var qt = {
 		super(), this.kind = "time";
 	}
 	connectedCallback() {
-		super.connectedCallback(), Qe().then(() => this.requestUpdate());
+		super.connectedCallback(), $e().then(() => this.requestUpdate());
 	}
 	disconnectedCallback() {
 		super.disconnectedCallback(), this._stop?.(), this._following = void 0;
@@ -3955,7 +3964,7 @@ var qt = {
 	}
 	updated(e) {
 		let t = this._config?.device_id;
-		this.hass && t !== this._following && (this._stop?.(), this._following = t, this._state = void 0, t && (this._stop = Ae(this.hass, t, (e) => this._state = e)));
+		this.hass && t !== this._following && (this._stop?.(), this._following = t, this._state = void 0, t && (this._stop = je(this.hass, t, (e) => this._state = e)));
 	}
 	render() {
 		if (!this.hass || !this._config) return W;
@@ -3965,7 +3974,7 @@ var qt = {
 		} }), i = [
 			{
 				name: "device_id",
-				selector: { device: { integration: J } }
+				selector: { device: { integration: q } }
 			},
 			{
 				name: "",
@@ -3988,7 +3997,7 @@ var qt = {
 					])
 				}, {
 					name: "shots",
-					selector: r(Dt.map((t) => ({
+					selector: r(kt.map((t) => ({
 						value: String(t),
 						label: e("stats.last_n", t)
 					})))
@@ -4008,7 +4017,7 @@ var qt = {
 			{
 				name: "",
 				type: "grid",
-				schema: an.map((e) => ({
+				schema: sn.map((e) => ({
 					name: e,
 					selector: { boolean: {} }
 				}))
@@ -4017,7 +4026,7 @@ var qt = {
 			preset: "active",
 			shots: "10",
 			band: "range",
-			...Object.fromEntries(an.map((e) => [e, !0])),
+			...Object.fromEntries(sn.map((e) => [e, !0])),
 			...this._config,
 			...typeof this._config.preset == "number" ? { preset: String(this._config.preset) } : {},
 			...this._config.shots ? { shots: String(this._config.shots) } : {}
@@ -4038,24 +4047,24 @@ var qt = {
 			composed: !0
 		}));
 	}
-}, sn = [
-	["open-brew-by-weight-preset-card", Xe],
-	["open-brew-by-weight-preset-card-editor", et],
-	["open-brew-by-weight-shot-chart-card", wt],
-	["open-brew-by-weight-shot-chart-card-editor", Et],
-	["open-brew-by-weight-shot-card", gt],
-	["open-brew-by-weight-shot-card-editor", _t],
-	["open-brew-by-weight-shot-time-card", tn],
-	["open-brew-by-weight-shot-consistency-card", nn],
-	["open-brew-by-weight-cut-accuracy-card", rn],
-	["open-brew-by-weight-stats-card-editor", on]
-], cn = () => {
-	for (let [e, t] of sn) if (!customElements.get(e)) try {
+}, ln = [
+	["open-brew-by-weight-preset-card", Ze],
+	["open-brew-by-weight-preset-card-editor", tt],
+	["open-brew-by-weight-shot-chart-card", Et],
+	["open-brew-by-weight-shot-chart-card-editor", Ot],
+	["open-brew-by-weight-shot-card", vt],
+	["open-brew-by-weight-shot-card-editor", yt],
+	["open-brew-by-weight-shot-time-card", rn],
+	["open-brew-by-weight-shot-consistency-card", an],
+	["open-brew-by-weight-cut-accuracy-card", on],
+	["open-brew-by-weight-stats-card-editor", cn]
+], un = () => {
+	for (let [e, t] of ln) if (!customElements.get(e)) try {
 		customElements.define(e, t);
 	} catch {}
 };
-cn();
-var ln = 0, un = setInterval(() => {
-	cn(), ++ln >= 60 && clearInterval(un);
+un();
+var dn = 0, fn = setInterval(() => {
+	un(), ++dn >= 60 && clearInterval(fn);
 }, 500);
 o(document.documentElement.lang || navigator.language);

@@ -3,7 +3,7 @@
 // shotCut) and runtime.js (formatShotEnded). test/shot-fields.test.ts pins
 // them to output generated from that code.
 import type { Localize } from "./localize";
-import type { ShotModel } from "./shot-model";
+import { fixed as decimal, type ShotModel } from "./shot-model";
 
 export const FIELDS = [
   "duration",
@@ -118,7 +118,7 @@ export function shotFields(t: Localize, r: Row, m: ShotModel | null): Partial<Re
     flow = displayFlowGS(r),
     cut = shotCut(r, m, actual),
     temp = num(r.targetTempDeciC)! > 0 ? num(r.targetTempDeciC)! / 10 : null,
-    fixed = (v: number | null, digits: number, unit: string) => (v === null ? dash : v.toFixed(digits) + unit),
+    fixed = (v: number | null, digits: number, unit: string) => (v === null ? dash : decimal(v, digits) + unit),
     type = String(r.shotType ?? ""),
     rating = Math.max(0, Math.min(5, num(r.rating) ?? 0));
   const fields: Partial<Record<Field, FieldValue>> = {
@@ -128,15 +128,15 @@ export function shotFields(t: Localize, r: Row, m: ShotModel | null): Partial<Re
     },
     goal: { value: fixed(goal, 1, G) },
     error: { value: err === null ? dash : err.toFixed(1) + "%", tone: err! > 0 ? "high" : err! < 0 ? "low" : undefined },
-    drip: { value: cut.drip === null ? dash : (cut.drip < 0 ? "" : "+") + cut.drip.toFixed(1) + G },
+    drip: { value: cut.drip === null ? dash : (cut.drip < 0 ? "" : "+") + decimal(cut.drip) + G },
     avg_flow: { value: fixed(flow, 2, " g/s") },
     max_flow: {
       value: m?.maxFlow == null ? dash : m.maxFlow.toFixed(2) + " g/s" + (r.wTruncated ? t("field.recorded") : ""),
     },
     first_drop: { value: fixed(num(r.firstDropS), 1, S) },
     dose: { value: num(r.doseG)! > 0 ? Number(r.doseG).toFixed(1) + G : dash },
-    ratio: { value: num(r.ratio)! > 0 ? "1:" + Number(r.ratio).toFixed(1) : dash },
-    cut_at: { value: cut.g == null ? dash : cut.g.toFixed(1) + G + " · " + cut.s!.toFixed(1) + S },
+    ratio: { value: num(r.ratio)! > 0 ? "1:" + decimal(Number(r.ratio)) : dash },
+    cut_at: { value: cut.g == null ? dash : decimal(cut.g) + G + " · " + cut.s!.toFixed(1) + S },
     drip_delay: { value: fixed(num(r.dripDelayS), 1, S) },
     late_cup: { value: num(r.tareS) == null ? t("field.none") : Number(r.tareS).toFixed(1) + S },
     ended: { value: shotEnded(t, r.stopDetail, r.verdict) },
