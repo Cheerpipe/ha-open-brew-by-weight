@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.2
+
+- **Stats cards name shots by their number.** On the Shot consistency and
+  Cut accuracy cards, the shot under the cursor now carries the number shown
+  on its card in the controller's Shots page, instead of its position in the
+  chart. Controllers on older firmware keep showing the position.
+- **Weights and ratios round the way the controller does.** A value that
+  falls exactly halfway, such as 36.05 g, or 36.9 g from 18 g for a ratio of
+  2.05, now always rounds up (36.1 g, 1:2.1) on the shot card and in the shot
+  chart's readout. Before, some of these rounded down.
+
 ## 0.9.1
 
 - **Nothing changes in Home Assistant.** This release keeps the integration's
