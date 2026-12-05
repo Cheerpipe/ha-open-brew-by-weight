@@ -211,7 +211,9 @@ colors and legends:
   purpose are drawn with a dashed outline and not scored.
 
 Drag along a chart, or use the arrow keys once it has focus, to read one point
-or one shot.
+or one shot. The consistency and cut accuracy readouts name each shot by its
+number, the same one its card shows on the controller's Shots page (with
+older controller firmware, by its place in the chart instead).
 
 Each card follows a preset and a number of recent shots, like the buttons
 above the charts on the Stats page. By default it follows the active preset

@@ -113,6 +113,16 @@ describe("stats cards draw what the Web UI draws", () => {
       });
     }
   }
+
+  it("names the cursor's shot by its number, by its position in an older header", async () => {
+    const chart = structuredClone(CHARTS["10:2"]);
+    chart.stats.cons!.n = [55, 56, 57, 58, 59, 60, 61, 62, 63, 64];
+    chart.stats.cut!.n = [47, 50, 53, 55, 56, 58, 59, 61, 63, 64];
+    for (const tag of ["open-brew-by-weight-shot-consistency-card", "open-brew-by-weight-cut-accuracy-card"]) {
+      const { root } = await mount(tag, { shots: 10 }, () => ({ available: true, supported: true, chart }));
+      expect(root.querySelector(".plot")!.getAttribute("aria-valuetext")).toMatch(/^Shot 64 · /);
+    }
+  });
 });
 
 describe("stats cards", () => {

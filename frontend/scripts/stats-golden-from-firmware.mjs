@@ -108,7 +108,7 @@ for (const name of ["10:2", "25:2", "50:0", "100:1"]) {
     shots = st.cons.t
       .map((t, i) => {
         const presetId = Array.isArray(p) ? p[i] : p;
-        return { arrivalS: t / 10, presetId, presetName: names.get(presetId), guard: st.cons.g?.[i] || 0 };
+        return { arrivalS: t / 10, presetId, presetName: names.get(presetId), guard: st.cons.g?.[i] || 0, number: st.cons.n?.[i] };
       })
       .filter((r) => !only || r.presetId === only),
     d = !only || st.dens[1] === true ? st.dens[0] : st.dens[1],

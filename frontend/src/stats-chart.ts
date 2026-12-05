@@ -19,10 +19,11 @@ export interface StatsHeader {
   window?: number;
   shotCount?: number;
   dens?: (Density | true | null)[];
-  cons?: { t: number[]; p: number | number[]; g?: number[] };
+  /** `n`: each shot's number, as its card tags it (absent from older headers). */
+  cons?: { t: number[]; p: number | number[]; g?: number[]; n?: number[] };
   facets?: { presets: [number, string][]; scales: [number, string][] };
   preset?: number;
-  cut?: { t: number | number[]; p: number | number[]; e: number[]; g?: number[] };
+  cut?: { t: number | number[]; p: number | number[]; e: number[]; g?: number[]; n?: number[] };
 }
 
 /** What the stats subscription sends: the header, the history's good shots, and who built it. */
@@ -187,6 +188,7 @@ export interface TimedShot {
   presetId: number;
   presetName?: string;
   guard: number;
+  number?: number;
 }
 
 /** The header's timed shots, oldest first, named by the facets. */
@@ -195,7 +197,8 @@ export function timedShots(header: StatsHeader): TimedShot[] {
     p = header.cons?.p;
   return (header.cons?.t ?? []).map((t, i) => {
     const presetId = (Array.isArray(p) ? p[i] : p) ?? 0;
-    return { arrivalS: t / 10, presetId, presetName: names.get(presetId), guard: header.cons!.g?.[i] || 0 };
+    const { g, n } = header.cons!;
+    return { arrivalS: t / 10, presetId, presetName: names.get(presetId), guard: g?.[i] || 0, number: n?.[i] };
   });
 }
 
@@ -234,6 +237,7 @@ export interface CutRow {
   presetId: number;
   missG: number;
   guard: number;
+  number?: number;
 }
 export type CutKind = Size | "bull" | "guard g1" | "guard g2";
 
@@ -244,6 +248,7 @@ export function cutModel(cut: NonNullable<StatsHeader["cut"]>) {
       presetId: Array.isArray(cut.p) ? cut.p[i] : cut.p,
       missG: e / 100,
       guard: cut.g?.[i] || 0,
+      number: cut.n?.[i],
     })),
     kind = (r: CutRow): CutKind =>
       r.guard

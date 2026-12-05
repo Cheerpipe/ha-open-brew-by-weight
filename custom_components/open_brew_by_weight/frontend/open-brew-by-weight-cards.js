@@ -3085,12 +3085,13 @@ var Nt = .05, Pt = .1, Ft = .5, It = .2, Lt = .5, Rt = (e, t, n) => Math.abs(e) 
 function zt(e) {
 	let t = new Map(e.facets?.presets ?? []), n = e.cons?.p;
 	return (e.cons?.t ?? []).map((r, i) => {
-		let a = (Array.isArray(n) ? n[i] : n) ?? 0;
+		let a = (Array.isArray(n) ? n[i] : n) ?? 0, { g: o, n: s } = e.cons;
 		return {
 			arrivalS: r / 10,
 			presetId: a,
 			presetName: t.get(a),
-			guard: e.cons.g?.[i] || 0
+			guard: o?.[i] || 0,
+			number: s?.[i]
 		};
 	});
 }
@@ -3114,7 +3115,8 @@ function Vt(e) {
 		targetG: (Array.isArray(e.t) ? e.t[n] : e.t) / 10,
 		presetId: Array.isArray(e.p) ? e.p[n] : e.p,
 		missG: t / 100,
-		guard: e.g?.[n] || 0
+		guard: e.g?.[n] || 0,
+		number: e.n?.[n]
 	})), n = (e) => e.guard ? `guard g${e.guard}` : Math.round(e.missG * 100) ? Rt(e.missG, It, Lt) : "bull", r = t.filter((e) => !e.guard), i = (e) => r.reduce((t, n) => t + e(n), 0) / (r.length || 1), a = Math.max(0, ...r.map((e) => Math.abs(e.missG)));
 	return {
 		rows: t,
@@ -3882,7 +3884,7 @@ var qt = {
 				o ? u(1) : e("stats.consistency_avg"),
 				"−" + u(s)
 			],
-			pill: (t) => e("stats.consistency_pill", t + 1, o ? "" : " · " + (i[t].presetName || "—"), $(i[t].arrivalS, l), d(a[t])),
+			pill: (t) => e("stats.consistency_pill", i[t].number ?? t + 1, o ? "" : " · " + (i[t].presetName || "—"), $(i[t].arrivalS, l), d(a[t])),
 			aria: e("stats.consistency_cursor"),
 			legend: this._sizeLegend(e, p(Nt) + "%", [String(p(Nt)), p(Pt) + "%"], p(Pt) + "%")
 		}, t.cons);
@@ -3919,7 +3921,7 @@ var qt = {
 				e("stats.cut_target"),
 				"−" + c(o)
 			],
-			pill: (r) => e("stats.cut_pill", r + 1, n ? "" : " · " + this._nameOf(i[r].presetId, t), e("stats.cut_of", c(i[r].targetG + i[r].missG), c(i[r].targetG)), a(i[r]) === "bull" ? e("stats.cut_bullseye") : l(i[r].missG)),
+			pill: (r) => e("stats.cut_pill", i[r].number ?? r + 1, n ? "" : " · " + this._nameOf(i[r].presetId, t), e("stats.cut_of", c(i[r].targetG + i[r].missG), c(i[r].targetG)), a(i[r]) === "bull" ? e("stats.cut_bullseye") : l(i[r].missG)),
 			aria: e("stats.cut_cursor"),
 			legend: [["bull", e("stats.cut_bullseye")], ...this._sizeLegend(e, c(It), [Kt(It), c(Lt)], c(Lt))]
 		}, t.cut);

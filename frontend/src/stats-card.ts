@@ -898,7 +898,7 @@ export class OpenBrewByWeightShotConsistencyCard extends OpenBrewByWeightStatsCa
           pill: (i) =>
             t(
               "stats.consistency_pill",
-              i + 1,
+              rows[i].number ?? i + 1,
               sec ? "" : " · " + (rows[i].presetName || "—"),
               axisLabel(rows[i].arrivalS, s),
               signed(rel[i]),
@@ -955,7 +955,7 @@ export class OpenBrewByWeightCutAccuracyCard extends OpenBrewByWeightStatsCard {
         pill: (i) =>
           t(
             "stats.cut_pill",
-            i + 1,
+            rows[i].number ?? i + 1,
             only ? "" : " · " + this._nameOf(rows[i].presetId, h),
             t("stats.cut_of", gram(rows[i].targetG + rows[i].missG), gram(rows[i].targetG)),
             kind(rows[i]) === "bull" ? t("stats.cut_bullseye") : signed(rows[i].missG),
