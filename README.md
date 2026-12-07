@@ -33,9 +33,9 @@ It runs entirely on your local network. No cloud, no account.
 - **A live brewing indicator.** A sensor flips to *Brewing* the moment a shot
   starts and back to *Idle* when it ends, so you can dim the lights, pause the
   music, or just watch.
-- **Everything the machine does.** Rinses, backflushes, power-ons, and blocked
-  attempts land in a separate *Last activation* group, so they never muddy your
-  shot numbers.
+- **Everything the machine does.** Rinses, backflushes, full cleans, power-ons,
+  and blocked attempts land in a separate *Last activation* group, so they
+  never muddy your shot numbers.
 - **Your recent form.** Averages over your last ten shots: duration, yield,
   flow, how close you landed to target, and how many shots you pull per day.
   They always come from the controller's ten newest good shots: an

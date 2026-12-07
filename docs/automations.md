@@ -116,29 +116,34 @@ actions:
           brightness_pct: 100
 ```
 
-## Remind me to backflush
+## Remind me to clean the group
 
-A gentle nudge when the machine hasn't been cleaned in a week. **Last
-activation type** only remembers the newest activation, so first give Home
-Assistant somewhere to keep the date: create a **Date and/or time** helper
-(**Settings → Devices & services → Helpers**) with date and time, named
-*Last backflush*. Then add two automations.
+A gentle nudge on your phone when the group hasn't had a full clean with
+cleaner in a week. The controller's Home page already shows this reminder;
+this automation brings it to your phone too. A full clean is the
+controller's guided cleaning, recorded as *Full clean*; the machine's own
+quick *Backflush* doesn't count.
 
-Remember each backflush:
+**Last activation type** only remembers the newest activation, so first give
+Home Assistant somewhere to keep the date: create a **Date and/or time**
+helper (**Settings → Devices & services → Helpers**) with date and time,
+named *Last full clean*. Then add two automations.
+
+Remember each full clean:
 
 ```yaml
-alias: Record backflush
+alias: Record full clean
 triggers:
   - trigger: state
     entity_id: sensor.openbrewbyweight_last_activation_time
 conditions:
   - condition: state
     entity_id: sensor.openbrewbyweight_last_activation_type
-    state: backflush
+    state: cleaning
 actions:
   - action: input_datetime.set_datetime
     target:
-      entity_id: input_datetime.last_backflush
+      entity_id: input_datetime.last_full_clean
     data:
       timestamp: "{{ now().timestamp() }}"
 ```
@@ -146,22 +151,22 @@ actions:
 Remind when it's been too long:
 
 ```yaml
-alias: Backflush reminder
+alias: Cleaning reminder
 triggers:
   - trigger: time
     at: "09:00:00"
 conditions:
   - condition: template
     value_template: >
-      {{ now() - states('input_datetime.last_backflush') | as_datetime | as_local
+      {{ now() - states('input_datetime.last_full_clean') | as_datetime | as_local
          > timedelta(days=7) }}
 actions:
   - action: notify.mobile_app_your_phone
     data:
-      message: It's been a week since the last backflush. Time to give the group head some love.
+      message: It's been a week since the last full clean. Time to give the group head some love.
 ```
 
-Triggering on **Last activation** rather than the type means two backflushes
+Triggering on **Last activation** rather than the type means two cleanings
 in a row are both recorded: the time changes every time, even when the type
 stays the same.
 

@@ -67,11 +67,14 @@ controller's History page, whatever it was.
 | Entity | What it tells you |
 | --- | --- |
 | **Last activation** | When it happened. |
-| **Last activation type** | *Shot*, *Rinse*, *Backflush*, *Power on*, *Other*, or *Blocked: no scale* (a shot attempt the scale guard blocked because no scale was connected). |
+| **Last activation type** | *Shot*, *Rinse*, *Backflush*, *Full clean*, *Power on*, *Other*, or *Blocked: no scale* (a shot attempt the scale guard blocked because no scale was connected). |
 | **Last activation duration** | How long the machine was active, in seconds. |
 
-*Backflush* means the controller confirmed the automatic cleaning program ran,
-even if it was interrupted. Backflushes never touch your shot statistics.
+*Backflush* means the controller confirmed the machine's own quick automatic
+backflush ran, even if it was interrupted. *Full clean* is the controller's
+guided cleaning: the maker's full routine with cleaner, step by step, recorded
+whether it finished or stopped early. Neither ever touches your shot
+statistics.
 
 ## Stats
 
