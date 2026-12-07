@@ -74,7 +74,9 @@ controller's History page, whatever it was.
 backflush ran, even if it was interrupted. *Full clean* is the controller's
 guided cleaning: the maker's full routine with cleaner, step by step, recorded
 whether it finished or stopped early. Neither ever touches your shot
-statistics.
+statistics. If newer controller firmware records a kind of activation this
+version of the integration doesn't know yet, **Last activation type** shows
+as unknown until you update, and the other sensors keep working.
 
 ## Stats
 

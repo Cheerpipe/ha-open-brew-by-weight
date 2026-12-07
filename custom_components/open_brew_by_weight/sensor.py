@@ -177,7 +177,9 @@ MIRRORED_DESCRIPTIONS = (
     MirroredDescription(
         key="last_activation_type",
         translation_key="last_activation_type",
-        value_fn=_activation(lambda record: record.type),
+        value_fn=_activation(
+            lambda record: record.type if record.type in ACTIVATION_TYPES else None
+        ),
         device_class=SensorDeviceClass.ENUM,
         options=list(ACTIVATION_TYPES),
     ),

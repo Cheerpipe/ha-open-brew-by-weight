@@ -227,7 +227,18 @@ async def test_quick_settings_and_controller_started_webhooks(hass) -> None:
         )
 
 
-async def test_history_webhook_accepts_no_scale_guard_abort(hass) -> None:
+@pytest.mark.parametrize(
+    ("activation_type", "state"),
+    (
+        ("no_scale_guard_aborted", "no_scale_guard_aborted"),
+        ("cleaning", "cleaning"),
+        # A type from newer firmware: accepted, its sensor reads unknown.
+        ("descale", None),
+    ),
+)
+async def test_history_webhook_accepts_activation_types(
+    hass, activation_type: str, state: str | None
+) -> None:
     coordinator, api, _entry = _coordinator(hass)
     activation = fixture("integration_snapshot.json")["lastActivation"]
     payload = {
@@ -239,12 +250,16 @@ async def test_history_webhook_accepts_no_scale_guard_abort(hass) -> None:
         "uptimeMs": 930200,
         **activation,
         "id": activation["id"] + 1,
-        "type": "no_scale_guard_aborted",
+        "type": activation_type,
     }
     await coordinator.async_process_webhook(
         WebhookEvent.from_bytes(json.dumps(payload).encode())
     )
-    assert coordinator.data.last_activation.type == "no_scale_guard_aborted"
+    assert coordinator.data.last_activation.type == activation_type
+    sensor = next(
+        item for item in MIRRORED_DESCRIPTIONS if item.key == "last_activation_type"
+    )
+    assert MirroredSensor(coordinator, sensor).native_value == state
     api.async_snapshot.assert_not_awaited()
 
 

@@ -9,7 +9,6 @@ from dataclasses import asdict, dataclass, field
 from typing import Any, Self
 
 from .const import (
-    ACTIVATION_TYPES,
     API_VERSION,
     REQUIRED_CAPABILITIES,
     SHOT_TYPES,
@@ -388,12 +387,10 @@ class LastActivation:
     @classmethod
     def from_dict(cls, value: Any) -> Self:
         data = _mapping(value, "lastActivation")
-        activation_type = data.get("type")
-        if activation_type not in ACTIVATION_TYPES:
-            raise ProtocolError("lastActivation type is invalid")
         return cls(
             activation_id=_integer(data.get("id"), "lastActivation.id", 1),
-            type=activation_type,
+            # Newer firmware may add types: kept here, unknown to the sensor.
+            type=_string(data.get("type"), "lastActivation.type", 32),
             duration_s=_number(data.get("durationS"), "lastActivation.durationS"),
             has_wall_time=_boolean(
                 data.get("hasWallTime"), "lastActivation.hasWallTime"
