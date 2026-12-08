@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10.0
+
+- **Turn your La Marzocco machine on and off.** A new **Machine power**
+  switch shows whether the machine is on or in standby and can switch it,
+  for example to start heating before you wake up. It needs firmware that
+  offers it, and works only once you allow it on the controller under
+  **Admin → Machine control**. See
+  [Machine power](docs/entities.md#machine-power).
+
 ## 0.9.2
 
 - **Stats cards name shots by their number.** On the Shot consistency and
