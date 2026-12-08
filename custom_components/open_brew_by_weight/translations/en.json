@@ -88,7 +88,8 @@
       "slow_extraction_guard": {"name": "Shorten slow shots"},
       "fast_extraction_guard": {"name": "Extend fast shots"},
       "avoid_accidental_touch": {"name": "Avoid accidental touch"},
-      "cup_protection": {"name": "Cup protection"}
+      "cup_protection": {"name": "Cup protection"},
+      "machine_power": {"name": "Machine power"}
     },
     "button": {"restart": {"name": "Restart Open Brew by Weight"}}
   },
@@ -96,7 +97,10 @@
     "preset_not_found": {"message": "The selected preset no longer exists on the controller."},
     "preset_change_failed": {"message": "The controller did not save the selected preset: {error}"},
     "quick_setting_change_failed": {"message": "The controller did not save the Quick Setting: {error}"},
-    "restart_failed": {"message": "The controller did not accept the restart request: {error}"}
+    "restart_failed": {"message": "The controller did not accept the restart request: {error}"},
+    "machine_power_disabled": {"message": "Turning the machine on and off is not allowed yet. Allow it in the controller's Web UI under Admin → Machine control."},
+    "machine_power_cycle_active": {"message": "The machine can't be turned on or off during a shot, a rinse or a cleaning. Try again when it ends."},
+    "machine_power_failed": {"message": "The controller did not switch the machine: {error}"}
   },
   "issues": {
     "webhook_rollback_failed": {"title": "Controller callback needs attention", "description": "Home Assistant could not verify the new callback or restore the previous one. Open the integration's reconfigure flow and save the current settings again."},

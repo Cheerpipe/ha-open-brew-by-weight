@@ -45,6 +45,7 @@ from custom_components.open_brew_by_weight.sensor import (
 )
 from custom_components.open_brew_by_weight.switch import (
     DESCRIPTIONS,
+    MachinePowerSwitch,
     QuickSettingSwitch,
 )
 
@@ -191,6 +192,19 @@ async def test_ip_changed_webhook_updates_snapshot(hass) -> None:
     duplicate = _event("webhook_ip_changed_v1.json")
     await coordinator.async_process_webhook(duplicate)
     assert coordinator.data.snapshot.ip == "192.168.1.42"
+
+
+async def test_machine_power_webhook_updates_snapshot(hass) -> None:
+    """A power push updates the switch state without any REST call."""
+    coordinator, api, _entry = _coordinator(hass)
+    assert coordinator.data.snapshot.machine_power is None
+    await coordinator.async_process_webhook(_event("webhook_machine_power_v1.json"))
+    assert coordinator.data.snapshot.machine_power == "on"
+    await coordinator.async_process_webhook(
+        _event("webhook_machine_power_v1.json", uptimeMs=434000, power="off")
+    )
+    assert coordinator.data.snapshot.machine_power == "off"
+    api.async_snapshot.assert_not_awaited()
 
 
 async def test_quick_settings_and_controller_started_webhooks(hass) -> None:
@@ -686,6 +700,51 @@ async def test_switches_and_restart_button(hass) -> None:
         await brew.async_turn_on()
     with pytest.raises(HomeAssistantError):
         await button.async_press()
+
+
+async def test_machine_power_switch(hass) -> None:
+    """Shows the confirmed power, sends on/off, and names the refusals."""
+    coordinator, api, _entry = _coordinator(hass)
+    switch = MachinePowerSwitch(coordinator)
+    assert switch.unique_id.endswith("_machine_power")
+
+    def power(value: str | None) -> None:
+        coordinator.async_set_updated_data(
+            replace(
+                coordinator.data,
+                snapshot=replace(coordinator.data.snapshot, machine_power=value),
+            )
+        )
+
+    power("unknown")
+    assert not switch.available
+    power("on")
+    assert switch.available and switch.is_on
+    power("off")
+    assert switch.available and not switch.is_on
+
+    coordinator.async_confirmed_command = AsyncMock()
+    await switch.async_turn_on()
+    await coordinator.async_confirmed_command.await_args.args[0]()
+    api.async_set_machine_power.assert_awaited_with(True)
+    await switch.async_turn_off()
+    await coordinator.async_confirmed_command.await_args.args[0]()
+    api.async_set_machine_power.assert_awaited_with(False)
+    assert not switch.is_on  # never optimistic: the controller's push decides
+
+    for failure, key in (
+        (RequestRejected("MACHINE_POWER_DISABLED", 403), "machine_power_disabled"),
+        (RequestRejected("MACHINE_POWER_REQUIRES_READY", 409), "machine_power_cycle_active"),
+        (RequestRejected("LA_MARZOCCO_BUSY", 503), "machine_power_failed"),
+        (TimeoutError(), "machine_power_failed"),
+    ):
+        coordinator.async_confirmed_command.side_effect = failure
+        with pytest.raises(HomeAssistantError) as raised:
+            await switch.async_turn_on()
+        assert raised.value.translation_key == key
+
+    coordinator.async_set_update_error(UpdateFailed("offline"))
+    assert not switch.available
 
 
 async def test_switch_availability_matches_home_quick_settings(hass) -> None:

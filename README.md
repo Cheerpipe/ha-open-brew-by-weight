@@ -19,11 +19,14 @@ integration brings it into Home Assistant: every shot you pull shows up on your
 dashboard a moment after it ends, you can switch presets from your phone, and
 you can build automations around your coffee routine.
 
-It runs entirely on your local network. No cloud, no account.
+It runs entirely on your local network: Home Assistant talks only to the
+controller. No cloud, no account.
 
-> **It will never start or stop your machine.** Home Assistant can read what
+> **It will never start or stop a shot.** Home Assistant can read what
 > happened, choose a preset, and change how shots stop, but pulling a shot is
-> always something you do with your own hands at the machine.
+> always something you do with your own hands at the machine. On a La Marzocco
+> machine it can turn the machine on or put it in standby, but only once you
+> allow that on the controller.
 
 ## What you get
 
@@ -47,6 +50,9 @@ It runs entirely on your local network. No cloud, no account.
 - **The same quick toggles as the Web UI header.** Brew by weight, scale
   guard, scale-loss backup, shorten slow shots, extend fast shots, avoid
   accidental touch, and cup protection, all in sync with the controller.
+- **A machine power switch** on a La Marzocco machine: see whether it's on
+  and start heating it from an automation, once you allow it on the
+  controller. See [Machine power](docs/entities.md#machine-power).
 - **A safe restart button** that waits for a shot to finish before it acts.
 - **Dashboard cards.** A preset card draws how the preset stops a shot, a
   last shot card charts the shot over its preset or as weight and flow, a
@@ -172,6 +178,7 @@ A few ideas to get going:
 
 - **Get a shot summary on your phone** when a shot finishes.
 - **Switch to your decaf preset** automatically after 3 p.m.
+- **Start heating the machine** before your alarm goes off.
 - **Turn the kitchen lights warmer** while a shot is brewing.
 - **Track your consistency** over weeks with the average-error and yield
   sensors in a history graph.

@@ -10,6 +10,7 @@ from typing import Any, Self
 
 from .const import (
     API_VERSION,
+    MACHINE_POWER_CAPABILITY,
     REQUIRED_CAPABILITIES,
     SHOT_TYPES,
     STOP_DETAILS,
@@ -37,7 +38,9 @@ EVENT_TYPES = {
     "controller_started",
     "ip_changed",
     "integration_history_end",
+    "machine_power",
 }
+MACHINE_POWER_STATES = ("on", "off", "unknown")
 NO_SCALE_BBW_MODES = ("off", "warn_once", "require_scale")
 DEFAULT_MANUFACTURER = "Cheerpipe"
 DEFAULT_MODEL = "Open Brew by Weight"
@@ -475,6 +478,8 @@ class DeviceSnapshot:
     shot_epoch: int | None = None
     # The paired companion keeping the shot archive, by IP address.
     companion_address: str | None = None
+    # La Marzocco builds: on, off (standby) or unknown; None without the switch.
+    machine_power: str | None = None
 
     @classmethod
     def from_dict(cls, value: Any) -> Self:
@@ -497,6 +502,11 @@ class DeviceSnapshot:
         state = data.get("shotState")
         if state not in ("idle", "brewing"):
             raise ProtocolError("shotState is invalid")
+        machine_power = (
+            _machine_power(data.get("machinePower"))
+            if MACHINE_POWER_CAPABILITY in capabilities
+            else None
+        )
         raw_shot = data.get("lastGoodShot") if "lastGoodShot" in data else data.get("lastShot")
         raw_activation = data.get("lastActivation")
         raw_stats = data.get("stats")
@@ -543,7 +553,15 @@ class DeviceSnapshot:
             if data.get("shotEpoch") is None
             else _integer(data.get("shotEpoch"), "shotEpoch"),
             companion_address=_companion_address(data.get("companion")),
+            machine_power=machine_power,
         )
+
+
+def _machine_power(value: Any) -> str:
+    """A power state this release knows; a newer one reads as unknown."""
+    if not isinstance(value, str):
+        raise ProtocolError("machinePower is invalid")
+    return value if value in MACHINE_POWER_STATES else "unknown"
 
 
 def _companion_address(value: Any) -> str | None:
@@ -611,6 +629,8 @@ class WebhookEvent:
             _integer(data.get("revision"), "revision")
         if event == "ip_changed":
             _optional_ip(data.get("ip"))
+        if event == "machine_power":
+            data["power"] = _machine_power(data.get("power"))
         return cls(
             event=event,
             device_id=device_id,

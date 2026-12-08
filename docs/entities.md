@@ -104,6 +104,7 @@ controller's Stats page. They're great in a history graph.
 | **Extend fast shots** | Let a gushing shot run a little longer so the cup isn't thin. |
 | **Avoid accidental touch** | Ignore brief bumps, like a hand steadying the cup, so they can't end a shot early. |
 | **Cup protection** | Turns on the cup checks set up on the controller, such as stopping the shot if the cup is lifted off the scale. |
+| **Machine power** | La Marzocco machines only: shows whether the machine is on or in standby, and turns it on or off. See [Machine power](#machine-power). |
 | **Restart Open Brew by Weight** | Restarts the controller. If a shot is running, it waits until the shot finishes. |
 
 A few things worth knowing about the controls:
@@ -124,6 +125,30 @@ A few things worth knowing about the controls:
   flips several switches together sends them to the controller in a single
   update, so they take effect at the same moment and the controller sends one
   update back.
+
+## Machine power
+
+On a La Marzocco machine, **Machine power** shows whether the machine is on or
+in standby and lets you switch it, for example to start heating before you
+wake up. The controller does the switching through its La Marzocco
+connection, exactly like the power button on its Home page.
+
+- **Allow it on the controller first.** Until **Allow turning the Micra on
+  and off** is on in the controller's Web UI under **Admin → Machine
+  control**, the switch still shows the machine's state, but using it gives
+  an error that tells you where to allow it.
+- **Not during a shot.** The machine can't be switched on or off during a
+  shot, a rinse or a cleaning; you get an error and can try again when it
+  ends.
+- **It follows the machine.** The switch changes when the machine confirms
+  the new state, also when someone uses the La Marzocco app or the machine
+  turns on with the scale. It's unavailable while the controller can't tell,
+  for example when **Show power state** is off in the controller's Settings.
+- **Heating with nobody around is your call.** An automation that switches
+  the machine on means it heats up with nobody next to it.
+
+The switch appears only on controllers built for a La Marzocco machine and
+running firmware that offers it.
 
 ## Diagnostic entities
 

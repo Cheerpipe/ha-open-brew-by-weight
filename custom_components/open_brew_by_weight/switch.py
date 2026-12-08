@@ -1,22 +1,28 @@
-"""Home Quick Settings switches for Open Brew by Weight.
+"""Switches for Open Brew by Weight.
 
-They mirror the Web UI header panel: changes are session-only on the
-controller, never saved to a preset, and reset on preset change or restart.
+The Home Quick Settings switches mirror the Web UI header panel: changes are
+session-only on the controller, never saved to a preset, and reset on preset
+change or restart. On La Marzocco builds the machine power switch turns the
+machine on or into standby through the Web UI's own gated power path.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
+from homeassistant.components.switch import (
+    SwitchDeviceClass,
+    SwitchEntity,
+    SwitchEntityDescription,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .api import ApiError, describe_error
-from .const import DOMAIN
+from .api import ApiError, RequestRejected, describe_error
+from .const import DOMAIN, MACHINE_POWER_CAPABILITY
 from .coordinator import OpenBrewByWeightCoordinator
 from .entity import OpenBrewByWeightEntity
 from .models import ProtocolError, QuickSettings
@@ -94,14 +100,18 @@ async def async_setup_entry(
     entry: ConfigEntry[OpenBrewByWeightRuntimeData],
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Create all seven confirmed-state switches."""
+    """Create the seven Quick Settings switches and, when offered, machine power."""
     coordinator = entry.runtime_data.coordinator
-    switches = [QuickSettingSwitch(coordinator, item) for item in DESCRIPTIONS]
+    switches: list[SwitchEntity] = [
+        QuickSettingSwitch(coordinator, item) for item in DESCRIPTIONS
+    ]
     # Retire the read-only Brew by weight sensor an earlier release created.
     registry = er.async_get(hass)
     for switch in switches:
         if retired := registry.async_get_entity_id("binary_sensor", DOMAIN, switch.unique_id or ""):
             registry.async_remove(retired)
+    if MACHINE_POWER_CAPABILITY in coordinator.data.snapshot.capabilities:
+        switches.append(MachinePowerSwitch(coordinator))
     async_add_entities(switches)
 
 
@@ -170,3 +180,62 @@ class QuickSettingSwitch(OpenBrewByWeightEntity, SwitchEntity):
                 translation_key="quick_setting_change_failed",
                 translation_placeholders={"error": describe_error(err)},
             ) from err
+
+
+# Refusals the person can act on get their own message.
+MACHINE_POWER_REFUSALS = {
+    "MACHINE_POWER_DISABLED": "machine_power_disabled",
+    "MACHINE_POWER_REQUIRES_READY": "machine_power_cycle_active",
+}
+
+
+class MachinePowerSwitch(OpenBrewByWeightEntity, SwitchEntity):
+    """The machine's power, confirmed by the controller, never assumed here."""
+
+    _attr_translation_key = "machine_power"
+    _attr_device_class = SwitchDeviceClass.SWITCH
+
+    def __init__(self, coordinator: OpenBrewByWeightCoordinator) -> None:
+        super().__init__(coordinator, "machine_power")
+
+    @property
+    def available(self) -> bool:
+        # Kept while Machine control is off: the state still shows.
+        return super().available and self.coordinator.data.snapshot.machine_power in (
+            "on",
+            "off",
+        )
+
+    @property
+    def is_on(self) -> bool:
+        return self.coordinator.data.snapshot.machine_power == "on"
+
+    async def async_turn_on(self, **kwargs: object) -> None:
+        """Ask the controller to turn the machine on."""
+        await self._async_set(True)
+
+    async def async_turn_off(self, **kwargs: object) -> None:
+        """Ask the controller to put the machine in standby."""
+        await self._async_set(False)
+
+    async def _async_set(self, on: bool) -> None:
+        try:
+            await self.coordinator.async_confirmed_command(
+                lambda: self.coordinator.api.async_set_machine_power(on)
+            )
+        except RequestRejected as err:
+            if key := MACHINE_POWER_REFUSALS.get(err.code):
+                raise HomeAssistantError(
+                    translation_domain=DOMAIN, translation_key=key
+                ) from err
+            raise self._failed(err) from err
+        except (ApiError, ProtocolError, TimeoutError) as err:
+            raise self._failed(err) from err
+
+    @staticmethod
+    def _failed(err: BaseException) -> HomeAssistantError:
+        return HomeAssistantError(
+            translation_domain=DOMAIN,
+            translation_key="machine_power_failed",
+            translation_placeholders={"error": describe_error(err)},
+        )

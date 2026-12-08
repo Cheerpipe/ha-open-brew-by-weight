@@ -61,6 +61,7 @@ def api_mock() -> MagicMock:
         "async_select_preset",
         "async_set_quick_settings",
         "async_restart",
+        "async_set_machine_power",
         "async_apply_webhook_config",
         "async_shots_page",
         "async_last_shot",

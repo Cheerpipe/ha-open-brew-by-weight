@@ -641,6 +641,17 @@ class OpenBrewByWeightCoordinator(DataUpdateCoordinator[CoordinatorData]):
             if preserve_failure:
                 self.async_set_update_error(UpdateFailed("reconciliation pending"))
             return
+        if event.event == "machine_power":
+            self._accept_event(key, event)
+            self.async_set_updated_data(
+                replace(
+                    data,
+                    snapshot=replace(data.snapshot, machine_power=event.data["power"]),
+                )
+            )
+            if preserve_failure:
+                self.async_set_update_error(UpdateFailed("reconciliation pending"))
+            return
         if event.event == "controller_started":
             revision = event.data.get("revision")
             if isinstance(revision, bool) or not isinstance(revision, int):

@@ -1,7 +1,8 @@
 """A stand-in Open Brew by Weight controller for trying the integration.
 
 It serves the integration API with realistic presets and a realistic last shot,
-answers the webhook test, and can push a new shot, so the integration sets up
+answers the webhook test, switches a pretend machine on and off, and can push
+a new shot, so the integration sets up
 and the dashboard cards show real data without a machine. Development only.
 
     uv run --no-sync python scripts/fake_controller.py --port 8099 \
@@ -137,6 +138,7 @@ class Controller:
         self.callback_host = callback_host
         self.companion = companion
         self.shot_epoch = 57
+        self.power = "off"
         self.revision = 19
         self.active = 1
         self.request_id = 0
@@ -195,7 +197,9 @@ class Controller:
             activePresetId=self.active, presetRevision=self.revision, lastShot=self.last_shot(),
             ip="127.0.0.1", mdnsHost="obbw-demo", shotEpoch=self.shot_epoch,
             companion=None if self.companion is None else {"address": self.companion},
+            machinePower=self.power,
         )
+        base["capabilities"] = [*base["capabilities"], "machine_power_v1"]
         base.pop("lastGoodShot", None)
         base["quickSettings"].update(revision=self.revision, activePresetId=self.active)
         return base
@@ -287,6 +291,11 @@ def app(controller: Controller) -> web.Application:
         controller.revision += 1
         return json_response(controller.accept(), 202)
 
+    async def machine_power(request: web.Request) -> web.Response:
+        controller.power = "on" if (await request.json())["on"] else "off"
+        asyncio.get_running_loop().create_task(controller.send("machine_power", power=controller.power))
+        return json_response(controller.accept(), 202)
+
     async def new_shot(_: web.Request) -> web.Response:
         """Not part of the API: pretend a shot just ended."""
         controller.shot_id += 1
@@ -310,6 +319,7 @@ def app(controller: Controller) -> web.Application:
             web.post(base + "/webhook/test", test_webhook),
             web.put(base + "/presets/active", active),
             web.put(base + "/quick-settings", quick),
+            web.post(base + "/machine/power", machine_power),
             web.post("/demo/shot", new_shot),
         ]
     )

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
@@ -268,6 +269,16 @@ async def test_platform_factories(hass) -> None:
     await async_setup_switches(hass, entry, add)
     assert len(list(add.call_args.args[0])) == 7
     assert registry.async_get(retired.entity_id) is None
+    # Firmware offering machine power adds its switch.
+    runtime.coordinator.data = replace(
+        runtime.coordinator.data,
+        snapshot=replace(
+            runtime.coordinator.data.snapshot,
+            capabilities=runtime.coordinator.data.snapshot.capabilities | {"machine_power_v1"},
+        ),
+    )
+    await async_setup_switches(hass, entry, add)
+    assert len(list(add.call_args.args[0])) == 8
     add.reset_mock()
     await async_setup_button(hass, entry, add)
     assert len(add.call_args.args[0]) == 1

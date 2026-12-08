@@ -394,6 +394,21 @@ class OpenBrewByWeightApi:
             "PUT", "/quick-settings", {"baseRevision": base_revision, **changes}
         )
 
+    async def async_set_machine_power(self, on: bool) -> None:
+        """Queue turning the machine on or into standby.
+
+        The controller answers once the cloud command is queued; the new state
+        arrives with the machine_power webhook.
+        """
+        status, payload = await self._json("POST", "/machine/power", body={"on": on})
+        request_id = payload.get("requestId")
+        if (
+            status != 202
+            or isinstance(request_id, bool)
+            or not isinstance(request_id, int)
+        ):
+            raise ProtocolError("machine power did not return requestId")
+
     async def async_restart(self) -> None:
         """Queue one safe restart without polling the rebooting controller."""
         status, payload = await self._json("POST", "/restart", body={})

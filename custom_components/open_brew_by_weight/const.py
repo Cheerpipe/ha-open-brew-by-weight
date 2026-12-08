@@ -17,6 +17,8 @@ REQUIRED_CAPABILITIES = frozenset(
         "stored_shots_v1",
     }
 )
+# La Marzocco builds: the machine power switch and its state.
+MACHINE_POWER_CAPABILITY = "machine_power_v1"
 RECOVERY_DELAYS = (5, 10, 20, 40, 60)
 LIVENESS_INTERVAL = timedelta(minutes=5)
 # A companion still copying the newest shot is asked again after this long.

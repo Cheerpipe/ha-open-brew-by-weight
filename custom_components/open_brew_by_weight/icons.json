@@ -33,7 +33,8 @@
       "slow_extraction_guard": {"default": "mdi:timer-sand"},
       "fast_extraction_guard": {"default": "mdi:chevron-double-right"},
       "avoid_accidental_touch": {"default": "mdi:gesture-tap-button"},
-      "cup_protection": {"default": "mdi:shield-outline"}
+      "cup_protection": {"default": "mdi:shield-outline"},
+      "machine_power": {"default": "mdi:coffee-maker-outline", "state": {"on": "mdi:coffee-maker"}}
     },
     "button": {"restart": {"default": "mdi:restart"}}
   }

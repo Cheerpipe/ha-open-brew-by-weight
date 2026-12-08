@@ -235,6 +235,28 @@ async def test_all_mutation_shapes() -> None:
         ).async_restart()
 
 
+async def test_machine_power_is_queued_without_waiting() -> None:
+    """Power is one POST; its result arrives by webhook, never by polling."""
+    session = Session(Response(202, {"requestId": 13}), Response(202, {"requestId": 14}))
+    api = OpenBrewByWeightApi(session, "controller")
+    await api.async_set_machine_power(True)
+    await api.async_set_machine_power(False)
+    assert session.calls[0][0][:2] == (
+        "POST",
+        "http://controller/api/v1/integration/machine/power",
+    )
+    assert [call[1]["json"] for call in session.calls] == [{"on": True}, {"on": False}]
+    with pytest.raises(ProtocolError, match="machine power"):
+        await OpenBrewByWeightApi(
+            Session(Response(200, {"requestId": 15})), "controller"
+        ).async_set_machine_power(True)
+    with pytest.raises(RequestRejected) as rejected:
+        await OpenBrewByWeightApi(
+            Session(Response(403, {"error": "MACHINE_POWER_DISABLED"})), "controller"
+        ).async_set_machine_power(True)
+    assert rejected.value.code == "MACHINE_POWER_DISABLED"
+
+
 TOKEN = "0123456789abcdef0123456789abcdef"
 
 

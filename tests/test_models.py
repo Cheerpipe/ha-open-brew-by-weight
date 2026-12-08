@@ -61,6 +61,25 @@ def test_ip_changed_webhook_contract() -> None:
     assert event.data["ip"] == "192.168.1.42"
 
 
+def test_machine_power_follows_its_capability() -> None:
+    """Only firmware offering the switch reports power; unknown values read as unknown."""
+    payload = load("integration_snapshot.json")
+    assert DeviceSnapshot.from_dict(payload).machine_power is None
+    payload["capabilities"] = [*payload["capabilities"], "machine_power_v1"]
+    for value, expected in (("on", "on"), ("off", "off"), ("unknown", "unknown"), ("eco", "unknown")):
+        payload["machinePower"] = value
+        assert DeviceSnapshot.from_dict(payload).machine_power == expected
+    for invalid in (None, True, 1):
+        payload["machinePower"] = invalid
+        with pytest.raises(ProtocolError, match="machinePower"):
+            DeviceSnapshot.from_dict(payload)
+    event = WebhookEvent.from_bytes((FIXTURES / "webhook_machine_power_v1.json").read_bytes())
+    assert event.event == "machine_power"
+    assert event.data["power"] == "on"
+    with pytest.raises(ProtocolError, match="machinePower"):
+        WebhookEvent.from_bytes(json.dumps({**event.data, "power": None}).encode())
+
+
 def test_snapshot_identity_fields_fall_back_when_absent() -> None:
     """Older firmware without identity fields still parses with defaults."""
     payload = load("integration_snapshot.json")
