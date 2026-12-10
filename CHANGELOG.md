@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2
+
+- **Works without `default_config`.** If you had removed `default_config`
+  from your Home Assistant configuration, the integration could keep retrying
+  and never start. It now loads the webhook support it needs by itself.
+
 ## 0.10.1
 
 - **Verified on Home Assistant 2026.12.** The integration was checked against
