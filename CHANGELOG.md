@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.1
+
+- **Verified on Home Assistant 2026.12.** The integration was checked against
+  Home Assistant 2026.12.1 and works; its automated tests now run on that
+  release too. Home Assistant 2026.9 is still the oldest version supported.
+- **Easier to find.** The integration now declares its category, so HACS and
+  the Home Assistant Marketplace can list it with other kitchen devices.
+
 ## 0.10.0
 
 - **Turn your La Marzocco machine on and off.** A new **Machine power**
