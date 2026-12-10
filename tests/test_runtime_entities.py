@@ -535,9 +535,9 @@ async def test_entities_and_select(hass) -> None:
     state = ShotStateSensor(coordinator)
     assert state.unique_id.endswith("_shot_state")
     assert state.native_value == "idle"
-    assert state.device_info["identifiers"]
-    assert state.device_info["name"] == "Open Brew by Weight"
-    assert state.device_info["connections"] == {
+    assert state.device_info.identifiers
+    assert state.device_info.name == "Open Brew by Weight"
+    assert state.device_info.connections == {
         (dr.CONNECTION_NETWORK_MAC, "AA:BB:CC:DD:EE:FF"),
         (dr.CONNECTION_BLUETOOTH, "AA:BB:CC:DD:EE:10"),
     }
@@ -557,7 +557,7 @@ async def test_entities_and_select(hass) -> None:
     assert ip.unique_id.endswith("_ip")
     assert ip.entity_category is EntityCategory.DIAGNOSTIC
     assert ip.native_value == "192.168.1.8"
-    assert state.device_info["configuration_url"] == "http://controller.local/"
+    assert state.device_info.configuration_url == "http://controller.local/"
     assert len(MIRRORED_DESCRIPTIONS) == 19
 
     snapshot_without_mdns = replace(
@@ -567,8 +567,8 @@ async def test_entities_and_select(hass) -> None:
         replace(coordinator.data, snapshot=snapshot_without_mdns)
     )
     fallback = ShotStateSensor(coordinator)
-    assert fallback.device_info["configuration_url"] == "http://controller.local/"
-    assert fallback.device_info["connections"] == set()
+    assert fallback.device_info.configuration_url == "http://controller.local/"
+    assert fallback.device_info.connections == set()
     empty_data = replace(
         coordinator.data, last_shot=None, last_activation=None, stats=None
     )

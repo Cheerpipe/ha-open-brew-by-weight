@@ -11,7 +11,7 @@ import pytest
 from aiohttp import ClientConnectorCertificateError, ClientError
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.util import dt as dt_util
-from pytest_homeassistant_custom_component.common import async_fire_time_changed
+from pytest_homeassistant.common import async_fire_time_changed
 
 from custom_components.open_brew_by_weight.api import (
     CannotConnect,
@@ -202,7 +202,8 @@ async def test_untrusted_companion_asks_to_trust_it_again(hass) -> None:
 
     flow = await async_create_fix_flow(hass, issue.issue_id, issue.data)
     flow.hass = hass
-    flow.issue_id = issue.issue_id
+    flow.handler = DOMAIN
+    flow.context = {"issue_id": issue.issue_id}
     assert (await flow.async_step_init())["type"] == "form"
     assert (await flow.async_step_confirm({}))["type"] == "create_entry"
     assert coordinator._storage_data()["companion_ca"] is None

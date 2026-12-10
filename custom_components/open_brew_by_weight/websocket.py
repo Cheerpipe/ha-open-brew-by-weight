@@ -8,9 +8,8 @@ one read per shot however many dashboards are open.
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import voluptuous as vol
 from homeassistant.components.websocket_api import async_register_command
 from homeassistant.components.websocket_api.connection import ActiveConnection
 from homeassistant.components.websocket_api.const import ERR_NOT_FOUND
@@ -23,6 +22,12 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 
 from .const import DOMAIN
 from .coordinator import OpenBrewByWeightCoordinator
+
+if TYPE_CHECKING:
+    # Home Assistant 2026.12 serves probatio under the voluptuous name.
+    import probatio as vol
+else:
+    import voluptuous as vol
 
 SIGNAL_UNLOADED = f"{DOMAIN}_unloaded_{{}}"
 

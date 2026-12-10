@@ -7,9 +7,8 @@ import contextlib
 import logging
 import re
 from collections.abc import Mapping
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.components import webhook
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_TOKEN
@@ -43,6 +42,12 @@ from .const import (
 from .models import ProtocolError
 from .repairs import async_create_webhook_repair
 from .runtime import webhook_url
+
+if TYPE_CHECKING:
+    # Home Assistant 2026.12 serves probatio under the voluptuous name.
+    import probatio as vol
+else:
+    import voluptuous as vol
 
 MDNS_SERVICE_SUFFIX = "._http._tcp.local."
 # An mDNS name is shown in a dialog that renders Markdown, and anyone can pick it.

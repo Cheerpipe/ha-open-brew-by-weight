@@ -2,6 +2,7 @@
   "domain": "open_brew_by_weight",
   "name": "Open Brew by Weight",
   "after_dependencies": ["frontend", "http", "websocket_api"],
+  "categories": ["appliances_cleaning.cooking"],
   "codeowners": ["@Cheerpipe"],
   "config_flow": true,
   "documentation": "https://github.com/Cheerpipe/ha-open-brew-by-weight",
