@@ -60,6 +60,10 @@ async def _start(hass, api: MagicMock):
             "custom_components.open_brew_by_weight.config_flow.webhook.async_generate_id",
             return_value=WEBHOOK_ID,
         ),
+        # The flow creates the entry; setting it up is tested elsewhere.
+        patch(
+            "custom_components.open_brew_by_weight.async_setup_entry", return_value=True
+        ),
     ):
         initial = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -389,6 +393,10 @@ def _discovery_patches(api: MagicMock):
         patch(
             "custom_components.open_brew_by_weight.config_flow.webhook.async_generate_id",
             return_value=WEBHOOK_ID,
+        ),
+        # The flow creates the entry; setting it up is tested elsewhere.
+        patch(
+            "custom_components.open_brew_by_weight.async_setup_entry", return_value=True
         ),
     ):
         yield
