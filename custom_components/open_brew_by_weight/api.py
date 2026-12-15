@@ -409,6 +409,10 @@ class OpenBrewByWeightApi:
         ):
             raise ProtocolError("machine power did not return requestId")
 
+    async def async_set_machine_standby(self, changes: dict[str, bool | int]) -> None:
+        """Change the machine's standby rules and wait for them to be saved."""
+        await self._mutation("PUT", "/machine/standby", changes)
+
     async def async_restart(self) -> None:
         """Queue one safe restart without polling the rebooting controller."""
         status, payload = await self._json("POST", "/restart", body={})

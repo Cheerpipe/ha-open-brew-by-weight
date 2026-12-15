@@ -1,12 +1,14 @@
 """Base entity for Open Brew by Weight."""
 
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .api import ApiError, describe_error
 from .const import DOMAIN
 from .coordinator import OpenBrewByWeightCoordinator
-from .models import DEFAULT_MANUFACTURER, DEFAULT_MODEL, DeviceSnapshot
+from .models import DEFAULT_MANUFACTURER, DEFAULT_MODEL, DeviceSnapshot, ProtocolError
 
 
 def _configuration_url(host: str, mdns_host: str | None) -> str:
@@ -26,6 +28,22 @@ def _connections(
     if snapshot.bluetooth_mac:
         connections.add((dr.CONNECTION_BLUETOOTH, snapshot.bluetooth_mac))
     return connections
+
+
+async def async_change_machine_standby(
+    coordinator: OpenBrewByWeightCoordinator, changes: dict[str, bool | int]
+) -> None:
+    """Save a change to the standby rules and publish only the confirmed refresh."""
+    try:
+        await coordinator.async_confirmed_command(
+            lambda: coordinator.api.async_set_machine_standby(changes)
+        )
+    except (ApiError, ProtocolError, TimeoutError) as err:
+        raise HomeAssistantError(
+            translation_domain=DOMAIN,
+            translation_key="machine_standby_failed",
+            translation_placeholders={"error": describe_error(err)},
+        ) from err
 
 
 class OpenBrewByWeightEntity(CoordinatorEntity[OpenBrewByWeightCoordinator]):

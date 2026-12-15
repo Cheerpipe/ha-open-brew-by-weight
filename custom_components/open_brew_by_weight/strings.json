@@ -109,7 +109,9 @@
       "ip": {"name": "Controller IP"}
     },
     "select": {
-      "active_preset": {"name": "Active preset"}
+      "active_preset": {"name": "Active preset"},
+      "standby_after_shot_delay": {"name": "Standby after a shot: delay", "state": {"5": "5 min", "10": "10 min", "15": "15 min", "20": "20 min", "30": "30 min"}},
+      "standby_idle_delay": {"name": "Standby when idle: delay", "state": {"30": "30 min", "45": "45 min", "60": "1 h", "90": "1 h 30 min", "120": "2 h", "180": "3 h", "240": "4 h"}}
     },
     "switch": {
       "brew_by_weight": {"name": "Brew by weight"},
@@ -119,7 +121,9 @@
       "fast_extraction_guard": {"name": "Extend fast shots"},
       "avoid_accidental_touch": {"name": "Avoid accidental touch"},
       "cup_protection": {"name": "Cup protection"},
-      "machine_power": {"name": "Machine power"}
+      "machine_power": {"name": "Machine power"},
+      "standby_after_shot": {"name": "Standby after a shot"},
+      "standby_when_idle": {"name": "Standby when idle"}
     },
     "button": {
       "restart": {"name": "Restart Open Brew by Weight"}
@@ -132,7 +136,8 @@
     "restart_failed": {"message": "The controller did not accept the restart request: {error}"},
     "machine_power_disabled": {"message": "Turning the machine on and off is not allowed yet. Allow it in the controller's Web UI under Admin → Machine control."},
     "machine_power_cycle_active": {"message": "The machine can't be turned on or off during a shot, a rinse or a cleaning. Try again when it ends."},
-    "machine_power_failed": {"message": "The controller did not switch the machine: {error}"}
+    "machine_power_failed": {"message": "The controller did not switch the machine: {error}"},
+    "machine_standby_failed": {"message": "The controller did not save the standby rule: {error}"}
   },
   "issues": {
     "webhook_rollback_failed": {

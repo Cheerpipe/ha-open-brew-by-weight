@@ -11,8 +11,11 @@ from typing import Any, Self
 from .const import (
     API_VERSION,
     MACHINE_POWER_CAPABILITY,
+    MACHINE_STANDBY_CAPABILITY,
     REQUIRED_CAPABILITIES,
     SHOT_TYPES,
+    STANDBY_AFTER_SHOT_MINUTES,
+    STANDBY_IDLE_MINUTES,
     STOP_DETAILS,
 )
 
@@ -450,6 +453,32 @@ class ShotStats:
 
 
 @dataclass(frozen=True, slots=True)
+class MachineStandby:
+    """The machine's standby rules as the controller saved them."""
+
+    after_shot: bool
+    after_shot_minutes: int
+    when_idle: bool
+    idle_minutes: int
+
+    @classmethod
+    def from_dict(cls, value: Any) -> Self:
+        data = _mapping(value, "machineStandby")
+        after_shot, when_idle = data.get("afterShot"), data.get("whenIdle")
+        after_shot_minutes, idle_minutes = data.get("afterShotMinutes"), data.get("idleMinutes")
+        if (
+            not isinstance(after_shot, bool)
+            or not isinstance(when_idle, bool)
+            or isinstance(after_shot_minutes, bool)
+            or isinstance(idle_minutes, bool)
+            or after_shot_minutes not in STANDBY_AFTER_SHOT_MINUTES
+            or idle_minutes not in STANDBY_IDLE_MINUTES
+        ):
+            raise ProtocolError("machineStandby is invalid")
+        return cls(after_shot, after_shot_minutes, when_idle, idle_minutes)
+
+
+@dataclass(frozen=True, slots=True)
 class DeviceSnapshot:
     """Authoritative controller snapshot."""
 
@@ -480,6 +509,8 @@ class DeviceSnapshot:
     companion_address: str | None = None
     # La Marzocco builds: on, off (standby) or unknown; None without the switch.
     machine_power: str | None = None
+    # La Marzocco builds: the standby rules; None without them.
+    machine_standby: MachineStandby | None = None
 
     @classmethod
     def from_dict(cls, value: Any) -> Self:
@@ -554,6 +585,9 @@ class DeviceSnapshot:
             else _integer(data.get("shotEpoch"), "shotEpoch"),
             companion_address=_companion_address(data.get("companion")),
             machine_power=machine_power,
+            machine_standby=MachineStandby.from_dict(data.get("machineStandby"))
+            if MACHINE_STANDBY_CAPABILITY in capabilities
+            else None,
         )
 
 

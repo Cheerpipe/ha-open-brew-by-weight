@@ -257,6 +257,22 @@ async def test_machine_power_is_queued_without_waiting() -> None:
     assert rejected.value.code == "MACHINE_POWER_DISABLED"
 
 
+async def test_machine_standby_waits_for_the_save() -> None:
+    """A standby rule change is a patch that waits until the controller saved it."""
+    session = Session(
+        Response(202, {"requestId": 21}),
+        Response(200, {"requestId": 21, "state": "PERSISTED"}),
+    )
+    await OpenBrewByWeightApi(session, "controller").async_set_machine_standby(
+        {"whenIdle": True, "idleMinutes": 90}
+    )
+    assert session.calls[0][0][:2] == (
+        "PUT",
+        "http://controller/api/v1/integration/machine/standby",
+    )
+    assert session.calls[0][1]["json"] == {"whenIdle": True, "idleMinutes": 90}
+
+
 TOKEN = "0123456789abcdef0123456789abcdef"
 
 

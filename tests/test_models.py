@@ -80,6 +80,31 @@ def test_machine_power_follows_its_capability() -> None:
         WebhookEvent.from_bytes(json.dumps({**event.data, "power": None}).encode())
 
 
+def test_machine_standby_follows_its_capability() -> None:
+    """Only firmware offering the rules reports them, and only with offered delays."""
+    payload = load("integration_snapshot.json")
+    rules = {"afterShot": True, "afterShotMinutes": 5, "whenIdle": False, "idleMinutes": 240}
+    payload["machineStandby"] = rules
+    assert DeviceSnapshot.from_dict(payload).machine_standby is None
+    payload["capabilities"] = [*payload["capabilities"], "machine_standby_v1"]
+    standby = DeviceSnapshot.from_dict(payload).machine_standby
+    assert standby is not None
+    assert (standby.after_shot, standby.after_shot_minutes) == (True, 5)
+    assert (standby.when_idle, standby.idle_minutes) == (False, 240)
+    for invalid in (
+        None,
+        {**rules, "afterShot": 1},
+        {**rules, "whenIdle": None},
+        {**rules, "afterShotMinutes": 25},
+        {**rules, "afterShotMinutes": True},
+        {**rules, "idleMinutes": True},
+        {**rules, "idleMinutes": "60"},
+    ):
+        payload["machineStandby"] = invalid
+        with pytest.raises(ProtocolError, match="machineStandby"):
+            DeviceSnapshot.from_dict(payload)
+
+
 def test_snapshot_identity_fields_fall_back_when_absent() -> None:
     """Older firmware without identity fields still parses with defaults."""
     payload = load("integration_snapshot.json")

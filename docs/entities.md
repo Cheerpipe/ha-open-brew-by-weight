@@ -105,6 +105,7 @@ controller's Stats page. They're great in a history graph.
 | **Avoid accidental touch** | Ignore brief bumps, like a hand steadying the cup, so they can't end a shot early. |
 | **Cup protection** | Turns on the cup checks set up on the controller, such as stopping the shot if the cup is lifted off the scale. |
 | **Machine power** | La Marzocco machines only: shows whether the machine is on or in standby, and turns it on or off. See [Machine power](#machine-power). |
+| **Standby after a shot**, **Standby when idle** | La Marzocco machines only: turn on the controller's rules that put the machine in standby after your last shot, or after a while without use. Each has a matching **delay** to choose how long it waits. See [Standby rules](#standby-rules). |
 | **Restart Open Brew by Weight** | Restarts the controller. If a shot is running, it waits until the shot finishes. |
 
 A few things worth knowing about the controls:
@@ -149,6 +150,28 @@ connection, exactly like the power button on its Home page.
 
 The switch appears only on controllers built for a La Marzocco machine and
 running firmware that offers it.
+
+## Standby rules
+
+On a La Marzocco machine, the controller can put the machine in standby by
+itself, and these four entities change the same settings as **Settings →
+Machine power** in its Web UI:
+
+- **Standby after a shot** and **Standby after a shot: delay** (5 to 30
+  min): standby a while after your last shot, backflush or cleaning.
+- **Standby when idle** and **Standby when idle: delay** (30 min to 4 h):
+  standby once nobody has used the machine for a while, rinses included.
+
+They sit with the device's settings rather than its controls, because they
+are saved on the controller and keep working without Home Assistant. Unlike
+the switches above, a change here is permanent; like them, it can't be made
+during a shot. The controller never switches the machine off during a shot, a rinse or
+a cleaning, and both rules need **Show power state** on in its Settings. A
+change made in the Web UI shows up here within 5 minutes. See the
+controller's guide for how the rules behave.
+
+They appear only on controllers built for a La Marzocco machine and running
+firmware that offers them.
 
 ## Diagnostic entities
 

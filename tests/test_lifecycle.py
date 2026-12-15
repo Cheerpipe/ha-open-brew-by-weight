@@ -279,6 +279,19 @@ async def test_platform_factories(hass) -> None:
     )
     await async_setup_switches(hass, entry, add)
     assert len(list(add.call_args.args[0])) == 8
+    # Firmware offering the standby rules adds a switch and a delay for each.
+    runtime.coordinator.data = replace(
+        runtime.coordinator.data,
+        snapshot=replace(
+            runtime.coordinator.data.snapshot,
+            capabilities=runtime.coordinator.data.snapshot.capabilities | {"machine_standby_v1"},
+        ),
+    )
+    await async_setup_switches(hass, entry, add)
+    assert len(list(add.call_args.args[0])) == 10
+    add.reset_mock()
+    await async_setup_select(hass, entry, add)
+    assert len(add.call_args.args[0]) == 3
     add.reset_mock()
     await async_setup_button(hass, entry, add)
     assert len(add.call_args.args[0]) == 1

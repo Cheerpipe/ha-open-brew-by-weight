@@ -53,6 +53,9 @@ controller. No cloud, no account.
 - **A machine power switch** on a La Marzocco machine: see whether it's on
   and start heating it from an automation, once you allow it on the
   controller. See [Machine power](docs/entities.md#machine-power).
+- **Standby rules** on a La Marzocco machine: choose whether the controller
+  puts it in standby after your last shot or after a while without use. See
+  [Standby rules](docs/entities.md#standby-rules).
 - **A safe restart button** that waits for a shot to finish before it acts.
 - **Dashboard cards.** A preset card draws how the preset stops a shot, a
   last shot card charts the shot over its preset or as weight and flow, a

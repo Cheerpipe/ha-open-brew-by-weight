@@ -28,13 +28,18 @@ from custom_components.open_brew_by_weight.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 from custom_components.open_brew_by_weight.models import (
+    MachineStandby,
     ProtocolError,
     Shot,
     WebhookEvent,
 )
 from custom_components.open_brew_by_weight.repairs import async_create_webhook_repair
 from custom_components.open_brew_by_weight.runtime import OpenBrewByWeightRuntimeData
-from custom_components.open_brew_by_weight.select import ActivePresetSelect
+from custom_components.open_brew_by_weight.select import (
+    STANDBY_DELAYS,
+    ActivePresetSelect,
+    MachineStandbyDelaySelect,
+)
 from custom_components.open_brew_by_weight.sensor import (
     MIRRORED_DESCRIPTIONS,
     ControllerSensor,
@@ -45,7 +50,9 @@ from custom_components.open_brew_by_weight.sensor import (
 )
 from custom_components.open_brew_by_weight.switch import (
     DESCRIPTIONS,
+    STANDBY_RULES,
     MachinePowerSwitch,
+    MachineStandbySwitch,
     QuickSettingSwitch,
 )
 
@@ -745,6 +752,58 @@ async def test_machine_power_switch(hass) -> None:
 
     coordinator.async_set_update_error(UpdateFailed("offline"))
     assert not switch.available
+
+
+async def test_machine_standby_entities(hass) -> None:
+    """Each rule's switch and delay show the saved values and send one-field patches."""
+    coordinator, api, _entry = _coordinator(hass)
+    after_shot, when_idle = (MachineStandbySwitch(coordinator, item) for item in STANDBY_RULES)
+    after_delay, idle_delay = (MachineStandbyDelaySelect(coordinator, item) for item in STANDBY_DELAYS)
+    assert after_shot.unique_id.endswith("_standby_after_shot")
+    assert idle_delay.unique_id.endswith("_standby_idle_delay")
+    assert after_delay.options == ["5", "10", "15", "20", "30"]
+    assert idle_delay.options == ["30", "45", "60", "90", "120", "180", "240"]
+    entities = (after_shot, when_idle, after_delay, idle_delay)
+    assert not any(entity.available for entity in entities)
+    assert not after_shot.is_on and after_delay.current_option is None
+
+    coordinator.async_set_updated_data(
+        replace(
+            coordinator.data,
+            snapshot=replace(
+                coordinator.data.snapshot,
+                machine_standby=MachineStandby(True, 20, False, 180),
+            ),
+        )
+    )
+    assert all(entity.available for entity in entities)
+    assert after_shot.is_on and not when_idle.is_on
+    brewing = replace(coordinator.data.snapshot, shot_state="brewing")
+    coordinator.async_set_updated_data(replace(coordinator.data, snapshot=brewing))
+    assert not any(entity.available for entity in entities)
+    coordinator.async_set_updated_data(
+        replace(coordinator.data, snapshot=replace(brewing, shot_state="idle"))
+    )
+    assert (after_delay.current_option, idle_delay.current_option) == ("20", "180")
+
+    coordinator.async_confirmed_command = AsyncMock()
+    await when_idle.async_turn_on()
+    await after_shot.async_turn_off()
+    await idle_delay.async_select_option("90")
+    for call, change in zip(
+        coordinator.async_confirmed_command.await_args_list,
+        ({"whenIdle": True}, {"afterShot": False}, {"idleMinutes": 90}),
+        strict=True,
+    ):
+        await call.args[0]()
+        api.async_set_machine_standby.assert_awaited_with(change)
+    assert after_shot.is_on  # never optimistic: the confirmed refresh decides
+
+    for failure in (RequestRejected("LA_MARZOCCO_CHANGE_PENDING", 503), TimeoutError()):
+        coordinator.async_confirmed_command.side_effect = failure
+        with pytest.raises(HomeAssistantError) as raised:
+            await after_delay.async_select_option("5")
+        assert raised.value.translation_key == "machine_standby_failed"
 
 
 async def test_switch_availability_matches_home_quick_settings(hass) -> None:

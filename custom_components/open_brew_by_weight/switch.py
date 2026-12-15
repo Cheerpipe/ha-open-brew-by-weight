@@ -3,7 +3,8 @@
 The Home Quick Settings switches mirror the Web UI header panel: changes are
 session-only on the controller, never saved to a preset, and reset on preset
 change or restart. On La Marzocco builds the machine power switch turns the
-machine on or into standby through the Web UI's own gated power path.
+machine on or into standby through the Web UI's own gated power path, and two
+configuration switches turn the machine's standby rules on and off.
 """
 
 from __future__ import annotations
@@ -16,15 +17,16 @@ from homeassistant.components.switch import (
     SwitchEntityDescription,
 )
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .api import ApiError, RequestRejected, describe_error
-from .const import DOMAIN, MACHINE_POWER_CAPABILITY
+from .const import DOMAIN, MACHINE_POWER_CAPABILITY, MACHINE_STANDBY_CAPABILITY
 from .coordinator import OpenBrewByWeightCoordinator
-from .entity import OpenBrewByWeightEntity
+from .entity import OpenBrewByWeightEntity, async_change_machine_standby
 from .models import ProtocolError, QuickSettings
 from .runtime import OpenBrewByWeightRuntimeData
 
@@ -95,6 +97,30 @@ DESCRIPTIONS = (
 )
 
 
+@dataclass(frozen=True, kw_only=True)
+class StandbyRuleDescription(SwitchEntityDescription):
+    """Map one switch to a standby rule."""
+
+    api_field: str
+    state_field: str
+
+
+STANDBY_RULES = (
+    StandbyRuleDescription(
+        key="standby_after_shot",
+        translation_key="standby_after_shot",
+        api_field="afterShot",
+        state_field="after_shot",
+    ),
+    StandbyRuleDescription(
+        key="standby_when_idle",
+        translation_key="standby_when_idle",
+        api_field="whenIdle",
+        state_field="when_idle",
+    ),
+)
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry[OpenBrewByWeightRuntimeData],
@@ -112,6 +138,8 @@ async def async_setup_entry(
             registry.async_remove(retired)
     if MACHINE_POWER_CAPABILITY in coordinator.data.snapshot.capabilities:
         switches.append(MachinePowerSwitch(coordinator))
+    if MACHINE_STANDBY_CAPABILITY in coordinator.data.snapshot.capabilities:
+        switches.extend(MachineStandbySwitch(coordinator, item) for item in STANDBY_RULES)
     async_add_entities(switches)
 
 
@@ -238,4 +266,43 @@ class MachinePowerSwitch(OpenBrewByWeightEntity, SwitchEntity):
             translation_domain=DOMAIN,
             translation_key="machine_power_failed",
             translation_placeholders={"error": describe_error(err)},
+        )
+
+
+class MachineStandbySwitch(OpenBrewByWeightEntity, SwitchEntity):
+    """One of the machine's standby rules, saved on the controller."""
+
+    entity_description: StandbyRuleDescription
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(
+        self, coordinator: OpenBrewByWeightCoordinator, description: StandbyRuleDescription
+    ) -> None:
+        super().__init__(coordinator, description.key)
+        self.entity_description = description
+
+    @property
+    def available(self) -> bool:
+        snapshot = self.coordinator.data.snapshot
+        return (
+            super().available
+            and snapshot.machine_standby is not None
+            and snapshot.shot_state == "idle"
+        )
+
+    @property
+    def is_on(self) -> bool:
+        rules = self.coordinator.data.snapshot.machine_standby
+        return rules is not None and getattr(rules, self.entity_description.state_field) is True
+
+    async def async_turn_on(self, **kwargs: object) -> None:
+        """Turn the rule on once the controller saved it."""
+        await async_change_machine_standby(
+            self.coordinator, {self.entity_description.api_field: True}
+        )
+
+    async def async_turn_off(self, **kwargs: object) -> None:
+        """Turn the rule off once the controller saved it."""
+        await async_change_machine_standby(
+            self.coordinator, {self.entity_description.api_field: False}
         )

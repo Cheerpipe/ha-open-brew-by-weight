@@ -25,7 +25,11 @@
       "machine": {"default": "mdi:coffee-maker"},
       "ip": {"default": "mdi:ip"}
     },
-    "select": {"active_preset": {"default": "mdi:tune"}},
+    "select": {
+      "active_preset": {"default": "mdi:tune"},
+      "standby_after_shot_delay": {"default": "mdi:timer-cog-outline"},
+      "standby_idle_delay": {"default": "mdi:timer-cog-outline"}
+    },
     "switch": {
       "brew_by_weight": {"default": "mdi:scale-balance"},
       "no_scale_bbw": {"default": "mdi:scale-off"},
@@ -34,7 +38,9 @@
       "fast_extraction_guard": {"default": "mdi:chevron-double-right"},
       "avoid_accidental_touch": {"default": "mdi:gesture-tap-button"},
       "cup_protection": {"default": "mdi:shield-outline"},
-      "machine_power": {"default": "mdi:coffee-maker-outline", "state": {"on": "mdi:coffee-maker"}}
+      "machine_power": {"default": "mdi:coffee-maker-outline", "state": {"on": "mdi:coffee-maker"}},
+      "standby_after_shot": {"default": "mdi:power-sleep"},
+      "standby_when_idle": {"default": "mdi:sleep"}
     },
     "button": {"restart": {"default": "mdi:restart"}}
   }

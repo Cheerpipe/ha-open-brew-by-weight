@@ -139,6 +139,7 @@ class Controller:
         self.companion = companion
         self.shot_epoch = 57
         self.power = "off"
+        self.standby = {"afterShot": False, "afterShotMinutes": 15, "whenIdle": False, "idleMinutes": 60}
         self.revision = 19
         self.active = 1
         self.request_id = 0
@@ -197,9 +198,9 @@ class Controller:
             activePresetId=self.active, presetRevision=self.revision, lastShot=self.last_shot(),
             ip="127.0.0.1", mdnsHost="obbw-demo", shotEpoch=self.shot_epoch,
             companion=None if self.companion is None else {"address": self.companion},
-            machinePower=self.power,
+            machinePower=self.power, machineStandby=self.standby,
         )
-        base["capabilities"] = [*base["capabilities"], "machine_power_v1"]
+        base["capabilities"] = [*base["capabilities"], "machine_power_v1", "machine_standby_v1"]
         base.pop("lastGoodShot", None)
         base["quickSettings"].update(revision=self.revision, activePresetId=self.active)
         return base
@@ -296,6 +297,10 @@ def app(controller: Controller) -> web.Application:
         asyncio.get_running_loop().create_task(controller.send("machine_power", power=controller.power))
         return json_response(controller.accept(), 202)
 
+    async def machine_standby(request: web.Request) -> web.Response:
+        controller.standby.update(await request.json())
+        return json_response(controller.accept(), 202)
+
     async def new_shot(_: web.Request) -> web.Response:
         """Not part of the API: pretend a shot just ended."""
         controller.shot_id += 1
@@ -320,6 +325,7 @@ def app(controller: Controller) -> web.Application:
             web.put(base + "/presets/active", active),
             web.put(base + "/quick-settings", quick),
             web.post(base + "/machine/power", machine_power),
+            web.put(base + "/machine/standby", machine_standby),
             web.post("/demo/shot", new_shot),
         ]
     )

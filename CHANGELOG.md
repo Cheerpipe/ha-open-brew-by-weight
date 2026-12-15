@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Standby rules for your La Marzocco machine.** Firmware that offers them
+  adds **Standby after a shot** and **Standby when idle**, each with a
+  delay, so you can see and change from Home Assistant when the controller
+  puts the machine in standby by itself. See
+  [Standby rules](docs/entities.md#standby-rules).
+
 ## 0.10.2
 
 - **Works without `default_config`.** If you had removed `default_config`

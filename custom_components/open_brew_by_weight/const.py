@@ -19,6 +19,10 @@ REQUIRED_CAPABILITIES = frozenset(
 )
 # La Marzocco builds: the machine power switch and its state.
 MACHINE_POWER_CAPABILITY = "machine_power_v1"
+# La Marzocco builds: the machine's two standby rules and the delays they offer.
+MACHINE_STANDBY_CAPABILITY = "machine_standby_v1"
+STANDBY_AFTER_SHOT_MINUTES = (5, 10, 15, 20, 30)
+STANDBY_IDLE_MINUTES = (30, 45, 60, 90, 120, 180, 240)
 RECOVERY_DELAYS = (5, 10, 20, 40, 60)
 LIVENESS_INTERVAL = timedelta(minutes=5)
 # A companion still copying the newest shot is asked again after this long.
