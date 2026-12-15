@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0
 
 - **Standby rules for your La Marzocco machine.** Firmware that offers them
   adds **Standby after a shot** and **Standby when idle**, each with a
