@@ -131,8 +131,10 @@ A few things worth knowing about the controls:
 
 On a La Marzocco machine, **Machine power** shows whether the machine is on or
 in standby and lets you switch it, for example to start heating before you
-wake up. The controller does the switching through its La Marzocco
-connection, exactly like the power button on its Home page.
+wake up. The controller does the switching, exactly like the power button on
+its Home page: through La Marzocco's cloud or, when the cloud is down and the
+controller's firmware supports it, over Bluetooth. The switch works the same
+either way, so your automations need no changes.
 
 - **Allow it on the controller first.** Until **Allow turning the Micra on
   and off** is on in the controller's Web UI under **Admin → Machine
