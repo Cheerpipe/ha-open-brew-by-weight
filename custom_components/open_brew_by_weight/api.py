@@ -397,7 +397,7 @@ class OpenBrewByWeightApi:
     async def async_set_machine_power(self, on: bool) -> None:
         """Queue turning the machine on or into standby.
 
-        The controller answers once the cloud command is queued; the new state
+        The controller answers once the command is queued; the new state
         arrives with the machine_power webhook.
         """
         status, payload = await self._json("POST", "/machine/power", body={"on": on})
