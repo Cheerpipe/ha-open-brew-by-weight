@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.1
+
+- **Machine power explained for cloud outages.** The guide now says what the
+  **Machine power** switch does when La Marzocco's cloud is down and the
+  controller's firmware can reach the machine over Bluetooth: it works the
+  same, and your automations need no changes. Nothing else changed in the
+  integration. See [Machine power](docs/entities.md#machine-power).
+
 ## 0.11.0
 
 - **Standby rules for your La Marzocco machine.** Firmware that offers them
