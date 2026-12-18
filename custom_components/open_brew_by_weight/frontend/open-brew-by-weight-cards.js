@@ -150,6 +150,7 @@ var e = {
 	"stats.legend_range": "Spread of last {0}",
 	"stats.legend_guard_fast": "Fast guard",
 	"stats.legend_guard_slow": "Slow guard",
+	"stats.legend_time_limit": "Max shot time",
 	"stats.consistency_good": "Very consistent",
 	"stats.consistency_fair": "Fairly consistent",
 	"stats.consistency_poor": "Varies a lot",
@@ -334,6 +335,7 @@ var e = {
 		"stats.legend_range": "Dispersión de los últimos {0}",
 		"stats.legend_guard_fast": "Guarda de rápidos",
 		"stats.legend_guard_slow": "Guarda de lentos",
+		"stats.legend_time_limit": "Tiempo máximo",
 		"stats.consistency_good": "Muy consistente",
 		"stats.consistency_fair": "Bastante consistente",
 		"stats.consistency_poor": "Varía mucho",
@@ -3253,7 +3255,12 @@ var Yt = {
 	near: "var(--_ok)",
 	mid: "var(--_mid)",
 	far: "var(--_fast)"
-}, Qt = (e) => e === 1 ? "var(--_fast)" : "var(--_slow)", $t = {
+}, Qt = (e) => [
+	"",
+	"var(--_fast)",
+	"var(--_slow)",
+	"var(--_muted)"
+][e], $t = {
 	fast: "var(--_fast)",
 	on_recipe: "var(--_ok)",
 	slow: "var(--_slow)"
@@ -3445,7 +3452,8 @@ var Yt = {
 			["far", e("stats.legend_off_more", r)],
 			this._config.band === "ewma" ? ["spread", e("stats.legend_spread")] : ["spread", e("stats.legend_range", 5)],
 			["guard g1", e("stats.legend_guard_fast")],
-			["guard g2", e("stats.legend_guard_slow")]
+			["guard g2", e("stats.legend_guard_slow")],
+			["guard g3", e("stats.legend_time_limit")]
 		];
 	}
 	_miss(e, t, n) {
@@ -3712,6 +3720,9 @@ var Yt = {
       :where(.g2) {
         --bc: var(--_slow);
       }
+      :where(.g3) {
+        --bc: var(--_muted);
+      }
       :where(.bar) {
         fill: var(--bc);
         fill-opacity: 0.3;
@@ -3893,7 +3904,7 @@ var Yt = {
 				o ? u(1) : e("stats.consistency_avg"),
 				"−" + u(s)
 			],
-			pill: (t) => e("stats.consistency_pill", i[t].number ?? t + 1, o ? "" : " · " + (i[t].presetName || "—"), $(i[t].arrivalS, l), d(a[t])),
+			pill: (t) => e("stats.consistency_pill", i[t].number ?? t + 1, o ? "" : " · " + (i[t].presetName || "—"), (i[t].guard === 3 ? "≥ " : "") + $(i[t].arrivalS, l), d(a[t])),
 			aria: e("stats.consistency_cursor"),
 			legend: this._sizeLegend(e, p(Ft) + "%", [String(p(Ft)), p(It) + "%"], p(It) + "%")
 		}, t.cons);

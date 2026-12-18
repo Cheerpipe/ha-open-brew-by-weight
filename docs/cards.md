@@ -210,6 +210,11 @@ colors and legends:
   0.2 g, the average miss and which way you lean. Shots a guard stopped on
   purpose are drawn with a dashed outline and not scored.
 
+A shot that **Max shot time** stopped before it reached its target still shows
+on these charts, drawn in gray with a gray dashed outline: as a slow shot at
+the time it was stopped, when that was past its window, and on Cut accuracy
+with how far it fell short, without counting as a missed cut.
+
 Drag along a chart, or use the arrow keys once it has focus, to read one point
 or one shot. The consistency and cut accuracy readouts name each shot by its
 number, the same one its card shows on the controller's Shots page (with

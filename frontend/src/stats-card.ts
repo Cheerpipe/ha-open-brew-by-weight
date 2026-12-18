@@ -65,7 +65,8 @@ const DEFAULTS: Partial<StatsCardConfig> = {
 const ACTIVE = -1;
 // The colours a size, a guard, and a zone are drawn in.
 const SIZE_COLORS: Record<Size, string> = { near: "var(--_ok)", mid: "var(--_mid)", far: "var(--_fast)" };
-const guardColor = (g: number) => (g === 1 ? "var(--_fast)" : "var(--_slow)");
+// Guard 3 is a time limit: its shot would have reached its target, if ever, after the time shown.
+const guardColor = (g: number) => ["", "var(--_fast)", "var(--_slow)", "var(--_muted)"][g];
 const ZONE_COLORS = { fast: "var(--_fast)", on_recipe: "var(--_ok)", slow: "var(--_slow)" };
 // Room right of the bars for the scale, as in the Web UI (2.4rem).
 const GUTTER = 38.4;
@@ -386,6 +387,7 @@ abstract class OpenBrewByWeightStatsCard extends OpenBrewByWeightCard<StatsCardC
         : ["spread", t("stats.legend_range", SPREAD_SHOTS)],
       ["guard g1", t("stats.legend_guard_fast")],
       ["guard g2", t("stats.legend_guard_slow")],
+      ["guard g3", t("stats.legend_time_limit")],
     ];
   }
 
@@ -673,6 +675,9 @@ abstract class OpenBrewByWeightStatsCard extends OpenBrewByWeightCard<StatsCardC
       :where(.g2) {
         --bc: var(--_slow);
       }
+      :where(.g3) {
+        --bc: var(--_muted);
+      }
       :where(.bar) {
         fill: var(--bc);
         fill-opacity: 0.3;
@@ -900,7 +905,7 @@ export class OpenBrewByWeightShotConsistencyCard extends OpenBrewByWeightStatsCa
               "stats.consistency_pill",
               rows[i].number ?? i + 1,
               sec ? "" : " · " + (rows[i].presetName || "—"),
-              axisLabel(rows[i].arrivalS, s),
+              (rows[i].guard === 3 ? "≥ " : "") + axisLabel(rows[i].arrivalS, s),
               signed(rel[i]),
             ),
           aria: t("stats.consistency_cursor"),

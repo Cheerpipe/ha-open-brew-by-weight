@@ -239,9 +239,9 @@ export interface CutRow {
   guard: number;
   number?: number;
 }
-export type CutKind = Size | "bull" | "guard g1" | "guard g2";
+export type CutKind = Size | "bull" | "guard g1" | "guard g2" | "guard g3";
 
-/** How far each automatic stop settled from its target; guard stops are drawn, not scored. */
+/** How far each automatic stop settled from its target; guard and time-limit stops are drawn, not scored. */
 export function cutModel(cut: NonNullable<StatsHeader["cut"]>) {
   const rows: CutRow[] = cut.e.map((e, i) => ({
       targetG: (Array.isArray(cut.t) ? cut.t[i] : cut.t) / 10,
