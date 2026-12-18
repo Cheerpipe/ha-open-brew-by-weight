@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.12.0
+
+- **Slow shots stay on the Stats cards.** A shot that **Max shot time**
+  stopped before it reached its target now shows on the Shot time, Shot
+  consistency and Cut accuracy cards, drawn in gray with a dashed outline and
+  labelled **Max shot time**, instead of quietly dropping out. Like a shot a
+  guard stopped, it counts as a slow shot on the timing cards, and Cut
+  accuracy shows how far it fell short without counting it as a missed cut.
+  Needs the controller firmware that sends these shots; with older firmware
+  the cards look as before. See [Stats cards](docs/cards.md#stats-cards).
+
 ## 0.11.1
 
 - **Machine power explained for cloud outages.** The guide now says what the
