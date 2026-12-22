@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.13.0
+
+- **Setup and errors that say what to do.** The setup screens, errors and repairs
+  are rewritten in plain words. They now talk about the **controller password**,
+  as the Web UI does.
+- **Clearer reasons for how a shot ended.** For example, *Hard limit* is now
+  *Ended at 60 s*, and *Sustained weight* is now *Scale touched*. The cards use the
+  same names. Your automations keep working, because the values behind the names
+  didn't change. A notification that shows the reason will use the new words.
+- **A new README.** It lists every feature by what you use it for, and says what
+  you need before you install.
+- **How long a switch change lasts.** The guides now say that it's one hour with
+  controller firmware 2.1.0 or newer, unless you pick another **Duration** in the
+  Web UI. See [Controls](docs/entities.md#controls).
+
 ## 0.12.0
 
 - **Slow shots stay on the Stats cards.** A shot that **Max shot time**
