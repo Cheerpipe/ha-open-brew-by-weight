@@ -9,20 +9,22 @@
 [![Tests](https://github.com/Cheerpipe/ha-open-brew-by-weight/actions/workflows/tests.yml/badge.svg)](https://github.com/Cheerpipe/ha-open-brew-by-weight/actions/workflows/tests.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/Cheerpipe/ha-open-brew-by-weight/blob/main/LICENSE)
 
-See every espresso shot in Home Assistant a moment after it ends, switch presets
-from your dashboard, and build automations around your coffee.
+See every espresso shot in Home Assistant a moment after it ends, choose the
+recipe for the next one, and build automations around your coffee.
 
-This integration connects Home Assistant to
+You need an espresso machine with
 [Open Brew by Weight](https://github.com/Cheerpipe/Open-Brew-by-Weight), a small
-controller inside your espresso machine that stops each shot at the weight you
-want. They talk over your home network, so you don't need an account or a cloud
-service.
+controller you install inside it that stops each shot at the weight you want. Home
+Assistant talks to it over your home network, so there's no account to create and
+no cloud service in between.
 
 > [!IMPORTANT]
-> **Home Assistant never starts or stops a shot.** You always do that yourself.
-> On a La Marzocco machine, Home Assistant can turn the machine on or put it in
-> standby, but only after you allow it on the controller. An automation that turns
-> it on heats it up even if nobody is there.
+> **Home Assistant can't start or stop a shot.** You start each one yourself, and
+> the controller stops it at your weight.
+>
+> On a La Marzocco machine, Home Assistant can also turn the machine on or put it in
+> standby, but only after you allow it on the controller. If an automation turns the
+> machine on, it heats up even if nobody is there.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Cheerpipe/ha-open-brew-by-weight/main/docs/images/dashboard/bar-dark.png">
@@ -47,12 +49,16 @@ service.
 - **Preset.** See when a preset stops a shot, and drag an example shot to try it.
 - **Last shot.** See its curve over the preset, or its weight and flow.
 - **Shot details.** See every number of your last shot.
-- **Shot time, Shot consistency and Cut accuracy.** Bring these charts from the
-  controller's Stats page to your dashboard. With a
-  [companion](https://github.com/Cheerpipe/open-brew-by-weight-companion), they
-  cover your whole shot history.
+- **Shot time.** See how many of your shots run fast, slow or on recipe.
+- **Shot consistency.** See how evenly your shots reach their target.
+- **Cut accuracy.** See how close each shot that stopped by weight came to its
+  target.
 
-You can change every color. See [Dashboard cards](https://github.com/Cheerpipe/ha-open-brew-by-weight/blob/main/docs/cards.md).
+The last three cover up to 100 of your newest shots. If you also run the
+[companion](https://github.com/Cheerpipe/open-brew-by-weight-companion), an optional
+helper on a computer at home, they cover up to 1,000.
+
+You can change the colors of every card. See [Dashboard cards](https://github.com/Cheerpipe/ha-open-brew-by-weight/blob/main/docs/cards.md).
 
 <p>
   <img src="https://raw.githubusercontent.com/Cheerpipe/ha-open-brew-by-weight/main/docs/images/cards/preset.png" alt="Preset card" width="270">
@@ -67,18 +73,33 @@ You can change every color. See [Dashboard cards](https://github.com/Cheerpipe/h
 
 ### Controls
 
-- **Switch presets** from a dropdown, a dashboard button or an automation.
-- **Change how your shots stop.** Turn brew by weight, scale guard, scale-loss
-  backup, shorten slow shots, extend fast shots, avoid accidental touch and cup
-  protection on or off. Changes last an hour unless you choose another
-  **Duration** in the Web UI, and your presets stay as you saved them.
-- **Restart the controller.** If a shot is running, it waits for it to end.
+- **Active preset.** Choose one of the presets you saved on the controller, such as
+  a morning double or a decaf. Use a dropdown, a dashboard button or an automation.
+- **Restart.** Restart the controller without cutting a shot short, because it waits
+  until the shot ends.
 
-You can't switch presets or change how shots stop during a shot.
+Seven switches change how your shots stop:
+
+| Switch | What it does |
+| --- | --- |
+| Brew by weight | Stops the shot when it reaches your target yield. |
+| Scale guard | Warns you, or blocks the shot, if you start without a scale. |
+| Scale-loss backup | Still ends the shot close to your target if the scale disconnects. |
+| Shorten slow shots | Stops a slow shot a little earlier. |
+| Extend fast shots | Lets a fast shot run a little longer, so the coffee isn't thin. |
+| Avoid accidental touch | Keeps a bump on the cup from ending the shot early. |
+| Cup protection | Runs the cup checks you set up, such as stopping the shot if you lift the cup. |
+
+The switches are for trying something without changing your saved presets. They go
+back after an hour, or sooner if you choose another preset or the controller
+restarts. You can pick a different time in the controller's Web UI, the page you
+open in your browser to set it up.
+
+While a shot is running, you can't change the preset or the switches.
 
 ### On a La Marzocco machine
 
-- **Machine power.** See whether the machine is on, and heat it up before you wake
+- **Machine power.** See whether the machine is on, and have it hot when you wake
   up. [Machine power](https://github.com/Cheerpipe/ha-open-brew-by-weight/blob/main/docs/entities.md#machine-power)
 - **Standby rules.** Put the machine in standby after your last shot, or when
   nobody has used it for a while.
@@ -93,11 +114,11 @@ warm up the kitchen lights while you brew. Copy them from
 ## What you need
 
 - **Home Assistant 2026.9 or newer.**
-- **A controller with Open Brew by Weight.** If its firmware is too old, the setup
-  tells you to update it.
-- **One home network you trust.** Without a password, anyone on that network can
-  change your presets and how your shots stop. Keep the controller off guest and
-  shared networks.
+- **An espresso machine with an Open Brew by Weight controller.** If its firmware is
+  too old, the setup tells you to update it.
+- **One home network you trust, for both.** Unless you set a password in the
+  controller's Web UI, anyone on that network can change your preset and how your
+  shots stop. Keep the controller off guest and shared networks.
 - **A local address for Home Assistant that starts with `http://`.** The controller
   sends its updates there and can't use `https://`. Set it under
   **Settings → System → Network → Local network**, for example
@@ -141,20 +162,20 @@ If Home Assistant doesn't find it, add it yourself:
 2. Enter the controller's IP address or its local name, such as
    `openbrewbyweight.local`.
 
-The controller can only send its updates to one place. If it already sends them
-somewhere else, such as Node-RED or an old YAML setup, Home Assistant asks before
-it takes over.
+The controller can only send its updates to one place. If they already go somewhere
+else, such as Node-RED or an old YAML setup, Home Assistant asks you first, because
+that place stops getting them.
 
 ### If your controller has a password
 
-If the Web UI password is on, Home Assistant asks for permission once. Use either
-way:
+If you protected the controller's Web UI with a password, Home Assistant asks for
+permission once. Use either way:
 
 - **Approve it in the Web UI.** Home Assistant shows a four-digit code. Open the
   Web UI on your phone, check that it shows the same code and tap **Allow**. Then
   select **Submit** in Home Assistant. You have two minutes.
-- **Type the controller password** in Home Assistant. It's used once and never
-  saved.
+- **Type the controller password** in Home Assistant, the one you use to open the
+  Web UI. It's used once and never saved.
 
 ## Learn more
 

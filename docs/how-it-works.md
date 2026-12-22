@@ -59,13 +59,14 @@ network can read its state and change presets or quick toggles, just as they
 could from a browser. Nobody can start or stop the machine through it; that
 capability doesn't exist.
 
-If you turn on the controller's Web UI password, the API closes too. Home
-Assistant then needs its own key, which it gets in one of two ways: you approve
-it in the Web UI after checking that both sides show the same four-digit code,
-or you type the controller password in Home Assistant once. The password is sent
-to the controller a single time to get the key and is never stored. The key is
-kept in Home Assistant's configuration, never shown in entities or diagnostics,
-and sent with every request to the controller.
+If you turn on the controller's Web UI password, the API closes too, and Home
+Assistant needs its own key. You can approve it in the Web UI after checking that
+both sides show the same four-digit code, or type the controller password in Home
+Assistant once.
+
+Home Assistant sends the password to the controller a single time to get the key,
+and never stores it. It keeps the key in its configuration and sends it with every
+request to the controller. The key is never shown in entities or diagnostics.
 
 The controller holds one Home Assistant key at a time. Connecting again, from
 a new setup or a reauthentication, replaces it. The key survives restarts and

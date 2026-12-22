@@ -66,8 +66,8 @@ What the messages mean:
   sign in to the Web UI and unlock **Admin**.
 - **Too many wrong passwords.** Five wrong tries in a row pause password
   checks on the controller for 30 seconds, for everyone. Wait, then try again.
-- **The controller is still waiting on another connection request.** It handles
-  one request at a time, and keeps a finished one for 30 seconds more. Wait two
+- **The controller is busy with another request to connect.** It handles one
+  request at a time, and keeps a finished one for 30 seconds more. Wait two
   minutes and select **Submit** again, or type the controller password
   instead.
 - **Not approved yet.** Tap **Allow** in the Web UI first, then **Submit**.

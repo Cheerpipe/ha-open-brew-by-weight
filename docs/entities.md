@@ -53,7 +53,7 @@ at its target weight reads *Target reached*.
 | Web UI shot stopped at the machine | You started it in the Web UI, then moved the paddle or pressed the brew button. |
 | Stopped in Web UI | You stopped it from the Web UI. |
 | Web UI disconnected | The Web UI that was running the shot lost its connection. |
-| 60 s limit | It reached the controller's own 60-second limit. |
+| Ended at 60 s | Nothing had stopped it after 60 seconds, so the controller did. |
 | Max time | It reached the preset's max shot time. |
 | Unusual weight / Safety stop | The controller stopped it because something looked wrong. Check the controller's log. |
 | Other | Anything else. |
@@ -118,10 +118,10 @@ change them.
 A few things worth knowing about the controls:
 
 - **Changes are temporary.** The seven switches from *Brew by weight* to *Cup
-  protection* mirror the Web UI header panel. A change lasts for the **Duration**
-  chosen in that panel, which is one hour unless you pick another. It ends sooner
-  if you choose another preset or the controller restarts. With firmware older
-  than 2.1.0, it lasts until one of those two happens.
+  protection* mirror the Web UI header panel, and so does how long a change lasts.
+  It's one hour unless you pick another **Duration** in that panel, or less if you
+  choose another preset or the controller restarts. With firmware older than
+  2.1.0, only those last two end it.
 - **Nothing changes mid-shot.** All switches and the preset selector are
   unavailable while a shot is running. The six protection switches are also
   unavailable while *Brew by weight* is off, since there's no automatic stop to
