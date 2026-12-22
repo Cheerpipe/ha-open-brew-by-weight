@@ -22,6 +22,10 @@ example shot. The line under the chart tells you when that shot would reach
 the target, whether the preset calls it fast, on recipe, or slow, and at what
 weight it would stop.
 
+If the preset has **Brew by weight** off, the card keeps its header but shows no
+chart, because you stop each shot yourself. In its place, the card reminds you that
+a shot you forget to stop ends at 60 seconds.
+
 <p>
   <img src="images/cards/preset.png" alt="Preset card: the stop line, on-recipe window, extend and shorten bands, recent shots, and a draggable example shot" width="414">
   <img src="images/cards/preset-dark.png" alt="The same preset card in dark mode" width="414">

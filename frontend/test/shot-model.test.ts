@@ -40,6 +40,7 @@ describe("last shot model", () => {
       const paths = (cls: string) => [...svg.matchAll(new RegExp(`<path class="${cls}" d="([^"]*)"`, "g"))].map((x) => x[1]);
       expect(g.grid).toEqual(paths("rvGrid"));
       expect(g.cut).toBe(paths(r.mode === "timerOnly" ? "rvCut off" : "rvCut")[0]);
+      expect(paths("rvMax")).toEqual(r.mode === "timerOnly" ? [] : [`M${g.maxX.toFixed(1)} ${g.T}V${g.B}`]);
       const tMax = Math.max(r.wall, m.dur, r.wall);
       expect(m.segs.map((s) => polyline(s.pts, g.X, g.Y, tMax))).toEqual(paths("rvLast"));
       expect(m.dripSegs.map((s) => polyline(s.pts, g.X, g.Y, tMax))).toEqual(paths("rvLast rvLastDrip"));

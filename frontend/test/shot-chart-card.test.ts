@@ -62,7 +62,8 @@ describe("last shot card", () => {
     expect(root.querySelector(".title")?.textContent).toBe("Last shot");
     expect(root.querySelector(".subtitle")?.textContent).toContain("Double");
     expect(root.querySelector(".chip.on_recipe")?.textContent).toBe("On recipe");
-    expect(root.querySelector(".cut-line")).not.toBeNull();
+    expect(root.querySelector(".cut-line:not(.off)")).not.toBeNull();
+    expect(root.querySelectorAll(".max-line")).toHaveLength(1);
     expect(root.querySelectorAll(".shot-line.drip").length).toBeGreaterThan(0);
     expect(root.querySelector(".band.on-recipe")).not.toBeNull();
     expect(root.querySelector(".band.fast-full")).toBeNull();
@@ -121,6 +122,9 @@ describe("last shot card", () => {
     const timer = await mount({}, payload(row({}, { shotType: "timer_only" })));
     expect(timer.root.querySelector(".chip")?.textContent).toBe("Timer only");
     expect(timer.root.querySelector(".cut-line.off")).not.toBeNull();
+    // Max shot time doesn't stop a shot with Brew by weight off.
+    expect(timer.root.querySelector(".max-line")).toBeNull();
+    expect(timer.root.querySelectorAll(".shot-line").length).toBeGreaterThan(0);
   });
 
   it("explains a missing shot or curve", async () => {

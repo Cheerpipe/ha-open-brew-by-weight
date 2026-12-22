@@ -1634,7 +1634,7 @@ var qe = p`
 		return V`
       ${r.show_header ? this._header(e, n, a, i) : W}
       ${n.available ? W : V`<p class="message" part="status">${e("state.unavailable")}</p>`}
-      ${o ? this._chart(e, o, a) : V`<p class="message">${e("state.empty")}</p>`}
+      ${o?.mode === "active" ? this._chart(e, o, a) : V`<p class="message">${e(o ? "state.timer_only" : "state.empty")}</p>`}
     `;
 	}
 	_header(e, t, n, r) {
@@ -1709,7 +1709,7 @@ var qe = p`
             <path class="target-line" part="target-line" d="M${i.L} ${i.target.toFixed(1)}H${i.R}" />
             <path class="max-line" part="max-line" d="M${i.maxX.toFixed(1)} ${i.T}V${i.B}" />
             <path class="window-edge" part="window-edge" d=${i.windowEdges} />
-            <path class="cut-line ${t.mode === "timerOnly" ? "off" : ""}" part="cut-line" d=${i.cut} />
+            <path class="cut-line" part="cut-line" d=${i.cut} />
             ${i.arrivals.map((e) => H`<circle class="recent-shot" part="recent-shot" cx=${e.x.toFixed(1)} cy=${e.y.toFixed(1)} r="3"/>`)}
             ${i.noCutLabel ? h((i.L + i.hatch.x + i.hatch.width) / 2, (i.T + i.B) / 2, e("graph.no_cut"), "halo") : W}
             ${h(i.R - 2, i.target + (i.targetAbove ? -4 : 13), e("graph.target", X(t.goal)), "halo strong", "end")}
@@ -1744,11 +1744,7 @@ var qe = p`
 	}
 	_note(e, t) {
 		let n = t.firstDropN > 0 ? "note.start_preset" : t.firstDrop > 0 ? "note.start_others" : "note.start_none";
-		return [
-			...t.mode === "timerOnly" ? [e("state.timer_only")] : [],
-			e("note.pace"),
-			e(n, t.firstDrop.toFixed(1))
-		].join(" ");
+		return `${e("note.pace")} ${e(n, t.firstDrop.toFixed(1))}`;
 	}
 	_seek(e) {
 		let t = this._model;
@@ -2603,7 +2599,7 @@ var St = [
           </g>
           ${[...s.yLabels, ...s.xLabels].map((e) => this._label(e))}
           <path class="target-line" part="target-line" d=${`M${s.L} ${s.target.toFixed(1)}H${s.R}`}/>
-          <path class="max-line" part="max-line" d=${`M${s.maxX.toFixed(1)} ${s.T}V${s.B}`}/>
+          ${a.mode === "timerOnly" ? W : H`<path class="max-line" part="max-line" d=${`M${s.maxX.toFixed(1)} ${s.T}V${s.B}`}/>`}
           <path class="window-edge" part="window-edge" d=${s.windowEdges}/>
           <path class=${`cut-line ${a.mode === "timerOnly" ? "off" : ""}`} part="cut-line" d=${s.cut}/>
           ${n.segs.map((e) => H`<path class="shot-line" part="shot-line" d=${bt(e.pts, s.X, s.Y, o)}/>`)}

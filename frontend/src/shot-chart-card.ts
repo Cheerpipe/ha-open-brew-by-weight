@@ -225,7 +225,7 @@ export class OpenBrewByWeightShotChartCard extends OpenBrewByWeightCard<ShotChar
           </g>
           ${[...g.yLabels, ...g.xLabels].map((l) => this._label(l))}
           <path class="target-line" part="target-line" d=${`M${g.L} ${g.target.toFixed(1)}H${g.R}`}/>
-          <path class="max-line" part="max-line" d=${`M${g.maxX.toFixed(1)} ${g.T}V${g.B}`}/>
+          ${rule.mode === "timerOnly" ? nothing : svg`<path class="max-line" part="max-line" d=${`M${g.maxX.toFixed(1)} ${g.T}V${g.B}`}/>`}
           <path class="window-edge" part="window-edge" d=${g.windowEdges}/>
           <path class=${`cut-line ${rule.mode === "timerOnly" ? "off" : ""}`} part="cut-line" d=${g.cut}/>
           ${m.segs.map((s) => svg`<path class="shot-line" part="shot-line" d=${polyline(s.pts, g.X, g.Y, tMax)}/>`)}

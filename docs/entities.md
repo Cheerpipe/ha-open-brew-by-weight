@@ -48,7 +48,7 @@ real espresso here.
 | Fast shot, stopped by time / Slow shot, stopped by time | You'll only see these with older controller firmware, which could stop a fast or slow shot at a time you set. |
 | Scale-loss backup | The scale disconnected during the shot, so the controller stopped it by time, as close to your target as it could. |
 | Cup removed | Cup protection stopped the shot when the cup left the scale. |
-| Scale touched | Something touched the cup or the scale just as the shot was about to stop, so the controller waited a second to be sure. You may have a little extra coffee. |
+| Scale touched | Something kept pressing on the cup or the scale for a second, so the controller stopped the shot. You may have more or less coffee than you wanted. A quick bump doesn't do this. |
 | Stopped at the machine | You stopped it with the paddle or the brew button. |
 | Web UI shot stopped at the machine | You started it in the Web UI, then moved the paddle or pressed the brew button. |
 | Stopped in Web UI | You stopped it from the Web UI. |

@@ -132,7 +132,8 @@ describe("preset chart geometry", () => {
       expect(g.cut).toBe(theirs[m.mode === "timerOnly" ? "rvCut off" : "rvCut"][0]);
       expect(g.windowEdges).toBe(theirs.rvWin[0]);
       expect(`M${g.L} ${g.target.toFixed(1)}H${g.R}`).toBe(theirs.rvTarget[0]);
-      expect(`M${g.maxX.toFixed(1)} ${g.T}V${g.B}`).toBe(theirs.rvMax[0]);
+      // Max shot time doesn't stop a shot with Brew by weight off, so the firmware draws no line for it.
+      expect(theirs.rvMax).toEqual(m.mode === "timerOnly" ? undefined : [`M${g.maxX.toFixed(1)} ${g.T}V${g.B}`]);
       expect(g.arrivals.map((a) => `${a.x.toFixed(1)},${a.y.toFixed(1)}`)).toEqual(theirs.arrivals);
       expect(g.hatch ? [[g.hatch.x, g.hatch.y, g.hatch.width.toFixed(1), g.hatch.height].join(",")] : [])
         .toEqual(theirs.hatch);

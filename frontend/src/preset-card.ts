@@ -104,7 +104,9 @@ export class OpenBrewByWeightPresetCard extends OpenBrewByWeightCard<Resolved> {
     return html`
       ${config.show_header ? this._header(t, data, preset, following) : nothing}
       ${data.available ? nothing : html`<p class="message" part="status">${t("state.unavailable")}</p>`}
-      ${m ? this._chart(t, m, preset) : html`<p class="message">${t("state.empty")}</p>`}
+      ${m?.mode === "active"
+        ? this._chart(t, m, preset)
+        : html`<p class="message">${t(m ? "state.timer_only" : "state.empty")}</p>`}
     `;
   }
 
@@ -205,7 +207,7 @@ export class OpenBrewByWeightPresetCard extends OpenBrewByWeightCard<Resolved> {
             <path class="target-line" part="target-line" d="M${g.L} ${g.target.toFixed(1)}H${g.R}" />
             <path class="max-line" part="max-line" d="M${g.maxX.toFixed(1)} ${g.T}V${g.B}" />
             <path class="window-edge" part="window-edge" d=${g.windowEdges} />
-            <path class="cut-line ${m.mode === "timerOnly" ? "off" : ""}" part="cut-line" d=${g.cut} />
+            <path class="cut-line" part="cut-line" d=${g.cut} />
             ${g.arrivals.map(
               (p) => svg`<circle class="recent-shot" part="recent-shot" cx=${p.x.toFixed(1)} cy=${p.y.toFixed(1)} r="3"/>`,
             )}
@@ -248,11 +250,7 @@ export class OpenBrewByWeightPresetCard extends OpenBrewByWeightCard<Resolved> {
 
   private _note(t: Localize, m: RuleModel) {
     const start = m.firstDropN > 0 ? "note.start_preset" : m.firstDrop > 0 ? "note.start_others" : "note.start_none";
-    return [
-      ...(m.mode === "timerOnly" ? [t("state.timer_only")] : []),
-      t("note.pace"),
-      t(start, m.firstDrop.toFixed(1)),
-    ].join(" ");
+    return `${t("note.pace")} ${t(start, m.firstDrop.toFixed(1))}`;
   }
 
   private _seek(stop: number) {
