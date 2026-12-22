@@ -86,7 +86,7 @@ describe("preset card", () => {
     expect(root.querySelector(".subtitle")?.textContent).toBe("Active preset · Target 36 g · 18 g in");
     expect(root.querySelector("select")?.disabled).toBe(false);
     expect([...root.querySelectorAll(".message")].map((p) => p.textContent)).toEqual([
-      "Brew by weight is off for this preset, so you stop each shot yourself. If you forget, it ends at 60 seconds.",
+      "Brew by weight is off for this preset, so you stop each shot yourself.",
     ]);
     for (const gone of ["svg", ".chart", ".scrub", ".readout", ".legend", ".note"])
       expect(root.querySelector(gone)).toBeNull();

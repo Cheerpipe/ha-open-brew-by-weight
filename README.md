@@ -87,13 +87,17 @@ your target before the time window in your preset, and slow when it takes longer
 
 | Switch | When it's on | When it's off |
 | --- | --- | --- |
-| Brew by weight | Your shot stops at your target yield. | You stop each shot yourself. If you forget, it ends at 60 seconds. |
-| Scale guard | If you start a shot without a scale, the controller blocks it. | The shot runs without a scale, and you stop it yourself. If you forget, it ends at 60 seconds. |
+| Brew by weight | Your shot stops at your target yield. | You stop each shot yourself. If you forget, it ends at 60 seconds on most machines. |
+| Scale guard | If you start a shot without a scale, the controller blocks it. | The shot runs without a scale, and you stop it yourself. If you forget, it ends at 60 seconds on most machines. |
 | Scale-loss backup | If the scale disconnects, your shot still ends close to your target. | If the scale doesn't come back, you stop the shot yourself. If you forget, it ends at the longest time your preset allows. |
 | Shorten slow shots | A slow shot stops a few grams early, so it tastes less bitter. | A slow shot keeps going until your target, or until the longest time your preset allows. |
 | Extend fast shots | A fast shot runs a few grams past your target, so the coffee isn't thin. | A fast shot stops at your target. |
 | Avoid accidental touch | A bump on the cup doesn't end your shot. | A bump on the cup can end your shot early. |
 | Cup protection | Your shot stops if you lift the cup, unless you turned that check off on the controller. | Your shot keeps running if you lift the cup. |
+
+If your machine has a brew button and no [brew sensor](https://github.com/Cheerpipe/Open-Brew-by-Weight/blob/main/docs/settings/momentary.md#stopping-and-time-limits),
+a shot you forget only ends at 60 seconds when a scale is connected. Without a scale,
+always stop the shot yourself.
 
 While Brew by weight is off, the other six don't apply. Scale guard can block every
 shot without a scale or only your first try. You choose which in the controller's Web
