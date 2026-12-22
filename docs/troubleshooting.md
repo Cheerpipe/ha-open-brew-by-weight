@@ -123,13 +123,16 @@ often, the controller is probably struggling to reach Home Assistant; see
 
 ### A preset or switch change fails
 
-The error message carries the controller's reason. The usual ones:
+During a shot, a rinse or a cleaning, the error says so. Try again when it ends.
 
-- **A shot is running.** Changes are refused mid-shot on purpose. Try again
-  when it's done.
-- **A stale revision.** Home Assistant missed some earlier changes, usually
-  because updates from the controller aren't arriving. It refreshes itself;
-  if it keeps happening, check the callback path.
+For anything else, open **Settings → System → Logs** and search for Open Brew by
+Weight. The controller's reason is there. The usual ones:
+
+- **`STALE_REVISION`.** Home Assistant missed an earlier change, usually because
+  updates from the controller aren't arriving. It catches up by itself, but if it
+  keeps happening, see [Find the cause](#find-the-cause).
+- **`REQUEST_BUSY`.** The controller was saving something else. Wait a moment and
+  try again.
 
 ### A repair says your controller may not be sending updates
 

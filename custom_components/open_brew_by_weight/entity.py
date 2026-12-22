@@ -5,7 +5,7 @@ from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .api import ApiError, describe_error
+from .api import ApiError, RequestRejected
 from .const import DOMAIN
 from .coordinator import OpenBrewByWeightCoordinator
 from .models import DEFAULT_MANUFACTURER, DEFAULT_MODEL, DeviceSnapshot, ProtocolError
@@ -30,6 +30,19 @@ def _connections(
     return connections
 
 
+# The controller refuses these changes while the machine runs.
+CYCLE_ACTIVE_CODES = frozenset(
+    {"CONFIG_LOCKED_DURING_ACTIVE_CYCLE", "LA_MARZOCCO_REQUIRES_READY"}
+)
+
+
+def command_error(err: BaseException, key: str) -> HomeAssistantError:
+    """Say what the person can do; the reason itself is already in the log."""
+    if isinstance(err, RequestRejected) and err.code in CYCLE_ACTIVE_CODES:
+        key = "cycle_active"
+    return HomeAssistantError(translation_domain=DOMAIN, translation_key=key)
+
+
 async def async_change_machine_standby(
     coordinator: OpenBrewByWeightCoordinator, changes: dict[str, bool | int]
 ) -> None:
@@ -39,11 +52,7 @@ async def async_change_machine_standby(
             lambda: coordinator.api.async_set_machine_standby(changes)
         )
     except (ApiError, ProtocolError, TimeoutError) as err:
-        raise HomeAssistantError(
-            translation_domain=DOMAIN,
-            translation_key="machine_standby_failed",
-            translation_placeholders={"error": describe_error(err)},
-        ) from err
+        raise command_error(err, "machine_standby_failed") from err
 
 
 class OpenBrewByWeightEntity(CoordinatorEntity[OpenBrewByWeightCoordinator]):

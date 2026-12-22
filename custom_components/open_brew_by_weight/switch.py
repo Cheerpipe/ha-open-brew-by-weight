@@ -23,10 +23,14 @@ from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .api import ApiError, RequestRejected, describe_error
+from .api import ApiError, RequestRejected
 from .const import DOMAIN, MACHINE_POWER_CAPABILITY, MACHINE_STANDBY_CAPABILITY
 from .coordinator import OpenBrewByWeightCoordinator
-from .entity import OpenBrewByWeightEntity, async_change_machine_standby
+from .entity import (
+    OpenBrewByWeightEntity,
+    async_change_machine_standby,
+    command_error,
+)
 from .models import ProtocolError, QuickSettings
 from .runtime import OpenBrewByWeightRuntimeData
 
@@ -203,11 +207,7 @@ class QuickSettingSwitch(OpenBrewByWeightEntity, SwitchEntity):
                 self.entity_description.api_field, value
             )
         except (ApiError, ProtocolError, TimeoutError) as err:
-            raise HomeAssistantError(
-                translation_domain=DOMAIN,
-                translation_key="quick_setting_change_failed",
-                translation_placeholders={"error": describe_error(err)},
-            ) from err
+            raise command_error(err, "quick_setting_change_failed") from err
 
 
 # Refusals the person can act on get their own message.
@@ -256,17 +256,9 @@ class MachinePowerSwitch(OpenBrewByWeightEntity, SwitchEntity):
                 raise HomeAssistantError(
                     translation_domain=DOMAIN, translation_key=key
                 ) from err
-            raise self._failed(err) from err
+            raise command_error(err, "machine_power_failed") from err
         except (ApiError, ProtocolError, TimeoutError) as err:
-            raise self._failed(err) from err
-
-    @staticmethod
-    def _failed(err: BaseException) -> HomeAssistantError:
-        return HomeAssistantError(
-            translation_domain=DOMAIN,
-            translation_key="machine_power_failed",
-            translation_placeholders={"error": describe_error(err)},
-        )
+            raise command_error(err, "machine_power_failed") from err
 
 
 class MachineStandbySwitch(OpenBrewByWeightEntity, SwitchEntity):

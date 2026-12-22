@@ -651,8 +651,13 @@ async def test_entities_and_select(hass) -> None:
         await select.async_select_option("Double")
     for failure in (TimeoutError(), ProtocolError("bad confirmation")):
         api.async_select_preset.side_effect = failure
-        with pytest.raises(HomeAssistantError):
+        with pytest.raises(HomeAssistantError) as raised:
             await select.async_select_option("Double")
+        assert raised.value.translation_key == "preset_change_failed"
+    api.async_select_preset.side_effect = RequestRejected("CONFIG_LOCKED_DURING_ACTIVE_CYCLE", 409)
+    with pytest.raises(HomeAssistantError) as raised:
+        await select.async_select_option("Double")
+    assert raised.value.translation_key == "cycle_active"
 
 
 async def test_switches_and_restart_button(hass) -> None:
@@ -703,10 +708,12 @@ async def test_switches_and_restart_button(hass) -> None:
     assert coordinator.async_confirmed_command.await_args.kwargs == {"restarting": True}
 
     coordinator.async_confirmed_command.side_effect = RequestRejected("FAILED", 500)
-    with pytest.raises(HomeAssistantError):
+    with pytest.raises(HomeAssistantError) as raised:
         await brew.async_turn_on()
-    with pytest.raises(HomeAssistantError):
+    assert raised.value.translation_key == "quick_setting_change_failed"
+    with pytest.raises(HomeAssistantError) as raised:
         await button.async_press()
+    assert raised.value.translation_key == "restart_failed"
 
 
 async def test_machine_power_switch(hass) -> None:
@@ -799,11 +806,15 @@ async def test_machine_standby_entities(hass) -> None:
         api.async_set_machine_standby.assert_awaited_with(change)
     assert after_shot.is_on  # never optimistic: the confirmed refresh decides
 
-    for failure in (RequestRejected("LA_MARZOCCO_CHANGE_PENDING", 503), TimeoutError()):
+    for failure, key in (
+        (RequestRejected("LA_MARZOCCO_CHANGE_PENDING", 503), "machine_standby_failed"),
+        (RequestRejected("LA_MARZOCCO_REQUIRES_READY", 409), "cycle_active"),
+        (TimeoutError(), "machine_standby_failed"),
+    ):
         coordinator.async_confirmed_command.side_effect = failure
         with pytest.raises(HomeAssistantError) as raised:
             await after_delay.async_select_option("5")
-        assert raised.value.translation_key == "machine_standby_failed"
+        assert raised.value.translation_key == key
 
 
 async def test_switch_availability_matches_home_quick_settings(hass) -> None:

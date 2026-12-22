@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Connect your controller",
-        "description": "Enter the controller's IP address or its local name, which is openbrewbyweight.local unless you renamed it. You can find the IP address in your router's list of devices, or in the controller's Web UI under **Admin → Network**.",
+        "description": "Enter the controller's IP address, which your router shows in its list of devices. You can also use its local name, which is openbrewbyweight.local unless you renamed it.",
         "data": {"host": "Controller address"}
       },
       "confirm": {
@@ -14,7 +14,8 @@
       "takeover": {
         "title": "Send updates to Home Assistant instead?",
         "description": "Your controller already sends its updates about your shots somewhere else, such as Node-RED or another Home Assistant. It can only send them to one place, so if you continue, that place stops getting them.",
-        "data": {"confirm": "Send updates to Home Assistant"}
+        "data": {"confirm": "Send updates to Home Assistant"},
+        "data_description": {"confirm": "Turn this on to continue. If you leave it off, the controller isn't added and keeps sending its updates to the same place as before."}
       },
       "auth": {
         "title": "Let Home Assistant connect",
@@ -28,8 +29,9 @@
       },
       "reconfigure": {
         "title": "Change the connection",
-        "description": "Your controller sends its updates to `{webhook_url}`\n\n**Keep that address private**, because anyone who has it can send fake updates to Home Assistant. If someone may have seen it, change the webhook ID, which is the last part of the address.\n\nWhen you select **Submit**, Home Assistant sets up the connection again and tests it, even if you didn't change anything.",
-        "data": {"host": "Controller address", "webhook_id": "Webhook ID"}
+        "description": "Your controller sends its updates to this Home Assistant address:\n\n`{webhook_url}`\n\n**Keep it private**, because anyone who has it can send fake updates to Home Assistant. If someone may have seen it, change the webhook ID below, which is the last part of that address.\n\nWhen you select **Submit**, Home Assistant sets up the connection again and tests it, even if you didn't change anything.",
+        "data": {"host": "Controller address", "webhook_id": "Webhook ID"},
+        "data_description": {"host": "The controller's own address, not the Home Assistant one above. Change it if your controller has a new address.", "webhook_id": "Keep this ID unless someone else may have seen it. A new one needs 32 to 128 letters, numbers, hyphens or underscores, and the old address stops working."}
       }
     },
     "error": {
@@ -50,7 +52,7 @@
       "already_configured": "This controller is already set up.",
       "reauth_successful": "Home Assistant is connected again.",
       "reconfigure_successful": "Your controller is connected, and the test worked.",
-      "takeover_rejected": "Your controller wasn't added. It still sends its updates to the same place as before.",
+      "takeover_rejected": "Your controller wasn't added, and its updates still go to the same place as before. To add it, start again and turn on Send updates to Home Assistant.",
       "unique_id_mismatch": "There's a different controller at that address. If you want to use that one, add it as a new controller."
     }
   },
@@ -64,7 +66,7 @@
       "last_shot_average_flow": {"name": "Last shot average flow"},
       "last_shot_first_drop": {"name": "Last shot first drop"},
       "last_shot_type": {"name": "Last shot type", "state": {"auto": "Automatic", "timer_only": "Timer only", "manual": "Manual"}},
-      "last_shot_stop_detail": {"name": "Last shot stop detail", "state": {"normal_target": "Target reached", "extended_max_weight": "Fast-shot maximum weight", "extended_min_time": "Fast-shot minimum time", "auto_to_manual": "Scale-loss backup", "slow_max_time": "Slow-shot maximum time", "slow_min_weight": "Slow-shot minimum weight", "cup_removed": "Cup removed", "activator": "Stopped at the machine", "web_stop": "Stopped in Web UI", "web_heartbeat": "Web UI disconnected", "physical_override": "Web UI shot stopped at the machine", "hard_limit": "Auto-stop at 60 s", "wall_limit": "Max time", "relay_safety": "Safety stop", "weight_anomaly": "Unusual weight", "touch_weight_fallback": "Scale touched", "other": "Other"}},
+      "last_shot_stop_detail": {"name": "Last shot stop detail", "state": {"normal_target": "Target reached", "extended_max_weight": "Fast shot, stopped above target", "extended_min_time": "Fast shot, stopped by time", "auto_to_manual": "Scale-loss backup", "slow_max_time": "Slow shot, stopped by time", "slow_min_weight": "Slow shot, stopped below target", "cup_removed": "Cup removed", "activator": "Stopped at the machine", "web_stop": "Stopped in Web UI", "web_heartbeat": "Web UI disconnected", "physical_override": "Web UI shot stopped at the machine", "hard_limit": "Auto-stop at 60 s", "wall_limit": "Max time", "relay_safety": "Safety stop", "weight_anomaly": "Unusual weight", "touch_weight_fallback": "Scale touched", "other": "Other"}},
       "last_shot_preset": {"name": "Last shot preset"},
       "last_shot_rating": {"name": "Last shot rating"},
       "last_activation_time": {"name": "Last activation"},
@@ -101,13 +103,14 @@
   },
   "exceptions": {
     "preset_not_found": {"message": "That preset isn't on the controller anymore. Choose another one."},
-    "preset_change_failed": {"message": "Couldn't change the preset. If a shot is running, try again when it ends. Details: {error}"},
-    "quick_setting_change_failed": {"message": "Couldn't change the setting. If a shot is running, try again when it ends. Details: {error}"},
-    "restart_failed": {"message": "Couldn't restart the controller. Check that it's turned on and try again. Details: {error}"},
+    "preset_change_failed": {"message": "Couldn't change the preset. Check that the controller is turned on, then try again. If it keeps failing, look for the reason under Settings → System → Logs."},
+    "quick_setting_change_failed": {"message": "Couldn't change the setting. Check that the controller is turned on, then try again. If it keeps failing, look for the reason under Settings → System → Logs."},
+    "cycle_active": {"message": "You can't change this during a shot, a rinse or a cleaning. Try again when it ends."},
+    "restart_failed": {"message": "Couldn't restart the controller. Check that it's turned on, then try again. If it keeps failing, look for the reason under Settings → System → Logs."},
     "machine_power_disabled": {"message": "To turn the machine on or off here, allow it in the controller's Web UI, under Admin → Machine control."},
     "machine_power_cycle_active": {"message": "You can't turn the machine on or off during a shot, a rinse or a cleaning. Try again when it ends."},
-    "machine_power_failed": {"message": "Couldn't turn the machine on or off. Check the machine before you try again. Details: {error}"},
-    "machine_standby_failed": {"message": "Couldn't save the standby rule. If a shot is running, try again when it ends. Details: {error}"}
+    "machine_power_failed": {"message": "Couldn't confirm the change, so the machine may be on and heating. Check it, or look in the La Marzocco app, before you try again."},
+    "machine_standby_failed": {"message": "Couldn't save the standby rule. Check that the controller is turned on, then try again. If it keeps failing, look for the reason under Settings → System → Logs."}
   },
   "issues": {
     "webhook_rollback_failed": {"title": "Your controller may not be sending updates", "description": "Home Assistant couldn't set up the new connection or go back to the old one, so your shots may not show up. To fix it, go to **Settings → Devices & services → Open Brew by Weight**, choose **Reconfigure** and select **Submit**."},
