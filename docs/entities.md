@@ -7,6 +7,8 @@ like `sensor.openbrewbyweight_last_shot_final_weight`. If you renamed the
 controller in its Web UI, your IDs use that name instead; check
 **Settings → Devices & services → Entities** when in doubt.
 
+The device page also has a **Visit** link that opens the controller's Web UI.
+
 ## Right now
 
 | Entity | What it tells you |
@@ -46,11 +48,14 @@ at its target weight reads *Target reached*.
 | Slow-shot maximum time / Slow-shot minimum weight | A slow shot was cut short at its limit. |
 | Scale-loss backup | The scale dropped out and the scale-loss backup finished the shot by time. |
 | Cup removed | Cup protection stopped the shot when the cup left the scale. |
-| Sustained weight | Touch protection was holding the shot, and sustained weight ended it. |
-| Physical control / Physical override | You stopped it at the machine. |
-| Web stop / Web connection lost | It was stopped from the Web UI, or the Web UI connection that was watching it went away. |
-| Hard limit / Max time | A safety time limit or the preset's max shot time ended it. |
-| Weight anomaly / Relay safety | The controller stopped because something looked wrong. Worth a look at the controller's log. |
+| Scale touched | Something touched the scale, so the shot stopped only after the weight stayed past the stop weight for a second. |
+| Stopped at the machine | You stopped it with the paddle or the brew button. |
+| Web UI shot stopped at the machine | You started it in the Web UI, then moved the paddle or pressed the brew button. |
+| Stopped in Web UI | You stopped it from the Web UI. |
+| Web UI disconnected | The Web UI that was running the shot lost its connection. |
+| 60 s limit | It reached the controller's own 60-second limit. |
+| Max time | It reached the preset's max shot time. |
+| Unusual weight / Safety stop | The controller stopped it because something looked wrong. Check the controller's log. |
 | Other | Anything else. |
 
 In automations, use the raw values: `normal_target`, `extended_max_weight`,
@@ -81,7 +86,9 @@ as unknown until you update, and the other sensors keep working.
 ## Stats
 
 Averages over your ten most recent recorded shots, the same numbers as the
-controller's Stats page. They're great in a history graph.
+controller's Stats page. They're great in a history graph. They always come from
+the controller, so a companion or a larger number of shots in the Web UI doesn't
+change them.
 
 | Entity | What it tells you |
 | --- | --- |
@@ -110,10 +117,11 @@ controller's Stats page. They're great in a history graph.
 
 A few things worth knowing about the controls:
 
-- **Changes are temporary.** The switches mirror the Web UI header panel. A
-  change lasts until you choose another preset or the controller restarts. If
-  someone sets a shorter duration in the Web UI panel, such as *Next shot*,
-  changes from Home Assistant end then too.
+- **Changes are temporary.** The seven switches from *Brew by weight* to *Cup
+  protection* mirror the Web UI header panel. A change lasts for the **Duration**
+  chosen in that panel, which is one hour unless you pick another. It ends sooner
+  if you choose another preset or the controller restarts. With firmware older
+  than 2.1.0, it lasts until one of those two happens.
 - **Nothing changes mid-shot.** All switches and the preset selector are
   unavailable while a shot is running. The six protection switches are also
   unavailable while *Brew by weight* is off, since there's no automatic stop to

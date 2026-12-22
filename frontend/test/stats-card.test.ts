@@ -240,7 +240,7 @@ describe("stats cards", () => {
     expect(subscribe.mock.calls.at(-1)![1]).toMatchObject({ window: 25, preset: 2 });
 
     const old = await mount("open-brew-by-weight-cut-accuracy-card", {}, () => ({ available: true, supported: false, chart: null }));
-    expect(old.root.querySelector(".message")!.textContent).toBe("Update the controller firmware to see these charts here.");
+    expect(old.root.querySelector(".message")!.textContent).toBe("Update your controller to see these charts here.");
     const none = await mount("open-brew-by-weight-shot-time-card", {}, () => ({
       available: false,
       supported: true,
