@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.13.2
+
+- **Errors that say what to do.** When a preset, a switch or a standby rule can't
+  change, Home Assistant tells you what to try. If a shot, a rinse or a cleaning is
+  running, it says so. The technical reason is in the Home Assistant log.
+- **Clearer setup.** You can see what happens if you don't send the updates to Home
+  Assistant. **Reconfigure** explains which address goes in each box.
+- **Fast and slow shots.** The reason a shot ended now says *Fast shot, stopped above
+  target* or *Slow shot, stopped below target*. Your automations keep working, because
+  the values behind the names didn't change. A notification that shows the reason will
+  use the new words.
+- **A clearer README.** It says that you need a scale, and what each switch does to your
+  shot when it's on and when it's off.
+- **Preset card.** Screen readers describe the chart in the same words as the Web UI.
+
 ## 0.13.1
 
 - **A clearer name for shots that reach 60 seconds.** The sensor and the cards now
