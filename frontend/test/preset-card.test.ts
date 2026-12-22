@@ -72,10 +72,24 @@ describe("preset card", () => {
     expect(root.querySelector(".title")?.textContent).toBe("Double");
     expect(root.querySelector(".subtitle")?.textContent).toBe("Active preset · Target 36 g · 18 g in");
     expect(root.querySelector(".cut-line")).not.toBeNull();
+    expect(root.querySelector(".max-line")).not.toBeNull();
     expect(root.querySelectorAll(".recent-shot")).toHaveLength(5);
     expect(root.querySelector(".readout")?.textContent).toBe("36 g at 31.5 s → On recipe · stops at 36.0 g");
     expect(root.querySelector(".legend .key-arrivals")).not.toBeNull();
     expect(root.querySelector(".note")?.textContent).toContain("Reference pace starts at 4.9 s");
+  });
+
+  it("says who stops the shot instead of drawing it with Brew by weight off", async () => {
+    const off = payload({ presets: presets.items.map((p) => ({ ...p, brewByWeight: false })) });
+    const { root } = await mount({}, off);
+    expect(root.querySelector(".title")?.textContent).toBe("Double");
+    expect(root.querySelector(".subtitle")?.textContent).toBe("Active preset · Target 36 g · 18 g in");
+    expect(root.querySelector("select")?.disabled).toBe(false);
+    expect([...root.querySelectorAll(".message")].map((p) => p.textContent)).toEqual([
+      "Brew by weight is off for this preset, so you stop each shot yourself. If you forget, it ends at 60 seconds.",
+    ]);
+    for (const gone of ["svg", ".chart", ".scrub", ".readout", ".legend", ".note"])
+      expect(root.querySelector(gone)).toBeNull();
   });
 
   it("pins a preset, hides what the config turns off, and keeps unknown keys", async () => {
