@@ -166,7 +166,7 @@ rinses, name both.
 | The callback could not be applied and verified | Couldn't set up the new connection. Check that the controller can reach Home Assistant, then try again. | A callback isn't a thing people know, and now there's a next step. |
 | Turning the machine on and off is not allowed yet. Allow it in the controller's Web UI under Admin → Machine control. | To turn the machine on or off here, allow it in the controller's Web UI, under Admin → Machine control. | It starts with what the reader wants to do. |
 | Weight anomaly | Unusual weight | It makes sense in a notification, without a guide. |
-| Hard limit | Ended at 60 s | Nobody has explained that limit, but anyone can picture this. |
+| Hard limit | Auto-stop at 60 s | Nobody has explained that limit, but anyone can picture this. |
 | Choose an Open Brew by Weight device in the card settings. | Choose your controller in the card settings. | One word for each thing. |
 
 ## Validation

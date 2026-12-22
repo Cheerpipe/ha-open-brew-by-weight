@@ -53,7 +53,7 @@ at its target weight reads *Target reached*.
 | Web UI shot stopped at the machine | You started it in the Web UI, then moved the paddle or pressed the brew button. |
 | Stopped in Web UI | You stopped it from the Web UI. |
 | Web UI disconnected | The Web UI that was running the shot lost its connection. |
-| Ended at 60 s | Nothing had stopped it after 60 seconds, so the controller did. |
+| Auto-stop at 60 s | Nothing had stopped it after 60 seconds, so the controller did. |
 | Max time | It reached the preset's max shot time. |
 | Unusual weight / Safety stop | The controller stopped it because something looked wrong. Check the controller's log. |
 | Other | Anything else. |
