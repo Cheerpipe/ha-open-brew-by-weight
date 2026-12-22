@@ -19,20 +19,20 @@ mesh systems, guest networks, and hotel or office Wi-Fi block them.
   local name, `openbrewbyweight.local` unless you renamed it, also works on
   most networks.
 
-### Setup says the callback URL is unavailable
+### Setup says it couldn't use the address
 
-Home Assistant doesn't know an address the controller can use to reach it. Go
-to **Settings → System → Network**, and under **Home Assistant URL** set
-*Local network* to an address like `http://192.168.1.20:8123`. It must start
-with `http://` (the controller can't use `https://`) and must be reachable
-from your LAN, not only from the internet.
+Check the controller's address first. If it's right, Home Assistant doesn't have
+an address the controller can use to reach it. Go to **Settings → System →
+Network**, and under **Home Assistant URL** set *Local network* to an address like
+`http://192.168.1.20:8123`. It must start with `http://` (the controller can't use
+`https://`) and must be reachable from your LAN, not only from the internet.
 
-### Setup says another webhook is configured
+### Setup asks whether to send updates to Home Assistant
 
 The controller already sends its updates somewhere else: an old YAML package,
-Node-RED, or a custom webhook. It can only send to one place. Confirm the
-takeover if Home Assistant should be the one; otherwise cancel and the existing
-setup stays untouched.
+Node-RED, or a custom webhook. It can only send to one place. Turn on **Send
+updates to Home Assistant** if Home Assistant should get them. If you leave it off,
+nothing changes and the controller isn't added.
 
 ### Setup fails at the callback test
 
@@ -55,33 +55,33 @@ either of these and select **Submit**:
 - Open the controller's Web UI. It asks whether Home Assistant may connect and
   shows a four-digit code. Tap **Allow** only if it matches the code Home
   Assistant shows.
-- Type the device password into Home Assistant. It's used once and not saved.
+- Type the controller password into Home Assistant. It's used once and not saved.
 
 If the Web UI shows no request, reload it. A request lasts two minutes; after
 that, select **Submit** in Home Assistant to start a new one.
 
 What the messages mean:
 
-- **That isn't the device password.** Check for typos. The device password is
-  the one you use to sign in to the Web UI and unlock **Admin**.
+- **That isn't the controller password.** Check for typos. It's the one you use to
+  sign in to the Web UI and unlock **Admin**.
 - **Too many wrong passwords.** Five wrong tries in a row pause password
   checks on the controller for 30 seconds, for everyone. Wait, then try again.
-- **Another connection request is still open.** The controller handles one
-  request at a time, and keeps a finished one for 30 seconds more. Wait a
-  minute or two and select **Submit** again, or type the device password
+- **The controller is busy with another request to connect.** It handles one
+  request at a time, and keeps a finished one for 30 seconds more. Wait two
+  minutes and select **Submit** again, or type the controller password
   instead.
 - **Not approved yet.** Tap **Allow** in the Web UI first, then **Submit**.
-- **The request was denied** or **expired.** Select **Submit** to ask again.
+- **Someone denied the request** or **nobody approved it in time.** Select
+  **Submit** to ask again.
 
 If someone turns the Web UI password off while you're on this screen, setup
 simply carries on without it.
 
 ### A reauthentication notice appeared
 
-The controller stopped accepting Home Assistant's key. That happens when
-someone taps **Disconnect** in **Admin → Access**, turns the Web UI password
-off and on again, or restores the factory password. Changing the device
-password does *not* cause it.
+The controller stopped letting Home Assistant in. That happens when someone turns
+on the Web UI password, taps **Disconnect** in **Admin → Access**, or restores the
+factory password. Changing the controller password doesn't cause it.
 
 Until you answer, the entities read *unavailable*; nothing is deleted and your
 history stays. Open the notice under **Settings → Devices & services**, select
@@ -131,10 +131,10 @@ The error message carries the controller's reason. The usual ones:
   because updates from the controller aren't arriving. It refreshes itself;
   if it keeps happening, check the callback path.
 
-### A repair says the controller callback needs attention
+### A repair says your controller may not be sending updates
 
-A reconfiguration couldn't verify the new callback and couldn't restore the
-old one either. Open **Reconfigure** and save the displayed values again.
+Home Assistant couldn't set up the new connection or go back to the old one. Open
+**Reconfigure** and select **Submit** without changing anything.
 
 ## Find the cause
 
@@ -160,8 +160,8 @@ holding them back, or failing, and why. A failed update is retried after 3, 6,
 and 9 seconds.
 
 To keep a record of failures on the controller, open its Web UI, go to
-**Diagnostic → Log**, and set **Ring log level** to **Warning**. With
-**Error**, only updates that were finally given up on are kept.
+**Diagnostic → Log → Logging settings**, and set **Kept in memory** to
+**Warning**. With **Error**, only updates that were finally given up on are kept.
 
 ### Download diagnostics
 

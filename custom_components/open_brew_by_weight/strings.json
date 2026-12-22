@@ -3,66 +3,66 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect to Open Brew by Weight",
-        "description": "Enter the controller's IP address. Home Assistant will inspect it and prepare the webhook automatically.",
+        "title": "Connect your controller",
+        "description": "Enter the controller's IP address or its local name, which is openbrewbyweight.local unless you renamed it. You can find the IP address in your router's list of devices, or in the controller's Web UI under **Admin → Network**.",
         "data": {
-          "host": "Controller IP address"
+          "host": "Controller address"
         }
       },
       "confirm": {
-        "title": "Discovered Open Brew by Weight",
-        "description": "Home Assistant discovered the controller **{name}** at {host} on your network. Set it up only if that's the address you expect."
+        "title": "Controller found",
+        "description": "Home Assistant found **{name}** at {host}. Add it only if that's your controller's address."
       },
       "takeover": {
-        "title": "Replace the existing webhook",
-        "description": "This controller already sends webhooks somewhere else. Continuing replaces that destination with Home Assistant.",
+        "title": "Send updates to Home Assistant instead?",
+        "description": "Your controller already sends its updates about your shots somewhere else, such as Node-RED or another Home Assistant. It can only send them to one place, so if you continue, that place stops getting them.",
         "data": {
-          "confirm": "Replace the existing destination"
+          "confirm": "Send updates to Home Assistant"
         }
       },
       "auth": {
-        "title": "Allow Home Assistant to connect",
-        "description": "The controller at {host} has its Web UI password turned on, so Home Assistant needs your permission to connect. Use either way:\n\n**Approve it in the Web UI.** Open the controller's Web UI. It asks whether Home Assistant may connect and shows a code. If it reads **{code}**, tap **Allow**, then select **Submit** here.\n\n**Or type the device password** below and select **Submit**. Home Assistant uses it once and doesn't save it.",
+        "title": "Let Home Assistant connect",
+        "description": "Your controller is protected by a password, so it has to let Home Assistant in. There are two ways to do it.\n\n**In the Web UI.** Open the controller at {host} in your browser. It asks whether Home Assistant may connect and shows a code. If the code is **{code}**, tap **Allow** there, then select **Submit** here.\n\n**With the password.** Type the controller password below, the one you use to open the Web UI, and select **Submit**. Home Assistant uses it once and doesn't save it.",
         "data": {
-          "password": "Device password"
+          "password": "Controller password"
         },
         "data_description": {
-          "password": "Leave it empty if you approved the request in the Web UI."
+          "password": "Leave it empty if you tapped Allow in the Web UI."
         }
       },
       "reauth_confirm": {
         "title": "Connect Home Assistant again",
-        "description": "The controller no longer accepts Home Assistant. This happens when someone disconnects Home Assistant in the Web UI (**Admin → Access**) or turns the Web UI password off and on again. Your entities stay unavailable until you continue; nothing is lost.\n\nOn the next screen, approve Home Assistant in the Web UI or type the device password."
+        "description": "Your controller no longer lets Home Assistant in. Someone may have turned on the Web UI password, or disconnected Home Assistant in the Web UI under **Admin → Access**.\n\nYour sensors and switches are unavailable until you connect again, but nothing is lost.\n\nOn the next screen, approve Home Assistant in the Web UI or type the controller password."
       },
       "reconfigure": {
-        "title": "Reconfigure Open Brew by Weight",
-        "description": "Current callback: `{webhook_url}`\n\nThe webhook ID is a secret. Anyone who has it can submit events to Home Assistant. Saving always reapplies and tests the callback.",
+        "title": "Change the connection",
+        "description": "Your controller sends its updates to `{webhook_url}`\n\n**Keep that address private**, because anyone who has it can send fake updates to Home Assistant. If someone may have seen it, change the webhook ID, which is the last part of the address.\n\nWhen you select **Submit**, Home Assistant sets up the connection again and tests it, even if you didn't change anything.",
         "data": {
-          "host": "Controller IP address",
+          "host": "Controller address",
           "webhook_id": "Webhook ID"
         }
       }
     },
     "error": {
-      "auth_cooldown": "Too many wrong passwords. Wait 30 seconds, then try again",
-      "auth_required": "The controller no longer accepts Home Assistant. Answer the reauthentication notice first",
-      "cannot_connect": "Cannot connect to the controller",
-      "incompatible_api": "The controller firmware is not compatible",
-      "invalid_host": "Enter only a valid IP address or host name",
-      "invalid_password": "That isn't the device password",
-      "pairing_busy": "Another connection request is still open on the controller. Wait a minute or two and select Submit again, or type the device password",
-      "pairing_denied": "The request was denied in the Web UI. Select Submit to ask again, or type the device password",
-      "pairing_expired": "The request expired before anyone approved it. Select Submit to ask again, or type the device password",
-      "pairing_pending": "Not approved yet. Tap Allow in the Web UI, or type the device password",
-      "invalid_webhook_id": "Use 32–128 letters, numbers, hyphens, or underscores",
-      "reconfigure_failed": "The callback could not be applied and verified"
+      "auth_cooldown": "Too many wrong passwords. Wait 30 seconds, then try again.",
+      "auth_required": "Your controller no longer lets Home Assistant in. Connect it again first, from the notice in Settings → Devices & services.",
+      "cannot_connect": "Couldn't connect to the controller. Check that the address is right and that the controller is turned on and on your network.",
+      "incompatible_api": "Your controller's firmware doesn't work with this integration. Update it in the Web UI, under Admin → Firmware update, then try again.",
+      "invalid_host": "Couldn't use that address. Enter only an IP address or a name. If it's already right, Home Assistant may need a local address without https, which you can set under Settings → System → Network.",
+      "invalid_password": "That isn't the controller password. Check it and try again.",
+      "pairing_busy": "The controller is busy with another request to connect. Wait two minutes and select Submit again, or type the controller password.",
+      "pairing_denied": "Someone denied the request in the Web UI. Select Submit to ask again, or type the controller password.",
+      "pairing_expired": "Nobody approved the request in time. Select Submit to ask again, or type the controller password.",
+      "pairing_pending": "Not approved yet. Tap Allow in the Web UI and select Submit, or type the controller password.",
+      "invalid_webhook_id": "Couldn't use those settings. Check the address, and use 32 to 128 letters, numbers, hyphens or underscores for the webhook ID.",
+      "reconfigure_failed": "Couldn't set up the new connection. Check that the controller can reach Home Assistant, then try again."
     },
     "abort": {
-      "already_configured": "This controller is already configured",
-      "reauth_successful": "Home Assistant is connected again",
-      "reconfigure_successful": "The controller callback was verified",
-      "takeover_rejected": "The existing webhook was left unchanged",
-      "unique_id_mismatch": "This is not the previously configured controller"
+      "already_configured": "This controller is already set up.",
+      "reauth_successful": "Home Assistant is connected again.",
+      "reconfigure_successful": "Your controller is connected, and the test worked.",
+      "takeover_rejected": "Your controller wasn't added. It still sends its updates to the same place as before.",
+      "unique_id_mismatch": "There's a different controller at that address. If you want to use that one, add it as a new controller."
     }
   },
   "entity": {
@@ -87,7 +87,7 @@
       "last_shot_stop_detail": {
         "name": "Last shot stop detail",
         "state": {
-          "normal_target": "Target reached", "extended_max_weight": "Fast-shot maximum weight", "extended_min_time": "Fast-shot minimum time", "auto_to_manual": "Scale-loss backup", "slow_max_time": "Slow-shot maximum time", "slow_min_weight": "Slow-shot minimum weight", "cup_removed": "Cup removed", "activator": "Physical control", "web_stop": "Web stop", "web_heartbeat": "Web connection lost", "physical_override": "Physical override", "hard_limit": "Hard limit", "wall_limit": "Max time", "relay_safety": "Relay safety", "weight_anomaly": "Weight anomaly", "touch_weight_fallback": "Sustained weight", "other": "Other"
+          "normal_target": "Target reached", "extended_max_weight": "Fast-shot maximum weight", "extended_min_time": "Fast-shot minimum time", "auto_to_manual": "Scale-loss backup", "slow_max_time": "Slow-shot maximum time", "slow_min_weight": "Slow-shot minimum weight", "cup_removed": "Cup removed", "activator": "Stopped at the machine", "web_stop": "Stopped in Web UI", "web_heartbeat": "Web UI disconnected", "physical_override": "Web UI shot stopped at the machine", "hard_limit": "Ended at 60 s", "wall_limit": "Max time", "relay_safety": "Safety stop", "weight_anomaly": "Unusual weight", "touch_weight_fallback": "Scale touched", "other": "Other"
         }
       },
       "last_shot_preset": {"name": "Last shot preset"},
@@ -130,19 +130,19 @@
     }
   },
   "exceptions": {
-    "preset_not_found": {"message": "The selected preset no longer exists on the controller."},
-    "preset_change_failed": {"message": "The controller did not save the selected preset: {error}"},
-    "quick_setting_change_failed": {"message": "The controller did not save the Quick Setting: {error}"},
-    "restart_failed": {"message": "The controller did not accept the restart request: {error}"},
-    "machine_power_disabled": {"message": "Turning the machine on and off is not allowed yet. Allow it in the controller's Web UI under Admin → Machine control."},
-    "machine_power_cycle_active": {"message": "The machine can't be turned on or off during a shot, a rinse or a cleaning. Try again when it ends."},
-    "machine_power_failed": {"message": "The controller did not switch the machine: {error}"},
-    "machine_standby_failed": {"message": "The controller did not save the standby rule: {error}"}
+    "preset_not_found": {"message": "That preset isn't on the controller anymore. Choose another one."},
+    "preset_change_failed": {"message": "Couldn't change the preset. If a shot is running, try again when it ends. Details: {error}"},
+    "quick_setting_change_failed": {"message": "Couldn't change the setting. If a shot is running, try again when it ends. Details: {error}"},
+    "restart_failed": {"message": "Couldn't restart the controller. Check that it's turned on and try again. Details: {error}"},
+    "machine_power_disabled": {"message": "To turn the machine on or off here, allow it in the controller's Web UI, under Admin → Machine control."},
+    "machine_power_cycle_active": {"message": "You can't turn the machine on or off during a shot, a rinse or a cleaning. Try again when it ends."},
+    "machine_power_failed": {"message": "Couldn't turn the machine on or off. Check the machine before you try again. Details: {error}"},
+    "machine_standby_failed": {"message": "Couldn't save the standby rule. If a shot is running, try again when it ends. Details: {error}"}
   },
   "issues": {
     "webhook_rollback_failed": {
-      "title": "Controller callback needs attention",
-      "description": "Home Assistant could not verify the new callback or restore the previous one. Open the integration's reconfigure flow and save the current settings again."
+      "title": "Your controller may not be sending updates",
+      "description": "Home Assistant couldn't set up the new connection or go back to the old one, so your shots may not show up. To fix it, go to **Settings → Devices & services → Open Brew by Weight**, choose **Reconfigure** and select **Submit**."
     },
     "companion_untrusted": {
       "title": "Companion certificate changed",
@@ -150,7 +150,7 @@
         "step": {
           "confirm": {
             "title": "Trust the companion again?",
-            "description": "The companion at {address} now presents a certificate Home Assistant did not trust before, so the Stats cards show the controller's newest 100 shots instead of your whole history. This is expected after the companion moved to another address or was set up again; if you did that, confirm to trust its new certificate. If you did not, leave this open and check your network."
+            "description": "The companion at {address} has a new certificate, so Home Assistant stopped reading your shots from it. Until you trust it again, the Stats cards show only the newest 100 shots on your controller.\n\nIf you moved the companion or set it up again, a new certificate is normal, and you can select **Submit** to trust it.\n\nIf you didn't, close this and check your network, because another device may be answering at that address."
           }
         }
       }

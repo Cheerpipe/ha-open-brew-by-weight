@@ -113,10 +113,10 @@ describe("preset card", () => {
 
   it("explains every state it cannot draw", async () => {
     const cases: [object, object | Error, string][] = [
-      [{ device_id: undefined }, payload(), "Choose an Open Brew by Weight device"],
-      [{}, new Error("not found"), "Choose an Open Brew by Weight device"],
-      [{ preset: 9 }, payload(), "no longer exists"],
-      [{}, payload({ presets: presets.items.map(({ id, name }) => ({ id, name })) }), "Update the controller firmware"],
+      [{ device_id: undefined }, payload(), "Choose your controller"],
+      [{}, new Error("not found"), "Choose your controller"],
+      [{ preset: 9 }, payload(), "isn't on the controller anymore"],
+      [{}, payload({ presets: presets.items.map(({ id, name }) => ({ id, name })) }), "Update your controller"],
       [{}, payload({ presets: [{ ...presets.items[0], slowAfterS: 20 }] }), "can't be drawn"],
     ];
     for (const [config, message, text] of cases) {
