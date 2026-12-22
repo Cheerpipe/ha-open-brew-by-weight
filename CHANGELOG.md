@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.1
+
+- **A clearer name for shots that reach 60 seconds.** The sensor and the cards now
+  say *Auto-stop at 60 s* instead of *Ended at 60 s*, because the controller stopped
+  the shot. Your automations keep working, because the value behind the name is still
+  `hard_limit`.
+
 ## 0.13.0
 
 - **Setup and errors that say what to do.** The setup screens, errors and repairs
