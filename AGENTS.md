@@ -25,13 +25,17 @@ from, never the text itself, unless they ask for their exact words.
 Follow the workflow in the firmware's
 [Writing for people](https://github.com/Cheerpipe/Open-Brew-by-Weight/blob/main/docs/UX_WRITING.md):
 it says who reads each text, at what moment, and what to check before you finish.
-`tests/test_writing.py` catches semicolons, stiff phrases and sentences that run
-too long in the setup screens, the cards and the README. Fix the text, never the
-test.
+`scripts/check_writing.py` catches semicolons, stiff phrases and sentences that run
+too long. `tests/test_writing.py` runs it on the setup screens, errors, sensor
+states, cards and README. Fix the text, never the check. The firmware owns that
+script, so change it there and keep this copy identical.
 
-The maintainer approves the README, the setup screens and the warnings before
-they're published. Show them every text before and after, and each fact you
-removed and why.
+A change to these texts isn't finished without the
+[text report](https://github.com/Cheerpipe/Open-Brew-by-Weight/blob/main/docs/UX_WRITING.md#10-report-what-changed):
+who reads it and when, every text before and after, and each fact you removed and
+why. Put it in your final reply and in the pull request. Only fixing a typo doesn't
+need one. The maintainer approves the README, the setup screens and the warnings
+before they're published.
 
 ### Decide what to say
 
@@ -70,13 +74,40 @@ Write the answer and stop.
 
 ### Make it sound natural
 
-- Give each sentence one idea. If it needs a semicolon, a parenthesis or a
-  second colon, split it or cut it.
-- Talk to the reader as "you", with active verbs and contractions.
-- State a consequence outright, right where it matters: "That place stops getting
-  them."
-- Avoid stock patterns such as "On: … Off: …", and fillers such as "on its
-  own", "simply" and "at any time".
+Before you keep a text, ask three questions as someone who has never seen this
+project:
+
+1. **Have I met every word?** At each noun, ask where this reader already met it.
+   If the answer is "in another section" or "in the code", say the thing itself.
+   "The 60 s limit" only makes sense to us. "It stops at 60 seconds" makes sense
+   to anyone.
+2. **Can I picture what happens to my coffee?** Start from the taste, the shot or
+   the problem that brings someone here, then say which way to move the setting.
+   Make the subject "you", your shot or your machine. Mention the controller only
+   when it matters who does it.
+3. **Would I say this aloud to a friend?** Join ideas that belong together with
+   "and", "so", "because", "if" or "when". A row of short sentences sounds as
+   robotic as a long one full of commas, and so does the same pattern in every
+   hint.
+
+Then check it against its neighbors:
+
+- Read it beside its label and the texts around it. Write only what they don't
+  say, and nothing if they say it all.
+- Find the other texts about the same action. Someone who reads both must reach
+  the same conclusion, and the more destructive action needs the stronger word.
+- Prove every "always", "never" and "every". If you know an exception, write the
+  ordinary truth.
+- Put first what stops the reader first, such as a machine, a scale or the
+  companion they need.
+- An error names something the reader can do, or says how long to wait.
+- Replace each "it", "this" or "that" with its noun as you read. If the sentence
+  turns false or silly, the reader is lost too. Squeezing two sentences into one
+  is how this usually happens.
+
+Use active verbs and contractions, and state a consequence outright: "Your next
+shot will be blocked." If a sentence needs a semicolon, a parenthesis, a second
+colon or a third comma, say it another way.
 
 ### Use one word for each thing
 
@@ -131,10 +162,11 @@ rinses, name both.
 
 | Before | After | Why |
 | --- | --- | --- |
-| This controller already sends webhooks somewhere else. Continuing replaces that destination with Home Assistant. | Your controller already sends its updates somewhere else, and it can only send them to one place. If you continue, that place stops getting them. | It says what the reader loses. |
+| This controller already sends webhooks somewhere else. Continuing replaces that destination with Home Assistant. | Your controller already sends its updates about your shots somewhere else, such as Node-RED or another Home Assistant. It can only send them to one place, so if you continue, that place stops getting them. | It says what the reader loses. |
 | The callback could not be applied and verified | Couldn't set up the new connection. Check that the controller can reach Home Assistant, then try again. | A callback isn't a thing people know, and now there's a next step. |
 | Turning the machine on and off is not allowed yet. Allow it in the controller's Web UI under Admin → Machine control. | To turn the machine on or off here, allow it in the controller's Web UI, under Admin → Machine control. | It starts with what the reader wants to do. |
 | Weight anomaly | Unusual weight | It makes sense in a notification, without a guide. |
+| Hard limit | Ended at 60 s | Nobody has explained that limit, but anyone can picture this. |
 | Choose an Open Brew by Weight device in the card settings. | Choose your controller in the card settings. | One word for each thing. |
 
 ## Validation
