@@ -26,13 +26,19 @@ const english = JSON.parse(
 ).strings;
 const context = vm.createContext({
   __WEBUI_TEXT__: (key) => english[key] ?? key,
-  sub: (text, values) => text.replace(/\{(\d+)\}/g, (_, i) => values[i]),
+  // The firmware build escapes these texts; the ones drawn here have nothing to escape.
+  __WEBUI_HTML__: (key) => english[key] ?? key,
+  __WEBUI_LOCALE__: { locale: "en" },
+  navigator: { languages: ["en"] },
   atob,
 });
 vm.runInContext(
   [
     "const PACE_SOFT = 0.18;",
     "const PILL = '';",
+    block("function sameLanguage("),
+    // How the Web UI writes figures and units, up to its first HTML helper.
+    runtime.slice(runtime.indexOf("const locale = __WEBUI_LOCALE__"), runtime.indexOf("const smallUnit = ")),
     block("function buildRuleChartModel("),
     block("function rampCurveIndex("),
     runtime.slice(runtime.indexOf("const RAMP_CURVES = ["), runtime.indexOf("];", runtime.indexOf("const RAMP_CURVES = [")) + 2),
@@ -48,6 +54,7 @@ vm.runInContext(
     block("function buildShotSparkModel("),
     block("function shotRuleModel("),
     block("function verdictLabel("),
+    block("function shotEndedKind("),
     block("function formatShotEnded("),
     block("function lastCurveWeightG(", stats),
     block("function shotDisplayActualG(", stats),

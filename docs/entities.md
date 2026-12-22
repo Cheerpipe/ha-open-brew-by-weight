@@ -37,25 +37,26 @@ real espresso here.
 
 ### Why a shot ended
 
-**Last shot stop detail** tells you what actually ended the shot. It's about
-how it stopped, not whether it ran fast or slow: a fast shot that still stopped
-at its target weight reads *Target reached*.
+**Last shot stop detail** tells you what ended the shot. A fast or slow shot reads
+*Target reached* too, if it stopped at its target weight.
 
 | Shown as | Meaning |
 | --- | --- |
 | Target reached | The shot hit its target weight and stopped. |
-| Fast-shot maximum weight / Fast-shot minimum time | A fast shot was allowed to run a little longer, and it ended at that extended limit. |
-| Slow-shot maximum time / Slow-shot minimum weight | A slow shot was cut short at its limit. |
-| Scale-loss backup | The scale dropped out and the scale-loss backup finished the shot by time. |
+| Fast shot, stopped above target | The shot reached your target too soon, so **Extend fast shots** let it run a few grams more. |
+| Slow shot, stopped below target | The shot was taking too long, so **Shorten slow shots** stopped it a few grams before your target. |
+| Fast shot, stopped by time / Slow shot, stopped by time | You'll only see these with older controller firmware, which could stop a fast or slow shot at a time you set. |
+| Scale-loss backup | The scale disconnected during the shot, so the controller stopped it by time, as close to your target as it could. |
 | Cup removed | Cup protection stopped the shot when the cup left the scale. |
-| Scale touched | Something touched the scale, so the shot stopped only after the weight stayed past the stop weight for a second. |
+| Scale touched | Something touched the cup or the scale just as the shot was about to stop, so the controller waited a second to be sure. You may have a little extra coffee. |
 | Stopped at the machine | You stopped it with the paddle or the brew button. |
 | Web UI shot stopped at the machine | You started it in the Web UI, then moved the paddle or pressed the brew button. |
 | Stopped in Web UI | You stopped it from the Web UI. |
-| Web UI disconnected | The Web UI that was running the shot lost its connection. |
+| Web UI disconnected | The Web UI that was running the shot lost its connection. Only older controller firmware stops a shot for this. |
 | Auto-stop at 60 s | Nothing had stopped it after 60 seconds, so the controller did. |
-| Max time | It reached the preset's max shot time. |
-| Unusual weight / Safety stop | The controller stopped it because something looked wrong. Check the controller's log. |
+| Max time | It reached **Max shot time**, the longest a shot can run with that preset. |
+| Unusual weight | The scale showed more than 1 kg, so the controller couldn't trust it and stopped the shot. Check what's on the scale. |
+| Safety stop | The controller found a fault in itself and stopped the shot. Check **Diagnostic → Log** in its Web UI before you pull another. |
 | Other | Anything else. |
 
 In automations, use the raw values: `normal_target`, `extended_max_weight`,
@@ -128,8 +129,8 @@ A few things worth knowing about the controls:
   protect.
 - **What you see is what the controller confirmed.** When you pick a preset or
   flip a switch, Home Assistant waits for the controller to accept it before
-  showing the new value. If the controller says no, the old value stays and you
-  get an error explaining why.
+  showing the new value. If the change doesn't go through, the old value stays and
+  you get an error that says what to do.
 - **Several switches at once are one change.** A scene or an automation that
   flips several switches together sends them to the controller in a single
   update, so they take effect at the same moment and the controller sends one

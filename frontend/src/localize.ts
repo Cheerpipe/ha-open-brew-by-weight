@@ -89,7 +89,7 @@ const en = {
   "graph.readout_target": "{0} g at {1} s → {2} · stops at {3} g",
   "graph.pill": "Cut {4} s · {3} g",
   "graph.summary":
-    "No weight cut before {0} s. Cuts at {1} g until {2} s, at {3} g from {4} to {5} s, and at {6} g from {7} s. The shot ends by {8} s.",
+    "The shot can't stop by weight before {0} s. It stops at {1} g until {2} s, at {3} g from {4} to {5} s, and at {6} g from {7} s. It always ends by {8} s.",
   "verdict.fast": "Fast",
   "verdict.on_recipe": "On recipe",
   "verdict.slow": "Slow",
@@ -278,7 +278,7 @@ const es: Record<Key, string> = {
   "graph.readout_target": "{0} g a los {1} s → {2} · corta en {3} g",
   "graph.pill": "Corte {4} s · {3} g",
   "graph.summary":
-    "Sin corte por peso antes de {0} s. Corta en {1} g hasta {2} s, en {3} g de {4} a {5} s y en {6} g desde {7} s. El shot termina a más tardar a los {8} s.",
+    "El shot no puede detenerse por peso antes de los {0} s. Se detiene en {1} g hasta los {2} s, en {3} g de {4} a {5} s y en {6} g desde los {7} s. Siempre termina a los {8} s como máximo.",
   "verdict.fast": "Rápido",
   "verdict.on_recipe": "En receta",
   "verdict.slow": "Lento",

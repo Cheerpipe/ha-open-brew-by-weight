@@ -12,7 +12,7 @@
 See every espresso shot in Home Assistant a moment after it ends, choose the
 recipe for the next one, and build automations around your coffee.
 
-You need an espresso machine with
+You need a Bluetooth scale and an espresso machine with
 [Open Brew by Weight](https://github.com/Cheerpipe/Open-Brew-by-Weight), a small
 controller you install inside it that stops each shot at the weight you want. Home
 Assistant talks to it over your home network, so there's no account to create and
@@ -21,6 +21,10 @@ no cloud service in between.
 > [!IMPORTANT]
 > **Home Assistant can't start or stop a shot.** You start each one yourself, and
 > the controller stops it at your weight.
+>
+> An automation can still change your coffee. If it chooses another preset, your next
+> shot stops at that preset's weight. The switches below also change how your shots
+> stop, and with **Brew by weight** off you stop each one yourself.
 >
 > On a La Marzocco machine, Home Assistant can also turn the machine on or put it in
 > standby, but only after you allow it on the controller. If an automation turns the
@@ -78,24 +82,28 @@ You can change the colors of every card. See [Dashboard cards](https://github.co
 - **Restart.** Restart the controller without cutting a shot short, because it waits
   until the shot ends.
 
-Seven switches change how your shots stop:
+Seven switches change how your shots stop. A shot is fast when it reaches
+your target before the time window in your preset, and slow when it takes longer:
 
-| Switch | What it does |
-| --- | --- |
-| Brew by weight | Stops the shot when it reaches your target yield. |
-| Scale guard | Warns you, or blocks the shot, if you start without a scale. |
-| Scale-loss backup | Still ends the shot close to your target if the scale disconnects. |
-| Shorten slow shots | Stops a slow shot a little earlier. |
-| Extend fast shots | Lets a fast shot run a little longer, so the coffee isn't thin. |
-| Avoid accidental touch | Keeps a bump on the cup from ending the shot early. |
-| Cup protection | Runs the cup checks you set up, such as stopping the shot if you lift the cup. |
+| Switch | When it's on | When it's off |
+| --- | --- | --- |
+| Brew by weight | Your shot stops at your target yield. | You stop each shot yourself. If you forget, it ends at 60 seconds. |
+| Scale guard | If you start a shot without a scale, the controller blocks it. | The shot runs without a scale, and you stop it yourself. If you forget, it ends at 60 seconds. |
+| Scale-loss backup | If the scale disconnects, your shot still ends close to your target. | If the scale doesn't come back, you stop the shot yourself. If you forget, it ends at the longest time your preset allows. |
+| Shorten slow shots | A slow shot stops a few grams early, so it tastes less bitter. | A slow shot keeps going until your target, or until the longest time your preset allows. |
+| Extend fast shots | A fast shot runs a few grams past your target, so the coffee isn't thin. | A fast shot stops at your target. |
+| Avoid accidental touch | A bump on the cup doesn't end your shot. | A bump on the cup can end your shot early. |
+| Cup protection | Your shot stops if you lift the cup, unless you turned that check off on the controller. | Your shot keeps running if you lift the cup. |
+
+While Brew by weight is off, the other six don't apply. Scale guard can block every
+shot without a scale or only your first try. You choose which in the controller's Web
+UI, the page you open in your browser to set it up.
 
 The switches are for trying something without changing your saved presets. They go
-back after an hour, or sooner if you choose another preset or the controller
-restarts. You can pick a different time in the controller's Web UI, the page you
-open in your browser to set it up.
+back to what you saved after an hour, or sooner if you choose another preset or the controller
+restarts. You can pick a different time in the Web UI.
 
-While a shot is running, you can't change the preset or the switches.
+You can't change the preset or the switches during a shot, a rinse or a cleaning.
 
 ### On a La Marzocco machine
 
@@ -116,7 +124,11 @@ warm up the kitchen lights while you brew. Copy them from
 - **Home Assistant 2026.9 or newer.**
 - **An espresso machine with an Open Brew by Weight controller.** If its firmware is
   too old, the setup tells you to update it.
-- **One home network you trust, for both.** Unless you set a password in the
+  [See which machines it fits](https://github.com/Cheerpipe/Open-Brew-by-Weight#does-it-fit-your-machine)
+- **A Bluetooth scale that works with the controller.** Without one, your shots
+  don't stop by weight.
+  [Check yours](https://github.com/Cheerpipe/Open-Brew-by-Weight/blob/main/libraries/EspressoScaleBLE/README.md#scale-compatibility)
+- **One home network you trust,** with Home Assistant and the controller on it. Unless you set a password in the
   controller's Web UI, anyone on that network can change your preset and how your
   shots stop. Keep the controller off guest and shared networks.
 - **A local address for Home Assistant that starts with `http://`.** The controller

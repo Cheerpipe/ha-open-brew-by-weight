@@ -4,13 +4,11 @@ from homeassistant.components.button import ButtonDeviceClass, ButtonEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .api import ApiError, describe_error
-from .const import DOMAIN
+from .api import ApiError
 from .coordinator import OpenBrewByWeightCoordinator
-from .entity import OpenBrewByWeightEntity
+from .entity import OpenBrewByWeightEntity, command_error
 from .models import ProtocolError
 from .runtime import OpenBrewByWeightRuntimeData
 
@@ -43,8 +41,4 @@ class RestartButton(OpenBrewByWeightEntity, ButtonEntity):
                 self.coordinator.api.async_restart, restarting=True
             )
         except (ApiError, ProtocolError, TimeoutError) as err:
-            raise HomeAssistantError(
-                translation_domain=DOMAIN,
-                translation_key="restart_failed",
-                translation_placeholders={"error": describe_error(err)},
-            ) from err
+            raise command_error(err, "restart_failed") from err

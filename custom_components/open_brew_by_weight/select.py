@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .api import ApiError, describe_error
+from .api import ApiError
 from .const import (
     DOMAIN,
     MACHINE_STANDBY_CAPABILITY,
@@ -18,7 +18,11 @@ from .const import (
     STANDBY_IDLE_MINUTES,
 )
 from .coordinator import OpenBrewByWeightCoordinator
-from .entity import OpenBrewByWeightEntity, async_change_machine_standby
+from .entity import (
+    OpenBrewByWeightEntity,
+    async_change_machine_standby,
+    command_error,
+)
 from .models import ProtocolError
 from .runtime import OpenBrewByWeightRuntimeData
 
@@ -96,11 +100,7 @@ class ActivePresetSelect(OpenBrewByWeightEntity, SelectEntity):
                 lambda: self.coordinator.api.async_select_preset(preset.id)
             )
         except (ApiError, ProtocolError, TimeoutError) as err:
-            raise HomeAssistantError(
-                translation_domain=DOMAIN,
-                translation_key="preset_change_failed",
-                translation_placeholders={"error": describe_error(err)},
-            ) from err
+            raise command_error(err, "preset_change_failed") from err
 
 
 class MachineStandbyDelaySelect(OpenBrewByWeightEntity, SelectEntity):
