@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.13.3
+
+- **Cards for shots you stop yourself.** When a preset has **Brew by weight** off, the
+  preset card no longer draws a chart with a stop that won't happen. It reminds you
+  that you stop each shot yourself. The last shot card no longer draws the longest
+  shot time for those shots.
+- **When a forgotten shot ends.** The README now says that a shot you forget ends at
+  60 seconds on most machines, but not on all of them. If your machine has a brew
+  button and no brew sensor, that only happens when a scale is connected. Without a
+  scale, always stop the shot yourself.
+- **Scale touched.** The guide now explains that something kept pressing on the cup or
+  the scale for a second. A quick bump doesn't end your shot that way.
+
 ## 0.13.2
 
 - **Errors that say what to do.** When a preset, a switch or a standby rule can't
