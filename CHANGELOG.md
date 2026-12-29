@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0
+
+- **Update Home Assistant first.** You now need Home Assistant 2026.12.2 or newer.
+  Earlier versions have
+  [critical security vulnerabilities](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/).
+- **Install it from the Marketplace.** The README now shows how to install Open Brew by
+  Weight from the Marketplace that comes with Home Assistant, instead of HACS.
+
 ## 0.13.3
 
 - **Cards for shots you stop yourself.** When a preset has **Brew by weight** off, the
