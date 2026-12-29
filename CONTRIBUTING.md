@@ -99,4 +99,4 @@ Keep `translations/en.json` identical to it in content. New languages go in
 2. Add the release notes to `CHANGELOG.md`.
 3. Commit, push, and wait for the Validate and Tests workflows to pass.
 4. Create a GitHub release (a full release, not just a tag) named `vX.Y.Z`
-   from `main`. HACS offers releases to users as updates.
+   from `main`. The Marketplace offers releases to users as updates.

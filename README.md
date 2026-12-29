@@ -4,7 +4,7 @@
 
 # Open Brew by Weight for Home Assistant
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/)
+[![Home Assistant 2026.12.2+](https://img.shields.io/badge/Home%20Assistant-2026.12.2%2B-41BDF5.svg)](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/)
 [![Validate](https://github.com/Cheerpipe/ha-open-brew-by-weight/actions/workflows/validate.yml/badge.svg)](https://github.com/Cheerpipe/ha-open-brew-by-weight/actions/workflows/validate.yml)
 [![Tests](https://github.com/Cheerpipe/ha-open-brew-by-weight/actions/workflows/tests.yml/badge.svg)](https://github.com/Cheerpipe/ha-open-brew-by-weight/actions/workflows/tests.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/Cheerpipe/ha-open-brew-by-weight/blob/main/LICENSE)
@@ -125,7 +125,8 @@ warm up the kitchen lights while you brew. Copy them from
 
 ## What you need
 
-- **Home Assistant 2026.9 or newer.**
+- **Home Assistant 2026.12.2 or newer.** Earlier versions have
+  [critical security vulnerabilities](https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/).
 - **An espresso machine with an Open Brew by Weight controller.** If its firmware is
   too old, the setup tells you to update it.
   [See which machines it fits](https://github.com/Cheerpipe/Open-Brew-by-Weight#does-it-fit-your-machine)
@@ -142,15 +143,16 @@ warm up the kitchen lights while you brew. Copy them from
 
 ## Install it
 
-### With HACS (recommended)
+### With the Marketplace (recommended)
 
-[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Cheerpipe&repository=ha-open-brew-by-weight&category=integration)
+[![Open your Home Assistant instance and open this repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Cheerpipe&repository=ha-open-brew-by-weight&category=integration)
 
-1. Click the button above, or open **HACS** and search for **Open Brew by Weight**.
-   If it isn't there, open **HACS → ⋮ → Custom repositories**, paste
-   `https://github.com/Cheerpipe/ha-open-brew-by-weight` and choose **Integration**.
-2. Select **Download**.
-3. Restart Home Assistant.
+1. Click the button above and add the repository. You can also open
+   **Settings → Marketplace**, select **Add from link** and paste
+   `https://github.com/Cheerpipe/ha-open-brew-by-weight`.
+2. If the Marketplace asks you to connect GitHub, follow its steps.
+3. Open **Open Brew by Weight** in the list and select **Install**.
+4. Restart Home Assistant if it asks you to.
 
 ### By hand
 
